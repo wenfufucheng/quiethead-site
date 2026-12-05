@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — QuietHead</title>
+  <style>
+    :root {
+      --bg: #0E1012;
+      --surface: #16191D;
+      --border: #2A2F37;
+      --text: #D8D6CF;
+      --muted: #8F96A0;
+      --accent: #C99B6D;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .wrap { max-width: 740px; margin: 0 auto; padding: 44px 24px 80px; }
+    h1 { font-size: 28px; margin-bottom: 6px; }
+    h2 { font-size: 18px; color: var(--accent); margin-top: 28px; }
+    p, li { color: var(--muted); font-size: 14.5px; }
+    .meta { font-size: 13px; color: #636A74; margin-bottom: 24px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin: 20px 0;
+    }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 36px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="./index.html">&larr; Back to QuietHead</a></p>
+    <h1>Privacy Policy</h1>
+    <div class="meta">Effective Date: December 2026 · App: QuietHead</div>
+
+    <div class="box">
+      <strong>Short Version:</strong> QuietHead does <strong>not</strong> collect, store, sell, or transmit your personal health data. Everything you log stays strictly on your own device.
+    </div>
+
+    <h2>1. Data Storage (100% On-Device)</h2>
+    <p>
+      QuietHead has no user accounts and operates no backend database. All migraine entries, pain ratings, medications, triggers, symptoms, and personal notes are stored locally on your device. If you uninstall the app or tap "Clear All Logs", your local data is permanently removed.
+    </p>
+
+    <h2>2. Optional Local Barometric Pressure Feature</h2>
+    <p>
+      If you explicitly opt in to <strong>Auto Barometric Pressure</strong>, the app requests coarse device location only at the moment you fetch pressure data, rounds your coordinates to ~1 km precision, and queries the public Open-Meteo weather API to retrieve surface barometric pressure (hPa). Your coordinates are never stored, never linked to an identity, and never sent to QuietHead servers.
+    </p>
+
+    <h2>3. Optional Face ID / Biometric Lock &amp; Local Notifications</h2>
+    <p>
+      Biometric authentication (Face ID / Touch ID) is handled exclusively by your device operating system; QuietHead never accesses biometric templates. Daily reminder notifications are scheduled locally on your device.
+    </p>
+
+    <h2>4. In-App Subscriptions</h2>
+    <p>
+      Optional QuietHead Pro subscriptions and lifetime purchases are processed securely by Apple App Store (and RevenueCat for anonymous receipt validation). QuietHead never receives or stores your credit card or billing details.
+    </p>
+
+    <h2>5. Zero Analytics &amp; Zero Ad Trackers</h2>
+    <p>
+      QuietHead contains no advertising SDKs and no third-party behavioral analytics trackers.
+    </p>
+
+    <h2>6. Medical Disclaimer</h2>
+    <p>
+      QuietHead is a personal symptom diary intended solely to help you organize observations for discussions with qualified healthcare professionals. It is not a medical device and does not provide medical advice, diagnosis, or treatment.
+    </p>
+
+    <h2>7. Contact</h2>
+    <p>
+      Questions about privacy? Visit our <a href="./support.html">Support Page</a> or email <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a>.
+    </p>
+
+    <hr />
+
+    <h1>プライバシーポリシー（日本語要約）</h1>
+    <p>
+      QuietHeadはアカウント登録不要・完全ローカル保存型の片頭痛ダイアリーです。記録した健康データやメモを当社サーバーへ送信・収集・販売することは一切ありません。任意の「気圧の自動取得」をONにした場合のみ、おおよその位置情報を使って外部気象API（Open-Meteo）から気圧値を取得しますが、位置情報は端末にも外部にも保存されません。本アプリは医療機器ではなく、診断や治療を行うものではありません。
+    </p>
+
+    <hr />
+
+    <h1>隐私政策（中文摘要）</h1>
+    <p>
+      QuietHead 是一款免注册、100% 纯本地存储的偏头痛日记工具。你记录的所有痛感、诱因、用药与备注仅保留在你自己的设备本地，我们不设后端服务器，不收集、不上传、不出售任何个人健康数据，也不接入任何第三方广告或行为追踪 SDK。仅当你主动开启「自动记录本地气压」时，App 会临时读取粗略定位向公开气象接口（Open-Meteo）获取气压值，绝不保存定位坐标。本工具仅供个人记录与就医沟通参考，不构成医疗诊断或建议。
+    </p>
+  </div>
+</body>
+</html>
