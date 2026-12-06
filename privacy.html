@@ -137,7 +137,7 @@
       <p>QuietHead is a personal symptom diary designed solely to help organize observations for discussions with qualified healthcare professionals. It is not a medical device and does not provide medical advice, diagnosis, or treatment.</p>
 
       <h2>7. Contact &amp; Updates</h2>
-      <p>Questions about privacy? Visit our <a class="keep-lang" href="./support.html">Support Page</a> or email <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a>. Any material changes to this policy will be posted on this page with an updated effective date.</p>
+      <p>Questions about privacy? Visit our <a class="keep-lang" href="./support.html">Support Page</a> or <a href="#contact" onclick="return openSupportMail(event, 'Privacy Inquiry')">contact QuietHead Support via email</a>. Any material changes to this policy will be posted on this page with an updated effective date.</p>
 
       <footer>
         <a class="keep-lang" href="./terms.html">Terms of Use (EULA)</a>
@@ -176,7 +176,7 @@
       <p>本アプリは診察時に医師へ経過を共有するための個人用症状記録ツールです。医療機器ではなく、医学的助言・診断・治療を提供するものではありません。</p>
 
       <h2>7. お問い合わせ</h2>
-      <p>プライバシーに関するご質問は、<a class="keep-lang" href="./support.html">サポートページ</a>または <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a> までご連絡ください。</p>
+      <p>プライバシーに関するご質問は、<a class="keep-lang" href="./support.html">サポートページ</a>または<a href="#contact" onclick="return openSupportMail(event, 'Privacy Inquiry')">メールでのお問い合わせ窓口</a>よりご連絡ください。</p>
 
       <footer>
         <a class="keep-lang" href="./terms.html">利用規約（EULA）</a>
@@ -215,7 +215,7 @@
       <p>QuietHead ist ein persönliches Symptomtagebuch zur Unterstützung des Gesprächs mit Ärztinnen und Ärzten. Die App ist kein Medizinprodukt und ersetzt weder medizinische Beratung noch Diagnose oder Behandlung.</p>
 
       <h2>7. Kontakt</h2>
-      <p>Verantwortlicher Kontakt für Datenschutzfragen: <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a> · Weitere Hilfe findest du auf unserer <a class="keep-lang" href="./support.html">Support-Seite</a>.</p>
+      <p>Bei Fragen zum Datenschutz erreichst du uns über das <a href="#contact" onclick="return openSupportMail(event, 'Datenschutz-Anfrage')">QuietHead Support-Postfach (E-Mail)</a> · Weitere Hilfe findest du auf unserer <a class="keep-lang" href="./support.html">Support-Seite</a>.</p>
 
       <footer>
         <a class="keep-lang" href="./terms.html">Nutzungsbedingungen (EULA)</a>
@@ -254,7 +254,7 @@
       <p>QuietHead 為個人症狀日記工具，僅供整理就醫紀錄與醫師溝通參考，並非醫療器材，不提供醫療診斷、治療或處方建議。</p>
 
       <h2>7. 聯絡我們</h2>
-      <p>若您對隱私保護有任何疑問，歡迎瀏覽<a class="keep-lang" href="./support.html">說明與支援頁</a>或來信 <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a>。</p>
+      <p>若您對隱私保護有任何疑問，歡迎瀏覽<a class="keep-lang" href="./support.html">說明與支援頁</a>或<a href="#contact" onclick="return openSupportMail(event, 'Privacy Inquiry')">透過郵件聯繫 QuietHead 支援團隊</a>。</p>
 
       <footer>
         <a class="keep-lang" href="./terms.html">使用條款（EULA）</a>
@@ -293,7 +293,7 @@
       <p>QuietHead 是一款个人症状记录与就医整理工具，仅供与专业医生沟通时作为辅助参考，不属于医疗器械，不提供医疗诊断、治疗或用药建议。</p>
 
       <h2>7. 联系我们</h2>
-      <p>如对隐私政策有任何疑问，请访问<a class="keep-lang" href="./support.html">帮助支持页</a>或发送邮件至 <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a>。</p>
+      <p>如对隐私政策有任何疑问，请访问<a class="keep-lang" href="./support.html">帮助支持页</a>或<a href="#contact" onclick="return openSupportMail(event, 'Privacy Inquiry')">点击发送邮件联系 QuietHead 支持团队</a>。</p>
 
       <footer>
         <a class="keep-lang" href="./terms.html">使用条款（EULA）</a>
@@ -362,6 +362,14 @@
             window.history.replaceState({}, '', u.toString());
           } catch (e) {}
         }
+      };
+
+      window.openSupportMail = function (ev, subject) {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        var addr = ['weng', '35292'].join('') + String.fromCharCode(64) + ['gmail', 'com'].join('.');
+        var q = subject ? ('?subject=' + encodeURIComponent('[QuietHead] ' + subject)) : '';
+        window.location.href = 'mailto:' + addr + q;
+        return false;
       };
 
       setLang(detectInitialLang(), true);

@@ -77,6 +77,21 @@
     .card p:last-child { margin-bottom: 0; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    .mail-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mail-btn:hover { opacity: 0.88; }
     footer {
       margin-top: 38px;
       padding-top: 22px;
@@ -108,7 +123,8 @@
 
       <div class="card">
         <h2>How do I contact support?</h2>
-        <p>Email us anytime at <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a> (or use <strong>Settings &rarr; Report a Bug / Suggest a Feature</strong> inside the app). We typically reply within 24–48 hours in English, Japanese, German, or Chinese.</p>
+        <p>Use <strong>Settings &rarr; Report a Bug / Suggest a Feature</strong> inside QuietHead, or tap the button below to open your mail app. We typically reply within 24–48 hours in English, Japanese, German, or Chinese.</p>
+        <button class="mail-btn" type="button" onclick="return openSupportMail(event, 'Support Request')">Email QuietHead Support &rarr;</button>
       </div>
 
       <div class="card">
@@ -145,7 +161,8 @@
 
       <div class="card">
         <h2>お問い合わせ方法</h2>
-        <p><a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a> までお気軽にご連絡ください（アプリ内の<strong>「設定」&rarr;「不具合報告・機能のご要望」</strong>からも送信できます）。通常24〜48時間以内に日本語・英語・中国語・ドイツ語でご返信いたします。</p>
+        <p>アプリ内の<strong>「設定」&rarr;「不具合報告・機能のご要望」</strong>、または下のボタンからメールアプリを開いてご連絡ください。通常24〜48時間以内に日本語・英語・中国語・ドイツ語でご返信いたします。</p>
+        <button class="mail-btn" type="button" onclick="return openSupportMail(event, 'Support Request')">メールでお問い合わせ &rarr;</button>
       </div>
 
       <div class="card">
@@ -182,7 +199,8 @@
 
       <div class="card">
         <h2>Wie erreiche ich den Support?</h2>
-        <p>Schreibe uns jederzeit an <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a> (oder über <strong>Menü &rarr; Feedback &amp; Fehler melden</strong> in der App). Wir antworten in der Regel innerhalb von 24–48 Stunden auf Deutsch, Englisch, Japanisch oder Chinesisch.</p>
+        <p>Nutze <strong>Menü &rarr; Feedback &amp; Fehler melden</strong> in der App oder klicke unten, um deine Mail-App zu öffnen. Wir antworten in der Regel innerhalb von 24–48 Stunden auf Deutsch, Englisch, Japanisch oder Chinesisch.</p>
+        <button class="mail-btn" type="button" onclick="return openSupportMail(event, 'Support-Anfrage')">E-Mail an den Support senden &rarr;</button>
       </div>
 
       <div class="card">
@@ -219,7 +237,8 @@
 
       <div class="card">
         <h2>如何聯絡我們？</h2>
-        <p>歡迎隨時來信 <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a>（或於 App 內<strong>「設定」&rarr;「問題回報與功能建議」</strong>聯繫）。我們通常於 24–48 小時內以中文、英文、日文或德文回覆。</p>
+        <p>請於 App 內使用<strong>「設定」&rarr;「問題回報與功能建議」</strong>，或點擊下方按鈕開啟郵件傳送訊息。我們通常於 24–48 小時內以中文、英文、日文或德文回覆。</p>
+        <button class="mail-btn" type="button" onclick="return openSupportMail(event, 'Support Request')">透過郵件聯繫支援團隊 &rarr;</button>
       </div>
 
       <div class="card">
@@ -256,7 +275,8 @@
 
       <div class="card">
         <h2>如何联系支持或反馈问题？</h2>
-        <p>随时发送邮件至 <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a>（或在 App 内点击<strong>「设置」&rarr;「问题反馈与功能建议」</strong>）。我们通常会在 24–48 小时内用中文、英文、日文或德文回复。</p>
+        <p>请在 App 内点击<strong>「设置」&rarr;「问题反馈与功能建议」</strong>，或点击下方按钮调起邮箱联系我们。我们通常会在 24–48 小时内用中文、英文、日文或德文回复。</p>
+        <button class="mail-btn" type="button" onclick="return openSupportMail(event, 'Support Request')">发送邮件联系支持团队 &rarr;</button>
       </div>
 
       <div class="card">
@@ -346,6 +366,14 @@
             window.history.replaceState({}, '', u.toString());
           } catch (e) {}
         }
+      };
+
+      window.openSupportMail = function (ev, subject) {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        var addr = ['weng', '35292'].join('') + String.fromCharCode(64) + ['gmail', 'com'].join('.');
+        var q = subject ? ('?subject=' + encodeURIComponent('[QuietHead] ' + subject)) : '';
+        window.location.href = 'mailto:' + addr + q;
+        return false;
       };
 
       setLang(detectInitialLang(), true);
