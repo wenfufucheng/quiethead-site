@@ -1,0 +1,16 @@
+{
+  "latestVersion": "1.0.0",
+  "minSupportedVersion": "1.0.0",
+  "updatedAt": "2026-12-06",
+  "iosBundleId": "com.quiethead.migrainediary",
+  "iosStoreUrl": "",
+  "androidStoreUrl": "",
+  "webUrl": "https://wenfufucheng.github.io/quiethead-site/app/",
+  "releaseNotes": {
+    "en": "QuietHead v1.0.0: 3-second photophobia-safe logging, 48h barometric pressure drop alerts, 1-page clinical PDF report, and 100% on-device privacy.",
+    "ja": "QuietHead v1.0.0：光過敏に配慮した3秒記録、48時間気圧急降下アラート、診察用1ページPDFレポート、完全オンデバイス設計。",
+    "de": "QuietHead v1.0.0: Lichtscheu-sichere 3-Sekunden-Erfassung, 48h-Luftdruckabfall-Warnung, 1-Seiten-Arztbericht (PDF) und 100 % lokal auf dem Gerät.",
+    "zh-TW": "靜緩 QuietHead v1.0.0：3 秒暗色防畏光記錄、未來 48 小時氣壓驟降預警、就診單頁 PDF 報告，全程純本機儲存。",
+    "zh": "静缓 QuietHead v1.0.0：3 秒暗色防畏光记录、未来 48 小时气压骤降预警、就诊单页 PDF 报告，全程纯本地存储。"
+  }
+}
