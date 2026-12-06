@@ -10,20 +10,63 @@
       --surface: #16191D;
       --border: #2A2F37;
       --text: #D8D6CF;
-      --muted: #8F96A0;
+      --muted: #939AA4;
       --accent: #C99B6D;
+      --accent-soft: rgba(201, 155, 109, 0.14);
+      --accent-border: rgba(201, 155, 109, 0.42);
     }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "PingFang SC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "PingFang TC", "PingFang SC", "Noto Sans CJK SC", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.7;
     }
-    .wrap { max-width: 740px; margin: 0 auto; padding: 44px 24px 80px; }
-    h1 { font-size: 28px; margin-bottom: 8px; }
-    h2 { font-size: 17px; color: var(--accent); margin-top: 26px; }
-    p { color: var(--muted); font-size: 14.5px; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 28px 22px 84px; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn:hover { color: var(--text); border-color: var(--accent-border); }
+    .lang-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    h2 { font-size: 16.5px; color: var(--accent); margin: 0 0 8px; }
+    p { color: var(--muted); font-size: 14.5px; margin: 0 0 10px; }
+    strong { color: var(--text); }
+    .lead { margin-bottom: 22px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -31,47 +74,282 @@
       padding: 18px 20px;
       margin: 14px 0;
     }
-    a { color: var(--accent); }
+    .card p:last-child { margin-bottom: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 38px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13.5px;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <p><a href="./index.html">&larr; Back to QuietHead</a></p>
-    <h1>Support &amp; FAQ</h1>
-    <p>Need help with QuietHead, subscriptions, or exporting your doctor PDF report?</p>
+    <header class="topbar">
+      <a class="back-link" href="./index.html">&larr; QuietHead</a>
+      <div class="lang-bar" role="tablist" aria-label="Language">
+        <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" data-lang="ja" onclick="setLang('ja')">日本語</button>
+        <button class="lang-btn" data-lang="de" onclick="setLang('de')">Deutsch</button>
+        <button class="lang-btn" data-lang="zh-TW" onclick="setLang('zh-TW')">繁體中文</button>
+        <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">简体中文</button>
+      </div>
+    </header>
 
-    <div class="card">
-      <h2>How do I contact support?</h2>
-      <p>
-        Email us anytime at <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a>. We typically respond within 24–48 hours in English, Japanese, or Chinese.
-      </p>
-    </div>
+    <!-- ENGLISH -->
+    <main class="lang-section active" data-lang="en">
+      <h1>Support &amp; FAQ</h1>
+      <p class="lead">Need help with QuietHead, subscriptions, local backups, or exporting your neurologist PDF report?</p>
 
-    <div class="card">
-      <h2>How do I cancel or manage my QuietHead Pro subscription?</h2>
-      <p>
-        All subscriptions are managed directly by Apple. Open your iPhone <strong>Settings &rarr; [Your Name] &rarr; Subscriptions &rarr; QuietHead</strong> to change or cancel your plan anytime.
-      </p>
-    </div>
+      <div class="card">
+        <h2>How do I contact support?</h2>
+        <p>Email us anytime at <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a> (or use <strong>Settings &rarr; Report a Bug / Suggest a Feature</strong> inside the app). We typically reply within 24–48 hours in English, Japanese, German, or Chinese.</p>
+      </div>
 
-    <div class="card">
-      <h2>How do I restore my purchase on a new iPhone?</h2>
-      <p>
-        Open QuietHead &rarr; <strong>Settings &rarr; QuietHead Pro &rarr; Restore Purchases</strong> while signed in with the same Apple ID.
-      </p>
-    </div>
+      <div class="card">
+        <h2>How do I transfer my data to a new phone without an account?</h2>
+        <p>QuietHead keeps all records 100% on-device. Go to <strong>Settings &rarr; Export Full Backup (JSON)</strong> to save a local backup file (e.g., to iCloud Drive or Files). On your new device, open <strong>Settings &rarr; Restore / Merge Backup (JSON)</strong> to merge all episodes and custom medications without duplicates. Free raw CSV export is also always available.</p>
+      </div>
 
-    <div class="card">
-      <h2>How do I export my raw data?</h2>
-      <p>
-        CSV export is free forever. Go to <strong>Settings &rarr; Export CSV Backup</strong> (or the Insights tab) to save or share your full diary spreadsheet anytime.
-      </p>
-    </div>
+      <div class="card">
+        <h2>How do I cancel or manage my QuietHead Pro subscription?</h2>
+        <p>Subscriptions are managed directly by Apple. Open iPhone <strong>Settings &rarr; [Your Name] &rarr; Subscriptions &rarr; QuietHead</strong> to change or cancel your plan anytime.</p>
+      </div>
 
-    <p style="margin-top:32px;font-size:13px;">
-      <a href="./privacy.html">Privacy Policy</a> ·
-      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA (Terms of Use)</a>
-    </p>
+      <div class="card">
+        <h2>How do I restore my purchase on a new iPhone?</h2>
+        <p>Open QuietHead &rarr; <strong>Settings &rarr; QuietHead Pro &rarr; Restore Purchases</strong> while signed in with the same Apple ID.</p>
+      </div>
+
+      <div class="card">
+        <h2>How does Barometric Pressure &amp; Ultra-Dim mode work?</h2>
+        <p>Enable <strong>Auto Barometric Pressure</strong> to see local hPa readings and 24h/48h pressure-drop alerts (coordinates are rounded to ~1 km and never stored). During severe photophobic attacks, tap the <strong>Ultra-Dim</strong> toggle in the top bar or Home card for an extra-dark warm shield.</p>
+      </div>
+
+      <footer>
+        <a class="keep-lang" href="./privacy.html">Privacy Policy</a>
+        <a class="keep-lang" href="./terms.html">Terms of Use (EULA)</a>
+        <a href="./index.html">QuietHead Home</a>
+      </footer>
+    </main>
+
+    <!-- JAPANESE -->
+    <main class="lang-section" data-lang="ja">
+      <h1>サポート・よくある質問（FAQ）</h1>
+      <p class="lead">QuietHeadの使い方、機種変更バックアップ、サブスクリプションや医師向けPDF出力でお困りの方へ。</p>
+
+      <div class="card">
+        <h2>お問い合わせ方法</h2>
+        <p><a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a> までお気軽にご連絡ください（アプリ内の<strong>「設定」&rarr;「不具合報告・機能のご要望」</strong>からも送信できます）。通常24〜48時間以内に日本語・英語・中国語・ドイツ語でご返信いたします。</p>
+      </div>
+
+      <div class="card">
+        <h2>アカウントなしで機種変更・データ移行するには？</h2>
+        <p><strong>「設定」&rarr;「完全バックアップを書き出す (JSON)」</strong>でファイルをiCloud Driveや「ファイル」に保存してください。新しい端末で<strong>「バックアップから復元・統合 (JSON)」</strong>を選ぶと、すべての記録とカスタム薬が重複なしで安全に復元されます。CSV書き出しも永続無料です。</p>
+      </div>
+
+      <div class="card">
+        <h2>QuietHead Pro の解約・プラン変更方法は？</h2>
+        <p>サブスクリプションはAppleが管理しています。iPhoneの<strong>「設定」&rarr;「Apple Account」&rarr;「サブスクリプション」&rarr;「QuietHead」</strong>からいつでも変更・解約できます。</p>
+      </div>
+
+      <div class="card">
+        <h2>新しいiPhoneで購入状態を復元するには？</h2>
+        <p>同じApple IDでサインインした状態で、QuietHeadの<strong>「設定」&rarr;「QuietHead Pro」&rarr;「購入を復元」</strong>をタップしてください。</p>
+      </div>
+
+      <div class="card">
+        <h2>気圧予報や極暗モードについて</h2>
+        <p>「気圧の自動取得」をオンにすると現地気圧と24h/48hの気圧低下予報を確認できます（位置座標は保存されません）。光がつらい発作時は、画面上部の<strong>極暗</strong>ボタンでさらに眩しさを抑えることができます。</p>
+      </div>
+
+      <footer>
+        <a class="keep-lang" href="./privacy.html">プライバシーポリシー</a>
+        <a class="keep-lang" href="./terms.html">利用規約（EULA）</a>
+        <a href="./index.html">QuietHead トップ</a>
+      </footer>
+    </main>
+
+    <!-- GERMAN -->
+    <main class="lang-section" data-lang="de">
+      <h1>Hilfe &amp; FAQ</h1>
+      <p class="lead">Fragen zu QuietHead, Gerätewechsel, Abonnements oder dem 1-seitigen Arztbericht (PDF)?</p>
+
+      <div class="card">
+        <h2>Wie erreiche ich den Support?</h2>
+        <p>Schreibe uns jederzeit an <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a> (oder über <strong>Menü &rarr; Feedback &amp; Fehler melden</strong> in der App). Wir antworten in der Regel innerhalb von 24–48 Stunden auf Deutsch, Englisch, Japanisch oder Chinesisch.</p>
+      </div>
+
+      <div class="card">
+        <h2>Wie übertrage ich meine Daten ohne Konto auf ein neues Handy?</h2>
+        <p>Tippe unter <strong>Menü &rarr; Voll-Backup exportieren (JSON)</strong> und speichere die Datei z. B. in iCloud Drive oder Dateien. Wähle auf dem neuen Gerät <strong>Backup importieren &amp; zusammenführen (JSON)</strong> – alle Einträge und eigenen Medikamente werden ohne Duplikate übernommen. Der CSV-Export bleibt dauerhaft kostenlos.</p>
+      </div>
+
+      <div class="card">
+        <h2>Wie verwalte oder kündige ich mein QuietHead-Pro-Abo?</h2>
+        <p>Abonnements werden direkt über Apple verwaltet: Öffne iPhone <strong>Einstellungen &rarr; [Dein Name] &rarr; Abonnements &rarr; QuietHead</strong>.</p>
+      </div>
+
+      <div class="card">
+        <h2>Wie stelle ich meinen Kauf auf einem neuen iPhone wieder her?</h2>
+        <p>Öffne QuietHead &rarr; <strong>Menü &rarr; QuietHead Pro &rarr; Käufe wiederherstellen</strong>, während du mit derselben Apple-ID angemeldet bist.</p>
+      </div>
+
+      <div class="card">
+        <h2>Wie funktionieren Luftdruckprognose &amp; Dimmen-Modus?</h2>
+        <p>Mit aktiviertem <strong>Automatischen Luftdruck</strong> siehst du lokale hPa-Werte sowie 24h/48h-Luftdruckabfall-Warnungen (Koordinaten werden niemals gespeichert). Bei starker Lichtempfindlichkeit aktiviert der Button <strong>Dimmen</strong> einen extra dunklen Schutzfilter.</p>
+      </div>
+
+      <footer>
+        <a class="keep-lang" href="./privacy.html">Datenschutzerklärung</a>
+        <a class="keep-lang" href="./terms.html">Nutzungsbedingungen (EULA)</a>
+        <a href="./index.html">QuietHead Startseite</a>
+      </footer>
+    </main>
+
+    <!-- TRADITIONAL CHINESE -->
+    <main class="lang-section" data-lang="zh-TW">
+      <h1>說明中心與常見問題</h1>
+      <p class="lead">關於 QuietHead 使用方式、換機備份、訂閱管理或匯出醫師 PDF 報告的常見解答。</p>
+
+      <div class="card">
+        <h2>如何聯絡我們？</h2>
+        <p>歡迎隨時來信 <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a>（或於 App 內<strong>「設定」&rarr;「問題回報與功能建議」</strong>聯繫）。我們通常於 24–48 小時內以中文、英文、日文或德文回覆。</p>
+      </div>
+
+      <div class="card">
+        <h2>免註冊要如何換機轉移資料？</h2>
+        <p>請至<strong>「設定」&rarr;「匯出完整備份 (JSON)」</strong>，將備份檔存至 iCloud 雲碟或「檔案」。在新裝置點選<strong>「從備份檔匯入還原 (JSON)」</strong>即可自動去重合併所有發作紀錄與常備藥清單。CSV 匯出同樣永久免費。</p>
+      </div>
+
+      <div class="card">
+        <h2>如何管理或取消 QuietHead Pro 訂閱？</h2>
+        <p>訂閱由 Apple 直接管理。請開啟 iPhone<strong>「設定」&rarr;「Apple 帳號」&rarr;「訂閱項目」&rarr;「QuietHead」</strong>隨時變更或取消。</p>
+      </div>
+
+      <div class="card">
+        <h2>換新 iPhone 後如何恢復已購會員？</h2>
+        <p>使用相同 Apple ID 登入後，進入 QuietHead<strong>「設定」&rarr;「QuietHead Pro」&rarr;「恢復購買」</strong>即可一鍵恢復。</p>
+      </div>
+
+      <div class="card">
+        <h2>氣壓預警與微光護眼模式說明</h2>
+        <p>開啟「自動記錄氣壓」即可查看當地氣壓與 24h/48h 驟降預警（絕不儲存定位座標）。嚴重畏光發作時，可點選頂欄或首頁的<strong>微光護眼</strong>按鈕開啟更柔和的暖暗遮罩。</p>
+      </div>
+
+      <footer>
+        <a class="keep-lang" href="./privacy.html">隱私權政策</a>
+        <a class="keep-lang" href="./terms.html">使用條款（EULA）</a>
+        <a href="./index.html">QuietHead 首頁</a>
+      </footer>
+    </main>
+
+    <!-- SIMPLIFIED CHINESE -->
+    <main class="lang-section" data-lang="zh">
+      <h1>帮助支持与常见问题</h1>
+      <p class="lead">关于 QuietHead 日常使用、换机备份恢复、会员订阅或导出医生 PDF 报告的常见说明。</p>
+
+      <div class="card">
+        <h2>如何联系支持或反馈问题？</h2>
+        <p>随时发送邮件至 <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a>（或在 App 内点击<strong>「设置」&rarr;「问题反馈与功能建议」</strong>）。我们通常会在 24–48 小时内用中文、英文、日文或德文回复。</p>
+      </div>
+
+      <div class="card">
+        <h2>没有账号，换手机时怎么完整迁移数据？</h2>
+        <p>在旧手机进入<strong>「设置」&rarr;「导出完整备份 (JSON)」</strong>并保存到文件或 iCloud 云盘；在新手机进入<strong>「设置」&rarr;「从备份文件导入恢复 (JSON)」</strong>即可一键合并全部发作记录与自定义常备药，且自动按 ID 去重。CSV 表格导出也永久免费。</p>
+      </div>
+
+      <div class="card">
+        <h2>如何取消或管理 QuietHead Pro 订阅？</h2>
+        <p>所有订阅均由苹果官方管理。打开 iPhone<strong>「设置」&rarr;「Apple 账户」&rarr;「订阅」&rarr;「QuietHead」</strong>即可随时修改或取消。</p>
+      </div>
+
+      <div class="card">
+        <h2>换新 iPhone 后如何恢复已购会员？</h2>
+        <p>登录同一个 Apple ID 后，打开 QuietHead 进入<strong>「设置」&rarr;「QuietHead Pro」&rarr;「恢复购买」</strong>即可立即恢复。</p>
+      </div>
+
+      <div class="card">
+        <h2>气压骤降预警与微光护眼怎么用？</h2>
+        <p>开启「自动记录气压」即可查看当前气压与未来 24h/48h 骤降预警（定位模糊至 1 公里且绝不存储）。重度畏光发作时，点击顶栏或首页的<strong>微光护眼</strong>按钮可叠加柔和暖暗遮罩。</p>
+      </div>
+
+      <footer>
+        <a class="keep-lang" href="./privacy.html">隐私政策</a>
+        <a class="keep-lang" href="./terms.html">使用条款（EULA）</a>
+        <a href="./index.html">QuietHead 官网首页</a>
+      </footer>
+    </main>
   </div>
+
+  <script>
+    (function () {
+      var VALID = ['en', 'ja', 'de', 'zh-TW', 'zh'];
+      var TITLES = {
+        en: 'Support & FAQ — QuietHead',
+        ja: 'サポート・FAQ — QuietHead',
+        de: 'Hilfe & FAQ — QuietHead',
+        'zh-TW': '說明中心與 FAQ — QuietHead',
+        zh: '帮助支持与常见问题 — QuietHead'
+      };
+
+      function normalizeLang(raw) {
+        if (!raw) return null;
+        var s = String(raw).trim().toLowerCase().replace(/_/g, '-');
+        if (s === 'en' || s.indexOf('en-') === 0) return 'en';
+        if (s === 'ja' || s.indexOf('ja-') === 0) return 'ja';
+        if (s === 'de' || s.indexOf('de-') === 0) return 'de';
+        if (s === 'zh-tw' || s === 'zh-hk' || s === 'zh-mo' || s.indexOf('zh-hant') === 0) return 'zh-TW';
+        if (s === 'zh' || s.indexOf('zh-') === 0) return 'zh';
+        return null;
+      }
+
+      function detectInitialLang() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var fromUrl = normalizeLang(params.get('lang'));
+          if (fromUrl) return fromUrl;
+        } catch (e) {}
+        var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language];
+        for (var i = 0; i < list.length; i++) {
+          var matched = normalizeLang(list[i]);
+          if (matched) return matched;
+        }
+        return 'en';
+      }
+
+      window.setLang = function (lang, skipUrl) {
+        if (VALID.indexOf(lang) === -1) lang = 'en';
+        document.documentElement.lang = lang;
+        document.title = TITLES[lang] || TITLES.en;
+
+        document.querySelectorAll('.lang-section').forEach(function (el) {
+          el.classList.toggle('active', el.getAttribute('data-lang') === lang);
+        });
+        document.querySelectorAll('.lang-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+        document.querySelectorAll('a.keep-lang').forEach(function (a) {
+          var base = a.getAttribute('href').split('?')[0];
+          a.setAttribute('href', base + '?lang=' + encodeURIComponent(lang));
+        });
+
+        if (!skipUrl && window.history && window.history.replaceState) {
+          try {
+            var u = new URL(window.location.href);
+            u.searchParams.set('lang', lang);
+            window.history.replaceState({}, '', u.toString());
+          } catch (e) {}
+        }
+      };
+
+      setLang(detectInitialLang(), true);
+    })();
+  </script>
 </body>
 </html>

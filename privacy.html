@@ -8,92 +8,364 @@
     :root {
       --bg: #0E1012;
       --surface: #16191D;
+      --surface-alt: #1E2228;
       --border: #2A2F37;
       --text: #D8D6CF;
-      --muted: #8F96A0;
+      --muted: #939AA4;
       --accent: #C99B6D;
+      --accent-soft: rgba(201, 155, 109, 0.14);
+      --accent-border: rgba(201, 155, 109, 0.42);
     }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "PingFang SC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "PingFang TC", "PingFang SC", "Noto Sans CJK SC", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.72;
     }
-    .wrap { max-width: 740px; margin: 0 auto; padding: 44px 24px 80px; }
-    h1 { font-size: 28px; margin-bottom: 6px; }
-    h2 { font-size: 18px; color: var(--accent); margin-top: 28px; }
-    p, li { color: var(--muted); font-size: 14.5px; }
-    .meta { font-size: 13px; color: #636A74; margin-bottom: 24px; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 28px 22px 84px; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn:hover { color: var(--text); border-color: var(--accent-border); }
+    .lang-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+    h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.3px; }
+    h2 { font-size: 17.5px; color: var(--accent); margin-top: 28px; margin-bottom: 8px; }
+    p, li { color: var(--muted); font-size: 14.5px; margin: 0 0 12px; }
+    ul { padding-left: 20px; margin: 0 0 14px; }
+    strong { color: var(--text); }
+    .meta { font-size: 13px; color: #6E7580; margin-bottom: 22px; }
     .box {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--accent-border);
       border-radius: 14px;
       padding: 16px 20px;
-      margin: 20px 0;
+      margin: 18px 0 24px;
     }
-    a { color: var(--accent); }
-    hr { border: 0; border-top: 1px solid var(--border); margin: 36px 0; }
+    .box p { margin: 0; color: var(--text); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 42px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13.5px;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <p><a href="./index.html">&larr; Back to QuietHead</a></p>
-    <h1>Privacy Policy</h1>
-    <div class="meta">Effective Date: December 2026 · App: QuietHead</div>
+    <header class="topbar">
+      <a class="back-link" href="./index.html">&larr; QuietHead</a>
+      <div class="lang-bar" role="tablist" aria-label="Language">
+        <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" data-lang="ja" onclick="setLang('ja')">日本語</button>
+        <button class="lang-btn" data-lang="de" onclick="setLang('de')">Deutsch</button>
+        <button class="lang-btn" data-lang="zh-TW" onclick="setLang('zh-TW')">繁體中文</button>
+        <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">简体中文</button>
+      </div>
+    </header>
 
-    <div class="box">
-      <strong>Short Version:</strong> QuietHead does <strong>not</strong> collect, store, sell, or transmit your personal health data. Everything you log stays strictly on your own device.
-    </div>
+    <!-- ENGLISH -->
+    <main class="lang-section active" data-lang="en">
+      <h1>Privacy Policy</h1>
+      <div class="meta">Effective Date: December 2026 · App: QuietHead (iOS / Web)</div>
 
-    <h2>1. Data Storage (100% On-Device)</h2>
-    <p>
-      QuietHead has no user accounts and operates no backend database. All migraine entries, pain ratings, medications, triggers, symptoms, and personal notes are stored locally on your device. If you uninstall the app or tap "Clear All Logs", your local data is permanently removed.
-    </p>
+      <div class="box">
+        <p><strong>Short Version:</strong> QuietHead does <strong>not</strong> collect, store, sell, or transmit your personal health diary. Everything you log stays strictly on your own device.</p>
+      </div>
 
-    <h2>2. Optional Local Barometric Pressure Feature</h2>
-    <p>
-      If you explicitly opt in to <strong>Auto Barometric Pressure</strong>, the app requests coarse device location only at the moment you fetch pressure data, rounds your coordinates to ~1 km precision, and queries the public Open-Meteo weather API to retrieve surface barometric pressure (hPa). Your coordinates are never stored, never linked to an identity, and never sent to QuietHead servers.
-    </p>
+      <h2>1. 100% On-Device Storage &amp; Local Backups</h2>
+      <p>QuietHead requires no account and operates no backend health database. All migraine episodes, pain ratings, medications, triggers, symptoms, custom tags, and personal notes are stored locally on your device.</p>
+      <p>You may export your own CSV spreadsheets, clinical PDF reports, or full local JSON backup files (and restore/merge backups when switching devices) at any time. Exported files remain entirely under your control. Uninstalling the app or choosing "Clear All Logs" permanently deletes local app data.</p>
 
-    <h2>3. Optional Face ID / Biometric Lock &amp; Local Notifications</h2>
-    <p>
-      Biometric authentication (Face ID / Touch ID) is handled exclusively by your device operating system; QuietHead never accesses biometric templates. Daily reminder notifications are scheduled locally on your device.
-    </p>
+      <h2>2. Optional Barometric Pressure &amp; 24h/48h Drop Forecast</h2>
+      <p>Barometric pressure tracking is strictly opt-in and off by default. Only when you enable <strong>Auto Barometric Pressure</strong> or tap to capture pressure does the app request coarse device location at that moment, round coordinates to ~1 km precision, and query the public Open-Meteo weather API for local surface pressure (hPa) and 24h/48h pressure-drop forecasts.</p>
+      <p>Your coordinates are <strong>never stored</strong>, never linked to an identity, and never sent to QuietHead servers.</p>
 
-    <h2>4. In-App Subscriptions</h2>
-    <p>
-      Optional QuietHead Pro subscriptions and lifetime purchases are processed securely by Apple App Store (and RevenueCat for anonymous receipt validation). QuietHead never receives or stores your credit card or billing details.
-    </p>
+      <h2>3. Optional Biometric Lock &amp; Local Notifications</h2>
+      <p>Optional Face ID / Touch ID privacy lock authentication is handled exclusively by your operating system. QuietHead never accesses biometric templates. Optional daily check-in reminders are scheduled locally on your device.</p>
 
-    <h2>5. Zero Analytics &amp; Zero Ad Trackers</h2>
-    <p>
-      QuietHead contains no advertising SDKs and no third-party behavioral analytics trackers.
-    </p>
+      <h2>4. Optional Subscriptions &amp; Anonymous Receipt Validation</h2>
+      <p>Optional QuietHead Pro subscriptions and lifetime unlocks are processed securely by Apple App Store (or Google Play). We use RevenueCat strictly to validate store purchase receipts using an anonymous, randomly generated identifier that is never linked to your identity, never used for advertising or cross-app tracking, and never receives any health diary records. QuietHead never sees your payment card or billing details.</p>
 
-    <h2>6. Medical Disclaimer</h2>
-    <p>
-      QuietHead is a personal symptom diary intended solely to help you organize observations for discussions with qualified healthcare professionals. It is not a medical device and does not provide medical advice, diagnosis, or treatment.
-    </p>
+      <h2>5. Zero Analytics, Zero Ads &amp; Your Privacy Rights</h2>
+      <p>QuietHead contains zero advertising SDKs, zero third-party behavioral analytics trackers, and zero data brokers. Because your diary never leaves your device, you have complete direct control to view, export (CSV / JSON), or permanently delete all your data inside Settings at any time.</p>
 
-    <h2>7. Contact</h2>
-    <p>
-      Questions about privacy? Visit our <a href="./support.html">Support Page</a> or email <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a>.
-    </p>
+      <h2>6. Medical Disclaimer</h2>
+      <p>QuietHead is a personal symptom diary designed solely to help organize observations for discussions with qualified healthcare professionals. It is not a medical device and does not provide medical advice, diagnosis, or treatment.</p>
 
-    <hr />
+      <h2>7. Contact &amp; Updates</h2>
+      <p>Questions about privacy? Visit our <a class="keep-lang" href="./support.html">Support Page</a> or email <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a>. Any material changes to this policy will be posted on this page with an updated effective date.</p>
 
-    <h1>プライバシーポリシー（日本語要約）</h1>
-    <p>
-      QuietHeadはアカウント登録不要・完全ローカル保存型の片頭痛ダイアリーです。記録した健康データやメモを当社サーバーへ送信・収集・販売することは一切ありません。任意の「気圧の自動取得」をONにした場合のみ、おおよその位置情報を使って外部気象API（Open-Meteo）から気圧値を取得しますが、位置情報は端末にも外部にも保存されません。本アプリは医療機器ではなく、診断や治療を行うものではありません。
-    </p>
+      <footer>
+        <a class="keep-lang" href="./terms.html">Terms of Use (EULA)</a>
+        <a class="keep-lang" href="./support.html">Support &amp; FAQ</a>
+        <a href="./index.html">QuietHead Home</a>
+      </footer>
+    </main>
 
-    <hr />
+    <!-- JAPANESE -->
+    <main class="lang-section" data-lang="ja">
+      <h1>プライバシーポリシー</h1>
+      <div class="meta">施行日：2026年12月 · アプリ名：QuietHead</div>
 
-    <h1>隐私政策（中文摘要）</h1>
-    <p>
-      QuietHead 是一款免注册、100% 纯本地存储的偏头痛日记工具。你记录的所有痛感、诱因、用药与备注仅保留在你自己的设备本地，我们不设后端服务器，不收集、不上传、不出售任何个人健康数据，也不接入任何第三方广告或行为追踪 SDK。仅当你主动开启「自动记录本地气压」时，App 会临时读取粗略定位向公开气象接口（Open-Meteo）获取气压值，绝不保存定位坐标。本工具仅供个人记录与就医沟通参考，不构成医疗诊断或建议。
-    </p>
+      <div class="box">
+        <p><strong>概要：</strong>QuietHeadは、あなたの健康記録や個人データを収集・保存・送信・販売することは一切ありません。すべての記録はお使いの端末内にのみ保存されます。</p>
+      </div>
+
+      <h2>1. 100% 端末内保存とローカルバックアップ</h2>
+      <p>QuietHeadはアカウント登録不要で、健康データを保管する自社サーバーを一切運用していません。発作日時、痛みの強さ、服薬、誘因、随伴症状、カスタム登録した薬やメモはすべてお使いの端末内にのみ保存されます。</p>
+      <p>CSV書き出し、医師提出用PDFレポート、および機種変更用の完全JSONバックアップ（書き出し・復元統合）はすべてユーザーの操作で端末内処理され、当社サーバーを経由しません。アプリを削除するか「記録をすべて消去」を実行すると、端末内の記録は完全に削除されます。</p>
+
+      <h2>2. 任意の気圧記録および24時間・48時間気圧予報</h2>
+      <p>気圧の自動記録は初期状態でオフになっています。ユーザーが明示的に「気圧の自動取得」をオンにした場合、または手動で取得をタップした場合のみ、その時点のおおよその位置情報（約1km単位に丸めた座標）を用いて公開気象API（Open-Meteo）から現地気圧（hPa）および24h/48hの気圧低下予報を取得します。</p>
+      <p>位置座標は端末にも外部サーバーにも<strong>一切保存されず</strong>、個人を特定する情報と紐づけられることもありません。</p>
+
+      <h2>3. 生体認証ロックおよびローカル通知</h2>
+      <p>任意のFace ID / Touch IDプライバシーロックはOSの標準機能のみで処理され、QuietHeadが生体情報へアクセスすることはありません。毎日の記録リマインダーも端末内のローカル通知のみを使用します。</p>
+
+      <h2>4. アプリ内課金（サブスクリプション）と匿名レシート検証</h2>
+      <p>任意のQuietHead Pro（月額・年額・買い切り）の決済はApple App Store（またはGoogle Play）によって安全に処理されます。購入状態の検証にはRevenueCatを使用しますが、個人と紐づかない匿名ランダムIDのみを使用し、広告トラッキングには一切使用しません。健康日記の内容が送信されることも、クレジットカード情報を当社が取得することもありません。</p>
+
+      <h2>5. 広告・行動追跡ゼロ</h2>
+      <p>QuietHeadには広告SDKや第三者の行動分析トラッカーを一切組み込んでいません。すべてのデータは端末内で完結しているため、設定画面からいつでも確認・書き出し・完全消去が可能です。</p>
+
+      <h2>6. 医療免責事項</h2>
+      <p>本アプリは診察時に医師へ経過を共有するための個人用症状記録ツールです。医療機器ではなく、医学的助言・診断・治療を提供するものではありません。</p>
+
+      <h2>7. お問い合わせ</h2>
+      <p>プライバシーに関するご質問は、<a class="keep-lang" href="./support.html">サポートページ</a>または <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a> までご連絡ください。</p>
+
+      <footer>
+        <a class="keep-lang" href="./terms.html">利用規約（EULA）</a>
+        <a class="keep-lang" href="./support.html">サポート・FAQ</a>
+        <a href="./index.html">QuietHead トップ</a>
+      </footer>
+    </main>
+
+    <!-- GERMAN (DSGVO / GDPR READY) -->
+    <main class="lang-section" data-lang="de">
+      <h1>Datenschutzerklärung</h1>
+      <div class="meta">Stand: Dezember 2026 · App: QuietHead (DSGVO-konform)</div>
+
+      <div class="box">
+        <p><strong>Kurzfassung:</strong> QuietHead erhebt, speichert, überträgt oder verkauft <strong>keine</strong> persönlichen Gesundheitsdaten. Alle deine Migräne-Einträge bleiben ausschließlich lokal auf deinem Gerät.</p>
+      </div>
+
+      <h2>1. 100 % lokale Speicherung &amp; eigene Backups</h2>
+      <p>QuietHead benötigt kein Benutzerkonto und betreibt keine Cloud- oder Backend-Datenbank für Gesundheitsdaten. Alle Einträge zu Schmerzstärke, Auslösern, Medikamenten, Symptomen und Notizen werden ausschließlich lokal auf deinem Endgerät gespeichert.</p>
+      <p>Du kannst jederzeit CSV-Tabellen, 1-seitige Arztberichte (PDF) sowie vollständige lokale JSON-Backups exportieren und beim Gerätewechsel wieder einlesen. Diese Dateien verbleiben vollständig unter deiner Kontrolle. Durch das Löschen der App oder über „Alle Einträge löschen“ werden alle lokalen Daten unwiderruflich entfernt.</p>
+
+      <h2>2. Optionale Luftdruckmessung &amp; 24h/48h-Luftdruckprognose</h2>
+      <p>Die automatische Luftdruckerfassung ist standardmäßig deaktiviert (Opt-in). Nur wenn du diese Funktion aktiv einschaltest oder manuell abrufst, fragt die App einmalig deinen ungefähren Standort ab, rundet die Koordinaten auf ca. 1 km Genauigkeit und ruft über die öffentliche Wetter-API Open-Meteo den lokalen Luftdruck (hPa) sowie die 24h/48h-Vorhersage ab.</p>
+      <p>Deine Koordinaten werden <strong>niemals gespeichert</strong>, nicht mit einer Person verknüpft und nicht an Server von QuietHead übertragen.</p>
+
+      <h2>3. Optionale biometrische Sperre &amp; lokale Erinnerungen</h2>
+      <p>Eine aktivierte Face-ID-/Touch-ID-Sperre wird ausschließlich über die Sicherheitsfunktionen deines Betriebssystems ausgeführt; QuietHead erhält keinen Zugriff auf biometrische Daten. Tägliche Erinnerungen werden rein lokal auf deinem Gerät geplant.</p>
+
+      <h2>4. In-App-Abonnements &amp; anonyme Kaufprüfung</h2>
+      <p>Optionale QuietHead-Pro-Abonnements und der Einmalkauf werden sicher über den Apple App Store (bzw. Google Play) abgewickelt. Zur technischen Prüfung der Kaufberechtigung nutzen wir RevenueCat ausschließlich mit einer anonymen, zufällig erzeugten Kennung ohne Personenbezug und ohne Werbe-Tracking. Tagebuch- oder Gesundheitsdaten werden hierbei niemals übermittelt. QuietHead erhält keinerlei Zahlungs- oder Kreditkartendaten.</p>
+
+      <h2>5. Keine Werbe-Tracker &amp; deine Rechte nach DSGVO</h2>
+      <p>QuietHead enthält keine Werbe-SDKs, keine Analyse-Tracker Dritter und gibt keine Daten an Dritte weiter. Da wir selbst keine personenbezogenen Gesundheitsdaten verarbeiten oder speichern, kannst du dein Recht auf Auskunft, Datenübertragbarkeit (CSV / JSON) und Löschung gemäß DSGVO jederzeit unmittelbar und vollständig in den App-Einstellungen ausüben.</p>
+
+      <h2>6. Medizinischer Hinweis</h2>
+      <p>QuietHead ist ein persönliches Symptomtagebuch zur Unterstützung des Gesprächs mit Ärztinnen und Ärzten. Die App ist kein Medizinprodukt und ersetzt weder medizinische Beratung noch Diagnose oder Behandlung.</p>
+
+      <h2>7. Kontakt</h2>
+      <p>Verantwortlicher Kontakt für Datenschutzfragen: <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a> · Weitere Hilfe findest du auf unserer <a class="keep-lang" href="./support.html">Support-Seite</a>.</p>
+
+      <footer>
+        <a class="keep-lang" href="./terms.html">Nutzungsbedingungen (EULA)</a>
+        <a class="keep-lang" href="./support.html">Hilfe &amp; FAQ</a>
+        <a href="./index.html">QuietHead Startseite</a>
+      </footer>
+    </main>
+
+    <!-- TRADITIONAL CHINESE -->
+    <main class="lang-section" data-lang="zh-TW">
+      <h1>隱私權政策</h1>
+      <div class="meta">生效日期：2026 年 12 月 · 應用程式：靜緩 QuietHead</div>
+
+      <div class="box">
+        <p><strong>核心承諾：</strong>QuietHead <strong>不會</strong>收集、儲存、上傳或出售您的任何個人健康資料。您記錄的所有偏頭痛日記與備註僅保留在您自己的裝置本機。</p>
+      </div>
+
+      <h2>1. 100% 本機儲存與自主備份</h2>
+      <p>QuietHead 免註冊帳號，也不架設任何後端健康資料庫。您記錄的發作時間、痛感等級、用藥、誘因、症狀、自訂清單與備註全部僅存於您的裝置本機。</p>
+      <p>您可隨時免費匯出 CSV 表格、醫師臨床 PDF 報告，或匯出／匯入完整本機 JSON 備份檔以便換機還原，所有檔案均完全由您自主掌控。當您移除 App 或點擊「清空全部記錄」時，本機資料即永久刪除。</p>
+
+      <h2>2. 選用功能：本機氣壓記錄與 24h / 48h 氣壓驟降預報</h2>
+      <p>自動氣壓功能預設為關閉。僅當您主動開啟「自動記錄氣壓」或點擊擷取氣壓時，App 才會於當下讀取粗略定位（座標模糊化至約 1 公里精度），並向公開氣象介面（Open-Meteo）查詢當地氣壓（hPa）與 24h/48h 氣壓預報。</p>
+      <p>您的定位座標<strong>絕不會被儲存</strong>、絕不關聯任何個人身分，亦不會傳送至 QuietHead 伺服器。</p>
+
+      <h2>3. 選用功能：Face ID 隱私鎖與本機通知</h2>
+      <p>生物辨識隱私鎖（Face ID / Touch ID）完全由裝置作業系統原生處理，QuietHead 無法存取任何生物特徵資料。每日溫和提醒亦完全透過裝置本機排程觸發。</p>
+
+      <h2>4. 選用訂閱與匿名憑證驗證</h2>
+      <p>選用的 QuietHead Pro 訂閱與終身解鎖均透過 Apple App Store（或 Google Play）安全結帳。我們僅透過 RevenueCat 以不關聯個人身分的匿名隨機識別碼驗證購買憑證，絕不用於廣告追蹤，亦絕不傳送任何健康日記內容。QuietHead 無法接觸您的信用卡或帳單資訊。</p>
+
+      <h2>5. 零廣告追蹤與完整資料控制權</h2>
+      <p>QuietHead 不含任何廣告 SDK 或第三方行為分析追蹤器。您可隨時於「設定」頁面自由檢視、匯出（CSV / JSON）或永久刪除全部本機資料。</p>
+
+      <h2>6. 非醫療免責聲明</h2>
+      <p>QuietHead 為個人症狀日記工具，僅供整理就醫紀錄與醫師溝通參考，並非醫療器材，不提供醫療診斷、治療或處方建議。</p>
+
+      <h2>7. 聯絡我們</h2>
+      <p>若您對隱私保護有任何疑問，歡迎瀏覽<a class="keep-lang" href="./support.html">說明與支援頁</a>或來信 <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a>。</p>
+
+      <footer>
+        <a class="keep-lang" href="./terms.html">使用條款（EULA）</a>
+        <a class="keep-lang" href="./support.html">說明中心與 FAQ</a>
+        <a href="./index.html">QuietHead 首頁</a>
+      </footer>
+    </main>
+
+    <!-- SIMPLIFIED CHINESE -->
+    <main class="lang-section" data-lang="zh">
+      <h1>隐私政策</h1>
+      <div class="meta">生效日期：2026 年 12 月 · 应用名称：静缓 QuietHead</div>
+
+      <div class="box">
+        <p><strong>核心承诺：</strong>QuietHead <strong>不会</strong>收集、存储、上传或出售你的任何个人健康数据。你记录的所有偏头痛日记与备注仅保留在你自己的设备本地。</p>
+      </div>
+
+      <h2>1. 100% 纯本地存储与自主备份</h2>
+      <p>QuietHead 无需注册账号，不架设任何后端健康数据库。你的所有发作时间、痛感评分、用药、诱因、伴随症状、自定义清单与备注均仅保存在设备本地。</p>
+      <p>你可以随时免费导出 CSV 表格、医生临床 PDF 报告，或导出/导入本地完整 JSON 备份文件用于换机恢复，导出的文件完全由你自己保管。卸载 App 或点击「清空全部记录」将永久清除设备上的本地数据。</p>
+
+      <h2>2. 可选功能：本地气压记录与 24h / 48h 气压骤降预报</h2>
+      <p>自动气压记录默认关闭。仅当你主动开启「自动记录气压」或点击获取气压时，App 才会在该次请求时读取粗略定位（坐标模糊化至约 1 公里精度），并向公开气象接口（Open-Meteo）查询当地气压值（hPa）及未来 24h/48h 气压趋势预报。</p>
+      <p>你的定位坐标<strong>绝不存储</strong>、绝不关联个人身份，也绝不会发送至 QuietHead 服务器。</p>
+
+      <h2>3. 可选功能：面容隐私锁与本地提醒通知</h2>
+      <p>面容 / 触控 ID 隐私锁完全由设备系统底层原生校验，QuietHead 无法获取任何生物识别信息。每日记录提醒也仅在设备本地定时触发，不经过推送服务器。</p>
+
+      <h2>4. 可选会员订阅与匿名收据校验</h2>
+      <p>可选的 QuietHead Pro 订阅及终身解锁均由 Apple App Store（或 Google Play）安全结算。我们仅通过 RevenueCat 使用不关联个人身份的匿名随机标识校验商店内购凭证，绝不用于广告追踪，也绝不传输任何健康日记内容。QuietHead 无法获取你的银行卡或账单详情。</p>
+
+      <h2>5. 零广告追踪与完全数据控制权</h2>
+      <p>QuietHead 不接入任何广告 SDK 或第三方行为分析追踪工具。你可以随时在「设置」中查看、导出（CSV / JSON）或永久删除全部本地记录。</p>
+
+      <h2>6. 医疗免责声明</h2>
+      <p>QuietHead 是一款个人症状记录与就医整理工具，仅供与专业医生沟通时作为辅助参考，不属于医疗器械，不提供医疗诊断、治疗或用药建议。</p>
+
+      <h2>7. 联系我们</h2>
+      <p>如对隐私政策有任何疑问，请访问<a class="keep-lang" href="./support.html">帮助支持页</a>或发送邮件至 <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a>。</p>
+
+      <footer>
+        <a class="keep-lang" href="./terms.html">使用条款（EULA）</a>
+        <a class="keep-lang" href="./support.html">帮助支持与常见问题</a>
+        <a href="./index.html">QuietHead 官网首页</a>
+      </footer>
+    </main>
   </div>
+
+  <script>
+    (function () {
+      var VALID = ['en', 'ja', 'de', 'zh-TW', 'zh'];
+      var TITLES = {
+        en: 'Privacy Policy — QuietHead',
+        ja: 'プライバシーポリシー — QuietHead',
+        de: 'Datenschutzerklärung — QuietHead',
+        'zh-TW': '隱私權政策 — QuietHead',
+        zh: '隐私政策 — QuietHead'
+      };
+
+      function normalizeLang(raw) {
+        if (!raw) return null;
+        var s = String(raw).trim().toLowerCase().replace(/_/g, '-');
+        if (s === 'en' || s.indexOf('en-') === 0) return 'en';
+        if (s === 'ja' || s.indexOf('ja-') === 0) return 'ja';
+        if (s === 'de' || s.indexOf('de-') === 0) return 'de';
+        if (s === 'zh-tw' || s === 'zh-hk' || s === 'zh-mo' || s.indexOf('zh-hant') === 0) return 'zh-TW';
+        if (s === 'zh' || s.indexOf('zh-') === 0) return 'zh';
+        return null;
+      }
+
+      function detectInitialLang() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var fromUrl = normalizeLang(params.get('lang'));
+          if (fromUrl) return fromUrl;
+        } catch (e) {}
+        var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language];
+        for (var i = 0; i < list.length; i++) {
+          var matched = normalizeLang(list[i]);
+          if (matched) return matched;
+        }
+        return 'en';
+      }
+
+      window.setLang = function (lang, skipUrl) {
+        if (VALID.indexOf(lang) === -1) lang = 'en';
+        document.documentElement.lang = lang;
+        document.title = TITLES[lang] || TITLES.en;
+
+        document.querySelectorAll('.lang-section').forEach(function (el) {
+          el.classList.toggle('active', el.getAttribute('data-lang') === lang);
+        });
+        document.querySelectorAll('.lang-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+        document.querySelectorAll('a.keep-lang').forEach(function (a) {
+          var base = a.getAttribute('href').split('?')[0];
+          a.setAttribute('href', base + '?lang=' + encodeURIComponent(lang));
+        });
+
+        if (!skipUrl && window.history && window.history.replaceState) {
+          try {
+            var u = new URL(window.location.href);
+            u.searchParams.set('lang', lang);
+            window.history.replaceState({}, '', u.toString());
+          } catch (e) {}
+        }
+      };
+
+      setLang(detectInitialLang(), true);
+    })();
+  </script>
 </body>
 </html>

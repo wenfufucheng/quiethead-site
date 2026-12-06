@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Use — QuietHead</title>
+  <style>
+    :root {
+      --bg: #0E1012;
+      --surface: #16191D;
+      --border: #2A2F37;
+      --text: #D8D6CF;
+      --muted: #939AA4;
+      --accent: #C99B6D;
+      --accent-soft: rgba(201, 155, 109, 0.14);
+      --accent-border: rgba(201, 155, 109, 0.42);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "PingFang TC", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 28px 22px 84px; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn:hover { color: var(--text); border-color: var(--accent-border); }
+    .lang-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+    h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.3px; }
+    h2 { font-size: 17.5px; color: var(--accent); margin-top: 28px; margin-bottom: 8px; }
+    p, li { color: var(--muted); font-size: 14.5px; margin: 0 0 12px; }
+    ul { padding-left: 20px; margin: 0 0 14px; }
+    strong { color: var(--text); }
+    .meta { font-size: 13px; color: #6E7580; margin-bottom: 22px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin: 18px 0 24px;
+    }
+    .box p { margin: 0; color: var(--text); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 42px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="back-link" href="./index.html">&larr; QuietHead</a>
+      <div class="lang-bar" role="tablist" aria-label="Language">
+        <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" data-lang="ja" onclick="setLang('ja')">日本語</button>
+        <button class="lang-btn" data-lang="de" onclick="setLang('de')">Deutsch</button>
+        <button class="lang-btn" data-lang="zh-TW" onclick="setLang('zh-TW')">繁體中文</button>
+        <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">简体中文</button>
+      </div>
+    </header>
+
+    <!-- ENGLISH -->
+    <main class="lang-section active" data-lang="en">
+      <h1>Terms of Use (EULA)</h1>
+      <div class="meta">Effective Date: December 2026 · App: QuietHead</div>
+
+      <div class="box">
+        <p><strong>Key Summary:</strong> QuietHead is a personal migraine symptom diary — not a medical device. Optional Pro subscriptions auto-renew through Apple unless canceled at least 24 hours before renewal, and you can cancel anytime in iOS Settings.</p>
+      </div>
+
+      <h2>1. Acceptance &amp; Apple Standard EULA</h2>
+      <p>By downloading or using QuietHead, you agree to these Terms of Use. For copies obtained via the Apple App Store, your use is also governed by <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple's Standard Licensed Application End User License Agreement (EULA)</a>, which is incorporated herein by reference.</p>
+
+      <h2>2. Not a Medical Device (Health Disclaimer)</h2>
+      <p>QuietHead is provided strictly for personal symptom journaling, organization, and informational weather tracking to support discussions with qualified healthcare professionals. QuietHead is <strong>not</strong> a medical device and does not diagnose, treat, cure, prevent, or provide medical advice for migraines or any other health condition. Always consult a physician for medical decisions or sudden, severe, or changing neurological symptoms.</p>
+
+      <h2>3. QuietHead Pro Subscriptions, Free Trials &amp; Auto-Renewal</h2>
+      <ul>
+        <li>QuietHead offers optional auto-renewing subscriptions (Monthly and Annual, with an optional 7-day free trial where eligible) as well as a one-time Lifetime unlock.</li>
+        <li>Payment is charged to your Apple ID (or Google Play) account upon confirmation of purchase, or at the end of any free trial period.</li>
+        <li>Subscriptions automatically renew unless auto-renew is turned off at least <strong>24 hours before the end of the current period</strong>. Your account will be charged for renewal within 24 hours prior to the end of the current period at the rate shown in your local App Store.</li>
+        <li>You can manage or cancel your subscription anytime in iPhone <strong>Settings &rarr; [Your Name] &rarr; Subscriptions</strong>. Any unused portion of a free trial is forfeited when you purchase a subscription.</li>
+        <li>Billing and refund requests are handled directly by Apple (or Google Play) according to their store policies.</li>
+      </ul>
+
+      <h2>4. Local Data &amp; Your Backup Responsibility</h2>
+      <p>Because QuietHead stores all diary data 100% locally on your device with zero cloud servers, we cannot recover lost data if your device is lost, damaged, or wiped. Please use QuietHead's built-in <strong>Export Full Backup (JSON)</strong> or <strong>Export CSV</strong> tools periodically before switching or resetting devices.</p>
+
+      <h2>5. Optional Weather &amp; Barometric Data</h2>
+      <p>Optional barometric pressure readings and 24h/48h drop alerts rely on public third-party meteorological data (Open-Meteo) and are provided "as is" without guarantee of uninterrupted availability or forecasting accuracy.</p>
+
+      <h2>6. Intellectual Property, Liability &amp; Contact</h2>
+      <p>QuietHead, its interface design, code, and branding remain the intellectual property of its developer. To the maximum extent permitted by applicable law, QuietHead is provided "as is" without warranties of any kind. Nothing in these terms limits mandatory consumer rights under your local law.</p>
+      <p>Questions? Contact <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a> or visit our <a class="keep-lang" href="./support.html">Support Page</a>.</p>
+
+      <footer>
+        <a class="keep-lang" href="./privacy.html">Privacy Policy</a>
+        <a class="keep-lang" href="./support.html">Support &amp; FAQ</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard EULA</a>
+      </footer>
+    </main>
+
+    <!-- JAPANESE -->
+    <main class="lang-section" data-lang="ja">
+      <h1>利用規約（EULA）</h1>
+      <div class="meta">施行日：2026年12月 · アプリ名：QuietHead</div>
+
+      <div class="box">
+        <p><strong>ポイント：</strong>QuietHeadは医療機器ではなく個人用の症状記録アプリです。任意のProサブスクリプションは更新日の24時間前までに解約しない限り自動更新され、iPhoneの「設定」からいつでも解約できます。</p>
+      </div>
+
+      <h2>1. 規約への同意および Apple 標準 EULA</h2>
+      <p>QuietHeadをダウンロードまたは利用することにより、本利用規約に同意したものとみなされます。Apple App Store経由で入手した場合、<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 標準エンドユーザー使用許諾契約（Standard EULA）</a>も併せて適用されます。</p>
+
+      <h2>2. 医療機器ではないこと（医療免責事項）</h2>
+      <p>本アプリは個人の症状経過を整理し、医師との診察に役立てるための記録・参考ツールです。医療機器ではなく、片頭痛やその他の疾患の診断・治療・予防・医学的助言を行うものではありません。急激な症状の変化や服薬判断については必ず医師へご相談ください。</p>
+
+      <h2>3. QuietHead Pro サブスクリプションと自動更新</h2>
+      <ul>
+        <li>任意の有料プランとして、自動更新サブスクリプション（月額・年額／対象時は7日間無料トライアル付き）および買い切り（ライフタイム）プランを提供しています。</li>
+        <li>お支払いは購入確定時（無料トライアルがある場合はトライアル終了時）にApple ID（またはGoogle Play）アカウントへ請求されます。</li>
+        <li>サブスクリプションは、現在の契約期間終了の<strong>24時間前までに</strong>自動更新をオフにしない限り自動的に更新されます。</li>
+        <li>プランの変更・解約はいつでも iPhone の<strong>「設定」&rarr;「Apple Account」&rarr;「サブスクリプション」</strong>から行えます。無料トライアルの未使用期間は有料購入時に失効します。</li>
+        <li>決済・返金手続きは Apple（または Google Play）の規約に基づきストア側で処理されます。</li>
+      </ul>
+
+      <h2>4. 端末内データとバックアップの責任</h2>
+      <p>QuietHeadはプライバシー保護のためクラウドサーバーに記録を保存しません。端末の紛失・破損・初期化に伴うデータ消失は当社では復元できないため、機種変更前などは設定画面の「完全バックアップを書き出す (JSON)」または「CSV書き出し」をご利用ください。</p>
+
+      <h2>5. 気圧データ・予報について</h2>
+      <p>任意の気圧記録および24h/48h気圧低下予報は外部の公開気象データ（Open-Meteo）を使用しており、常時稼働や予報精度を保証するものではありません。</p>
+
+      <h2>6. 知的財産・免責・お問い合わせ</h2>
+      <p>本アプリのデザイン・プログラム・商標等の権利は開発者に帰属します。適用法令で認められる範囲において、本アプリは「現状有姿」で提供されます。お問い合わせは <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a> までご連絡ください。</p>
+
+      <footer>
+        <a class="keep-lang" href="./privacy.html">プライバシーポリシー</a>
+        <a class="keep-lang" href="./support.html">サポート・FAQ</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 標準 EULA</a>
+      </footer>
+    </main>
+
+    <!-- GERMAN -->
+    <main class="lang-section" data-lang="de">
+      <h1>Nutzungsbedingungen (EULA)</h1>
+      <div class="meta">Stand: Dezember 2026 · App: QuietHead</div>
+
+      <div class="box">
+        <p><strong>Wichtigste Punkte:</strong> QuietHead ist ein persönliches Symptomtagebuch und kein Medizinprodukt. Optionale Pro-Abos verlängern sich automatisch über Apple, sofern sie nicht mindestens 24 Stunden vor Ablauf gekündigt werden.</p>
+      </div>
+
+      <h2>1. Geltung &amp; Apple Standard-EULA</h2>
+      <p>Mit dem Herunterladen oder der Nutzung von QuietHead stimmst du diesen Nutzungsbedingungen zu. Für über den Apple App Store bezogene Versionen gilt ergänzend die <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard-Endbenutzer-Lizenzvereinbarung (EULA)</a>.</p>
+
+      <h2>2. Kein Medizinprodukt (Medizinischer Haftungsausschluss)</h2>
+      <p>QuietHead dient ausschließlich der persönlichen Dokumentation von Migräne-Symptomen zur Vorbereitung auf Arztgespräche. Die App ist <strong>kein Medizinprodukt</strong> und bietet keine medizinische Beratung, Diagnose, Behandlung oder Prävention. Suche bei plötzlichen, ungewöhnlich starken oder neuartigen Kopfschmerzen unverzüglich ärztliche Hilfe auf.</p>
+
+      <h2>3. QuietHead Pro Abonnements, Testphase &amp; Kündigung</h2>
+      <ul>
+        <li>QuietHead bietet optionale Abonnements (Monats- und Jahresabo, ggf. mit 7-tägiger kostenloser Testphase) sowie einen einmaligen Lifetime-Kauf an.</li>
+        <li>Die Zahlung erfolgt über deine Apple-ID (bzw. Google Play) nach Kaufbestätigung oder nach Ablauf der Testphase.</li>
+        <li>Abonnements verlängern sich automatisch, sofern die automatische Verlängerung nicht mindestens <strong>24 Stunden vor Ablauf des aktuellen Zeitraums</strong> deaktiviert wird.</li>
+        <li>Du kannst dein Abo jederzeit unter iPhone <strong>Einstellungen &rarr; [Dein Name] &rarr; Abonnements</strong> verwalten oder kündigen. Etwaige nicht genutzte Tage einer kostenlosen Testphase verfallen beim Abschluss eines kostenpflichtigen Abos.</li>
+        <li>Abrechnungen, Widerrufe und Rückerstattungen werden direkt durch Apple bzw. Google gemäß deren Store-Bedingungen abgewickelt.</li>
+      </ul>
+
+      <h2>4. Lokale Datenspeicherung &amp; Eigenverantwortung für Backups</h2>
+      <p>Da QuietHead alle Einträge zu 100 % lokal speichert und keine Cloud-Server betreibt, können wir verlorene Daten bei Geräteverlust oder Zurücksetzen nicht wiederherstellen. Bitte nutze regelmäßig die integrierte Funktion <strong>Voll-Backup exportieren (JSON)</strong> oder <strong>CSV-Export</strong>.</p>
+
+      <h2>5. Optionale Wetter- und Luftdruckdaten</h2>
+      <p>Die optionale Luftdruck- und 24h/48h-Prognose nutzt öffentliche Wetterdaten von Open-Meteo und wird ohne Gewähr für ununterbrochene Verfügbarkeit oder Prognosegenauigkeit bereitgestellt.</p>
+
+      <h2>6. Urheberrecht, Haftung &amp; Kontakt</h2>
+      <p>Alle Rechte an App, Design und Code liegen beim Entwickler. Die Haftung ist, soweit gesetzlich zulässig, auf Vorsatz und grobe Fahrlässigkeit beschränkt; zwingende gesetzliche Verbraucherrechte sowie Ansprüche wegen Verletzung von Leben, Körper oder Gesundheit bleiben unberührt.</p>
+      <p>Kontakt: <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a> · <a class="keep-lang" href="./support.html">Hilfe &amp; FAQ</a></p>
+
+      <footer>
+        <a class="keep-lang" href="./privacy.html">Datenschutzerklärung</a>
+        <a class="keep-lang" href="./support.html">Hilfe &amp; FAQ</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard-EULA</a>
+      </footer>
+    </main>
+
+    <!-- TRADITIONAL CHINESE -->
+    <main class="lang-section" data-lang="zh-TW">
+      <h1>使用條款（EULA）</h1>
+      <div class="meta">生效日期：2026 年 12 月 · 應用程式：靜緩 QuietHead</div>
+
+      <div class="box">
+        <p><strong>重點摘要：</strong>QuietHead 為個人症狀日記工具，非醫療器材。選用 Pro 訂閱將於到期前 24 小時自動續訂，您隨時可在 iPhone「設定」中取消。</p>
+      </div>
+
+      <h2>1. 條款同意與 Apple 標準 EULA</h2>
+      <p>下載或使用 QuietHead 即表示您同意本使用條款。透過 Apple App Store 下載的版本同時適用 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 標準最終使用者授權協議（Standard EULA）</a>。</p>
+
+      <h2>2. 非醫療器材與健康免責聲明</h2>
+      <p>QuietHead 僅供個人記錄偏頭痛症狀與整理就醫資料之用，<strong>並非醫療器材</strong>，不提供任何醫療建議、診斷、治療或疾病預防功能。如遇突發劇烈頭痛或症狀異常變化，請立即諮詢專業醫師。</p>
+
+      <h2>3. QuietHead Pro 訂閱、免費試用與自動續訂</h2>
+      <ul>
+        <li>QuietHead 提供選用的自動續訂方案（月訂、年訂，符合資格時享 7 天免費試用）以及一次性買斷（終身版）。</li>
+        <li>費用將於確認購買時（或免費試用結束後）向您的 Apple ID（或 Google Play）帳號扣款。</li>
+        <li>除非您在當前計費週期結束前至少 <strong>24 小時</strong>關閉自動續訂，否則訂閱將自動續期並依商店顯示價格扣款。</li>
+        <li>您隨時可於 iPhone<strong>「設定」&rarr;「Apple 帳號」&rarr;「訂閱項目」</strong>管理或取消訂閱。若於試用期間購買正式方案，未使用的試用天數將失效。</li>
+        <li>付款與退款均由 Apple（或 Google Play）依平台規範直接處理。</li>
+      </ul>
+
+      <h2>4. 本機資料與備份責任</h2>
+      <p>因 QuietHead 採用 100% 純本機儲存且不設雲端伺服器，若裝置遺失、損壞或重置，我們無法代為復原資料。請於換機前定期使用設定中的「匯出完整備份 (JSON)」或「匯出 CSV」保存檔案。</p>
+
+      <h2>5. 選用氣壓與氣象預報</h2>
+      <p>選用的當地氣壓與 24h/48h 預報資料來源於公開氣象服務（Open-Meteo），依現況提供，不保證服務永不中斷或預報絕對準確。</p>
+
+      <h2>6. 智慧財產權、責任限制與聯絡方式</h2>
+      <p>本應用程式之介面、程式碼與品牌歸開發者所有。在適用法律允許的最大範圍內，本服務依「現況」提供。如有疑問請聯絡 <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a>。</p>
+
+      <footer>
+        <a class="keep-lang" href="./privacy.html">隱私權政策</a>
+        <a class="keep-lang" href="./support.html">說明中心與 FAQ</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 標準 EULA</a>
+      </footer>
+    </main>
+
+    <!-- SIMPLIFIED CHINESE -->
+    <main class="lang-section" data-lang="zh">
+      <h1>使用条款（EULA）</h1>
+      <div class="meta">生效日期：2026 年 12 月 · 应用名称：静缓 QuietHead</div>
+
+      <div class="box">
+        <p><strong>核心提示：</strong>QuietHead 是个人症状记录工具，并非医疗器械。可选的 Pro 订阅将按周期自动续费，除非在到期前至少 24 小时取消，你随时可在 iPhone「设置」中管理或退订。</p>
+      </div>
+
+      <h2>1. 条款接受与 Apple 标准 EULA</h2>
+      <p>下载或使用 QuietHead 即代表你同意本使用条款。通过 Apple App Store 获取的 iOS 版本同时受 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 标准最终用户许可协议（Standard EULA）</a> 约束。</p>
+
+      <h2>2. 非医疗器械与健康免责声明</h2>
+      <p>QuietHead 仅用于个人症状日记整理、气压趋势参考及就医沟通辅助，<strong>不属于医疗器械</strong>，不提供任何医疗诊断、治疗方案、处方或预防建议。如出现突发剧烈头痛或神经系统异常症状，请务必及时就医。</p>
+
+      <h2>3. QuietHead Pro 订阅、免费试用与自动续费规则</h2>
+      <ul>
+        <li>QuietHead 提供可选的自动续费订阅（月付、年付，符合条件时提供 7 天免费试用）以及一次性终身买断方案。</li>
+        <li>费用将在确认购买时（或免费试用期结束后）通过你的 Apple ID（或 Google Play）账户扣除。</li>
+        <li>除非你在当前订阅周期结束前至少 <strong>24 小时</strong>关闭自动续费，否则订阅将自动续期并按商店标示价格扣费。</li>
+        <li>你可随时在 iPhone<strong>「设置」&rarr;「Apple 账户」&rarr;「订阅」</strong>中修改或取消订阅。在试用期内提前购买正式方案，剩余未用试用期将自动失效。</li>
+        <li>所有扣费与退款申请均由 Apple（或 Google Play）按官方商店规则直接处理。</li>
+      </ul>
+
+      <h2>4. 本地数据与个人备份责任</h2>
+      <p>由于 QuietHead 坚持 100% 纯本地存储且不设云端服务器，若设备丢失、损坏或抹除，我们无法替你找回记录。请在换机或重置前，定期通过设置中的「导出完整备份 (JSON)」或「导出 CSV」妥善保存备份。</p>
+
+      <h2>5. 可选气压与天气预报说明</h2>
+      <p>可选的当地气压与 24h/48h 骤降预报依赖公开第三方气象数据（Open-Meteo），按“现状”提供，不承诺服务绝对不中断或预报绝对精确。</p>
+
+      <h2>6. 知识产权、责任限制与联系我们</h2>
+      <p>QuietHead 的界面设计、代码与品牌标识归开发者所有。在适用法律允许的最大范围内，本应用按“现状”提供，不构成任何明示或默示担保。如有疑问请联系 <a href="mailto:weng35292@gmail.com">weng35292@gmail.com</a>。</p>
+
+      <footer>
+        <a class="keep-lang" href="./privacy.html">隐私政策</a>
+        <a class="keep-lang" href="./support.html">帮助支持与常见问题</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 标准 EULA</a>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var VALID = ['en', 'ja', 'de', 'zh-TW', 'zh'];
+      var TITLES = {
+        en: 'Terms of Use — QuietHead',
+        ja: '利用規約 — QuietHead',
+        de: 'Nutzungsbedingungen — QuietHead',
+        'zh-TW': '使用條款 — QuietHead',
+        zh: '使用条款 — QuietHead'
+      };
+
+      function normalizeLang(raw) {
+        if (!raw) return null;
+        var s = String(raw).trim().toLowerCase().replace(/_/g, '-');
+        if (s === 'en' || s.indexOf('en-') === 0) return 'en';
+        if (s === 'ja' || s.indexOf('ja-') === 0) return 'ja';
+        if (s === 'de' || s.indexOf('de-') === 0) return 'de';
+        if (s === 'zh-tw' || s === 'zh-hk' || s === 'zh-mo' || s.indexOf('zh-hant') === 0) return 'zh-TW';
+        if (s === 'zh' || s.indexOf('zh-') === 0) return 'zh';
+        return null;
+      }
+
+      function detectInitialLang() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var fromUrl = normalizeLang(params.get('lang'));
+          if (fromUrl) return fromUrl;
+        } catch (e) {}
+        var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language];
+        for (var i = 0; i < list.length; i++) {
+          var matched = normalizeLang(list[i]);
+          if (matched) return matched;
+        }
+        return 'en';
+      }
+
+      window.setLang = function (lang, skipUrl) {
+        if (VALID.indexOf(lang) === -1) lang = 'en';
+        document.documentElement.lang = lang;
+        document.title = TITLES[lang] || TITLES.en;
+
+        document.querySelectorAll('.lang-section').forEach(function (el) {
+          el.classList.toggle('active', el.getAttribute('data-lang') === lang);
+        });
+        document.querySelectorAll('.lang-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+        document.querySelectorAll('a.keep-lang').forEach(function (a) {
+          var base = a.getAttribute('href').split('?')[0];
+          a.setAttribute('href', base + '?lang=' + encodeURIComponent(lang));
+        });
+
+        if (!skipUrl && window.history && window.history.replaceState) {
+          try {
+            var u = new URL(window.location.href);
+            u.searchParams.set('lang', lang);
+            window.history.replaceState({}, '', u.toString());
+          } catch (e) {}
+        }
+      };
+
+      setLang(detectInitialLang(), true);
+    })();
+  </script>
+</body>
+</html>
