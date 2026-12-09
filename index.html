@@ -795,6 +795,8 @@
         fillList('proList', c.proItems);
 
         var q = '?lang=' + encodeURIComponent(lang);
+        document.getElementById('demoCta').href = './app/' + q;
+        document.getElementById('navDemo').href = './app/' + q;
         document.getElementById('privacyCta').href = './privacy.html' + q;
         document.getElementById('navCheck').href = './check.html' + q;
         document.getElementById('navPrivacy').href = './privacy.html' + q;
