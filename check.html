@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Migraine Visit Prep &amp; MOH Risk Check — QuietHead</title>
+  <meta
+    name="description"
+    content="Free 30-second private migraine consultation prep &amp; medication-overuse headache (MOH) self-check. 100% in-browser, zero sign-up, photophobia-safe dark UI."
+  />
+  <link rel="canonical" href="https://wenfufucheng.github.io/quiethead-site/check.html" />
+  <meta property="og:title" content="Free 30-Second Migraine Visit Prep &amp; MOH Check — QuietHead" />
+  <meta
+    property="og:description"
+    content="Check your monthly migraine days, acute medication overuse (MOH) threshold, Aura notes &amp; barometric trigger profile before your next neurologist visit."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wenfufucheng.github.io/quiethead-site/check.html" />
+  <meta property="og:image" content="https://wenfufucheng.github.io/quiethead-site/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://wenfufucheng.github.io/quiethead-site/og-cover.png" />
+  <link rel="icon" href="./icon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "QuietHead Migraine Visit Prep & MOH Self-Check",
+    "url": "https://wenfufucheng.github.io/quiethead-site/check.html",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free 30-second in-browser checklist to prepare monthly migraine days, medication-overuse headache (MOH) awareness, visual aura history, and weather triggers before a neurologist appointment."
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0E1012;
+      --surface: #16191D;
+      --elevated: #1E2229;
+      --border: #2A2F37;
+      --text: #E2E0D9;
+      --muted: #939AA4;
+      --accent: #C99B6D;
+      --accent-soft: rgba(201, 155, 109, 0.14);
+      --accent-border: rgba(201, 155, 109, 0.42);
+      --mild: #7CA88A;
+      --warn: #D9A05B;
+      --warn-bg: rgba(217, 160, 91, 0.13);
+      --severe: #C46C66;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 26px 20px 68px; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .back-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .back-brand img { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); }
+    .lang-bar {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent-soft); color: var(--accent); }
+    .badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    h1 { font-size: clamp(24px, 4.5vw, 34px); margin: 12px 0 8px; line-height: 1.22; color: #EFECE5; }
+    .lead { margin: 0 0 24px; color: var(--muted); font-size: 15px; }
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .q-title { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: #EFECE5; }
+    .opt-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opt-btn {
+      flex: 1 1 130px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .opt-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .result-box {
+      margin-top: 22px;
+      background: linear-gradient(180deg, #191D23 0%, #14171B 100%);
+      border: 1px solid var(--accent-border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .result-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .result-head h2 { margin: 0; font-size: 18px; color: var(--accent); }
+    .copy-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .alert-pill {
+      padding: 10px 13px;
+      border-radius: 11px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .alert-warn { background: var(--warn-bg); border-left: 3.5px solid var(--warn); color: #F0D5B2; }
+    .alert-ok { background: rgba(124, 168, 138, 0.12); border-left: 3.5px solid var(--mild); color: #CBE0D2; }
+    .checklist { margin: 12px 0 0; padding-left: 20px; color: var(--text); font-size: 14px; }
+    .checklist li { margin-bottom: 7px; }
+
+    .cta-panel {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .cta-panel h3 { margin: 0 0 6px; font-size: 16.5px; color: #EFECE5; }
+    .cta-panel p { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cta-primary {
+      display: inline-flex; align-items: center; padding: 11px 18px; border-radius: 12px;
+      background: var(--accent); color: #0E1012; font-weight: 700; font-size: 14px; text-decoration: none;
+    }
+    .cta-secondary {
+      display: inline-flex; align-items: center; padding: 11px 16px; border-radius: 12px;
+      background: var(--elevated); border: 1px solid var(--border); color: var(--text);
+      font-weight: 600; font-size: 13.5px; text-decoration: none;
+    }
+    .disclaimer { margin-top: 26px; font-size: 12px; color: #6B727D; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="back-brand" id="homeLink" href="./">
+        <img src="./icon.png" alt="QuietHead" />
+        <span id="brandText">QuietHead</span>
+      </a>
+      <div class="lang-bar">
+        <button class="lang-btn" data-lang="en" type="button">EN</button>
+        <button class="lang-btn" data-lang="ja" type="button">日本語</button>
+        <button class="lang-btn" data-lang="de" type="button">DE</button>
+        <button class="lang-btn" data-lang="zh-TW" type="button">繁中</button>
+      </div>
+    </header>
+
+    <span class="badge" id="toolBadge">FREE · 100% PRIVATE · NO DATA SENT</span>
+    <h1 id="toolTitle">30-Second Neurologist Visit Prep &amp; MOH Risk Check</h1>
+    <p class="lead" id="toolLead">
+      Answer 4 quick taps to see what your doctor will prioritize — including acute Medication-Overuse Headache (MOH) threshold and Visual Aura notes. Everything runs locally in your browser.
+    </p>
+
+    <div id="questionsWrap"></div>
+
+    <section class="result-box" aria-live="polite">
+      <div class="result-head">
+        <h2 id="resultTitle">Your Visit Prep Summary</h2>
+        <button class="copy-btn" id="copyBtn" type="button">Copy for My Doctor</button>
+      </div>
+      <div id="alertsWrap"></div>
+      <ul class="checklist" id="checklistEl"></ul>
+    </section>
+
+    <section class="cta-panel">
+      <h3 id="ctaTitle">Skip manual counting before every appointment</h3>
+      <p id="ctaDesc">
+        QuietHead logs attacks in 2 seconds on a warm Ultra-Dim dark screen, warns 48h ahead of sharp barometric pressure drops, and builds this entire summary as a printable 1-page A4 PDF — 100% on-device.
+      </p>
+      <div class="cta-row">
+        <a class="cta-primary" id="storeCta" href="./app/" style="display:none;" target="_blank" rel="noopener">Download on App Store</a>
+        <a class="cta-primary" id="demoCta" href="./app/">Try Free Live Web Demo →</a>
+        <a class="cta-secondary" id="learnMoreCta" href="./">About QuietHead</a>
+      </div>
+    </section>
+
+    <p class="disclaimer" id="disclaimer">
+      Educational preparation checklist only. Not medical advice or a clinical diagnosis. Always consult a qualified physician or neurologist.
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      var DATA = {
+        en: {
+          htmlLang: 'en',
+          title: 'Free Migraine Visit Prep & MOH Risk Check — QuietHead',
+          brand: 'QuietHead',
+          badge: 'FREE · 100% PRIVATE · ZERO DATA SENT',
+          h1: '30-Second Neurologist Visit Prep & MOH Risk Check',
+          lead: 'Tap 4 quick answers to organize what headache specialists prioritize — including Medication-Overuse Headache (MOH) risk and Visual Aura safety notes. Runs 100% locally in your browser.',
+          resultTitle: 'Your Visit Prep Summary',
+          copyBtn: 'Copy Summary',
+          copiedBtn: 'Copied ✓',
+          questions: [
+            { id: 'mmd', q: '1. Monthly migraine / headache days (last 30 days)', opts: [['0-3', '0–3 days'], ['4-7', '4–7 days'], ['8-14', '8–14 days'], ['15+', '15+ days']] },
+            { id: 'med', q: '2. Days taking acute painkillers or triptans per month', opts: [['0-5', '0–5 days'], ['6-9', '6–9 days'], ['10-14', '10–14 days'], ['15+', '15+ days']] },
+            { id: 'aura', q: '3. Visual aura (zig-zags, blind spots, tingling) before pain?', opts: [['yes', 'Yes / Sometimes'], ['no', 'No / Unsure']] },
+            { id: 'weather', q: '4. Do storms or barometric pressure drops trigger attacks?', opts: [['yes', 'Yes, often'], ['unsure', 'Not sure yet'], ['no', 'Rarely']] }
+          ],
+          mohHigh: '⚠️ Medication-Overuse Headache (MOH) watch: Taking triptans or combination acute meds ≥10 days/month (or simple analgesics ≥15 days/month) can cause rebound headaches. Bring an exact monthly med-day count to your doctor.',
+          mohOk: '✓ Acute medication frequency is below the typical 10-day/month MOH watch threshold — keep tracking to stay in the safe zone.',
+          mmdChronic: '📌 Chronic frequency flag (15+ headache days/month): Neurologists typically evaluate preventive treatment plans (CGRP, beta-blockers, etc.) with a 3–6 month day count.',
+          mmdPreventive: '📌 Preventive discussion zone (4–14 days/month): Bringing your monthly day count + which acute meds worked helps your doctor decide if preventive options fit you.',
+          mmdLow: '✓ Low monthly frequency (0–3 days/month): Focus your visit on finding the fastest, most reliable acute rescue medication.',
+          items: {
+            auraYes: 'Highlight Visual Aura history early — it directly guides safe prescription choices (e.g., estrogen-containing meds & triptan timing).',
+            auraNo: 'Note typical accompanying symptoms (photophobia, nausea, neck pain) and whether pain is one-sided.',
+            weatherYes: 'Track 48-hour barometric pressure drops alongside attacks so you can plan hydration, rest, and rescue meds ahead of fronts.',
+            weatherUnsure: 'Auto-recording local hPa pressure at attack onset for 30 days reveals whether weather drops are a hidden trigger.',
+            medRate: 'Bring a relief-rate comparison of your rescue meds (Full / Partial / No Relief) — doctors adjust prescriptions much faster with real scores.'
+          },
+          ctaTitle: 'Skip manual counting before every doctor visit',
+          ctaDesc: 'QuietHead logs attacks in 2 seconds on a warm Ultra-Dim dark screen, warns 48h ahead of barometric pressure drops, and turns your logs into a 1-page neurologist A4 PDF — 100% on-device.',
+          storeBtn: 'Download QuietHead on App Store',
+          demoBtn: 'Try Free Live Web Demo →',
+          demoSecondary: 'Try Live Web Demo',
+          learnMore: 'Back to QuietHead',
+          disclaimer: 'Educational preparation checklist only. Not medical advice or diagnosis. Always consult a qualified physician or neurologist.'
+        },
+        ja: {
+          htmlLang: 'ja',
+          title: '無料・片頭痛の通院準備＆薬物乱用頭痛(MOH)セルフチェック — QuietHead',
+          brand: 'QuietHead',
+          badge: '無料 · 完全ブラウザ内処理 · データ送信なし',
+          h1: '30秒で整理：頭痛外来の受診準備＆服薬過多（MOH）チェック',
+          lead: '4つタップするだけで、神経内科・頭痛外来で必ず聞かれる要点（月間頭痛日数・飲み過ぎリスク・前兆の有無）を整理できます。入力内容は一切サーバーに送信されません。',
+          resultTitle: 'あなたの受診メモ要約',
+          copyBtn: 'メモをコピー',
+          copiedBtn: 'コピー済み ✓',
+          questions: [
+            { id: 'mmd', q: '1. 直近1ヶ月の頭痛・片頭痛があった日数', opts: [['0-3', '0〜3日'], ['4-7', '4〜7日'], ['8-14', '8〜14日'], ['15+', '15日以上']] },
+            { id: 'med', q: '2. 鎮痛薬やトリプタンなど頓服薬を飲んだ日数／月', opts: [['0-5', '0〜5日'], ['6-9', '6〜9日'], ['10-14', '10〜14日'], ['15+', '15日以上']] },
+            { id: 'aura', q: '3. 痛みの前に閃輝暗点（ギザギザの光・視野欠損）などの前兆は？', opts: [['yes', 'ある／時々ある'], ['no', 'ない／不明']] },
+            { id: 'weather', q: '4. 雨や台風・急な気圧低下で頭痛が出やすいですか？', opts: [['yes', 'よくある'], ['unsure', 'まだ分からない'], ['no', 'あまりない']] }
+          ],
+          mohHigh: '⚠️ 薬剤の使用過多による頭痛（MOH）に注意：トリプタンや複合鎮痛薬を月10日以上（単剤は月15日以上）服用すると、かえって頭痛が増えることがあります。正確な月間服薬日数を医師に共有しましょう。',
+          mohOk: '✓ 頓服薬の使用日数は一般的な注意ライン（月10日）未満です。今後も服薬日数を記録して安全な範囲を保ちましょう。',
+          mmdChronic: '📌 高頻度（月15日以上）：慢性片頭痛の評価や予防薬（CGRP製剤等）の相談対象になりやすいため、直近3〜6ヶ月の推移があると診察がスムーズです。',
+          mmdPreventive: '📌 予防治療の検討ゾーン（月4〜14日）：月間頭痛日数と「効いた頓服薬」のデータがあると、処方の最適化が格段に早まります。',
+          mmdLow: '✓ 発作は少なめ（月0〜3日）：発作時に一番確実に効く頓服薬と服用タイミングの整理を優先しましょう。',
+          items: {
+            auraYes: '視覚前兆（閃輝暗点など）があることを最初に医師へ伝えてください（ピル等の併用禁忌やトリプタンの服用タイミング判断に重要です）。',
+            auraNo: '光過敏・吐き気・首こり等の随伴症状と、痛む部位（片側／両側）をメモしておくと診断精度が上がります。',
+            weatherYes: '48時間先までの気圧急降下を先読みしておくと、水分補給・休息・早めの対処計画が立てやすくなります。',
+            weatherUnsure: '発作時の気圧（hPa）と6時間変化を1ヶ月自動記録すると、自分が低気圧体質かどうか数値で分かります。',
+            medRate: '飲んだ薬ごとの効き目（効いた／少し／効かない）を残しておくと、次回の薬選びで迷わなくなります。'
+          },
+          ctaTitle: '通院前の面倒な集計をすべて自動化しませんか？',
+          ctaDesc: 'QuietHeadなら光過敏でもまぶしくない極暗2秒記録＋48時間気圧急降下アラートから、そのまま医師へ渡せるA4 1枚PDFを完全オフラインで自動作成できます。',
+          storeBtn: 'App Store で QuietHead を入手',
+          demoBtn: 'インストール不要でWeb体験 →',
+          demoSecondary: 'Web体験版を試す',
+          learnMore: 'QuietHead トップへ戻る',
+          disclaimer: '本ツールは通院前の整理を目的とした参考チェックであり、医学的診断や治療に代わるものではありません。'
+        },
+        de: {
+          htmlLang: 'de',
+          title: 'Kostenloser Migräne-Arztbesuch & MOH-Check — QuietHead',
+          brand: 'QuietHead',
+          badge: 'KOSTENLOS · 100 % LOKAL · KEINE DATENÜBERTRAGUNG',
+          h1: '30-Sekunden-Check: Neurologen-Vorbereitung & MOH-Risiko',
+          lead: 'Beantworte 4 kurze Fragen, um die wichtigsten Kennzahlen für deinen Arzttermin (Migränetage, Medikamentenübergebrauch / MOH & Aura) zusammenzustellen.',
+          resultTitle: 'Deine Termin-Zusammenfassung',
+          copyBtn: 'Zusammenfassung kopieren',
+          copiedBtn: 'Kopiert ✓',
+          questions: [
+            { id: 'mmd', q: '1. Migräne- oder Kopfschmerztage pro Monat', opts: [['0-3', '0–3 Tage'], ['4-7', '4–7 Tage'], ['8-14', '8–14 Tage'], ['15+', '15+ Tage']] },
+            { id: 'med', q: '2. Tage mit Akutmedikamenten / Triptanen pro Monat', opts: [['0-5', '0–5 Tage'], ['6-9', '6–9 Tage'], ['10-14', '10–14 Tage'], ['15+', '15+ Tage']] },
+            { id: 'aura', q: '3. Sehstörungen / Visuelle Aura vor dem Schmerz?', opts: [['yes', 'Ja / Manchmal'], ['no', 'Nein / Unsicher']] },
+            { id: 'weather', q: '4. Lösen Wetterwechsel oder Luftdruckabfälle Attacken aus?', opts: [['yes', 'Ja, häufig'], ['unsure', 'Noch unklar'], ['no', 'Selten']] }
+          ],
+          mohHigh: '⚠️ MOH-Hinweis (Medikamentenübergebrauchs-Kopfschmerz): Ab 10 Einnahmetagen/Monat bei Triptanen oder Kombi-Präparaten steigt das Risiko für Rebound-Kopfschmerzen. Besprich deine genauen Einnahmetage mit deiner Ärztin / deinem Arzt.',
+          mohOk: '✓ Deine Akutmedikation liegt unterhalb der typischen 10-Tage-Grenze pro Monat — weiter im Blick behalten.',
+          mmdChronic: '📌 Hohe Frequenz (15+ Tage/Monat): Ein 3–6-Monats-Verlauf hilft Neurologen enorm bei der Beurteilung einer Prophylaxe.',
+          mmdPreventive: '📌 Prophylaxe-Gespräch sinnvoll (4–14 Tage/Monat): Dokumentiere monatliche Schmerztage und welche Akutmittel zuverlässig wirken.',
+          mmdLow: '✓ Geringe Frequenz (0–3 Tage/Monat): Konzentriere dich im Gespräch auf das zuverlässigste Akutmedikament.',
+          items: {
+            auraYes: 'Erwähne deine visuelle Aura gleich zu Beginn — wichtig für die sichere Medikamentenwahl und Einnahmezeitpunkte.',
+            auraNo: 'Notiere Begleitsymptome (Lichtscheu, Übelkeit, Nackenschmerz) und ob der Schmerz einseitig auftritt.',
+            weatherYes: 'Eine 48h-Luftdruckabfall-Warnung hilft dir, rechtzeitig gegenzusteuern und Akutmedikation griffbereit zu halten.',
+            weatherUnsure: 'Wenn du 30 Tage lang automatisch den Luftdruck bei Beginn erfasst, erkennst du sofort einen möglichen Wetter-Trigger.',
+            medRate: 'Bewerte nach jeder Einnahme kurz die Wirkung (Voll / Teilweise / Keine), damit dein Arzt gezielter verschreiben kann.'
+          },
+          ctaTitle: 'Nie wieder vor dem Arzttermin mühsam nachzählen',
+          ctaDesc: 'QuietHead erfasst Attacken in 2 Sekunden im Ultra-Dim-Dunkelmodus, warnt 48h vor Luftdruckabfällen und erstellt ein druckfertiges 1-Seiten-A4-PDF — 100 % lokal.',
+          storeBtn: 'QuietHead im App Store laden',
+          demoBtn: 'Kostenlose Web-Demo starten →',
+          demoSecondary: 'Web-Demo testen',
+          learnMore: 'Zurück zu QuietHead',
+          disclaimer: 'Nur zur persönlichen Vorbereitung auf das Arztgespräch; ersetzt keine ärztliche Diagnose oder Beratung.'
+        },
+        'zh-TW': {
+          htmlLang: 'zh-Hant',
+          title: '免費偏頭痛看診準備＆過度用藥(MOH) 30秒自測 — 靜緩 QuietHead',
+          brand: '靜緩 QuietHead',
+          badge: '免費 · 100% 瀏覽器本機運算 · 不上傳資料',
+          h1: '30 秒自測：神經科看診準備＆止痛藥過度使用（MOH）檢查',
+          lead: '輕點 4 題，快速整理神經內科醫師回診最關心的指標（月發作日、止痛藥過度使用警戒線、視覺先兆與氣壓誘因）。所有結果只存在你當前畫面，絕不上傳。',
+          resultTitle: '你的看診準備重點',
+          copyBtn: '一鍵複製給醫師',
+          copiedBtn: '已複製 ✓',
+          questions: [
+            { id: 'mmd', q: '1. 最近一個月偏頭痛／頭痛天數', opts: [['0-3', '0–3 天'], ['4-7', '4–7 天'], ['8-14', '8–14 天'], ['15+', '15 天以上']] },
+            { id: 'med', q: '2. 每月服用急性止痛藥或翠普登（Triptan）的天數', opts: [['0-5', '0–5 天'], ['6-9', '6–9 天'], ['10-14', '10–14 天'], ['15+', '15 天以上']] },
+            { id: 'aura', q: '3. 頭痛前是否曾出現視覺先兆（閃光鋸齒、盲點、手麻）？', opts: [['yes', '有／偶爾有'], ['no', '沒有／不確定']] },
+            { id: 'weather', q: '4. 變天、下雨或氣壓驟降時是否特別容易發作？', opts: [['yes', '很常如此'], ['unsure', '還不確定'], ['no', '很少']] }
+          ],
+          mohHigh: '⚠️ 藥物過度使用頭痛（MOH）警戒：翠普登或複方止痛藥每月服用 ≥10 天（單方止痛藥 ≥15 天）可能引發反彈性頭痛。看診時請務必帶上準確的每月服藥天數與醫師討論調整。',
+          mohOk: '✓ 急性止痛藥天數低於常見的每月 10 天警戒線，建議持續記錄以維持在安全範圍。',
+          mmdChronic: '📌 高頻發作提醒（每月 15 天以上）：符合慢性偏頭痛評估範圍，攜帶近 3～6 個月頭痛天數與服藥趨勢能幫助醫師更快評估預防性治療。',
+          mmdPreventive: '📌 可討論預防性用藥區間（每月 4～14 天）：帶著月發作天數與各款止痛藥緩解率去回診，醫師能更精準調整處方。',
+          mmdLow: '✓ 低頻發作（每月 0～3 天）：看診重點可放在找出發作時最快、最有效的急性止痛方案。',
+          items: {
+            auraYes: '看診一開始請主動告知有「視覺先兆（Aura）」——這直接影響處方安全（例如含雌激素藥物禁忌與翠普登服藥時機）。',
+            auraNo: '順手記下常見伴隨症狀（畏光、畏聲、噁心、頸痛）及單側或雙側痛位，能讓診斷更準確。',
+            weatherYes: '提前 48 小時掌握海平面氣壓驟降預警，有助於提早補水、減少用眼與備好止痛藥。',
+            weatherUnsure: '發作時自動記錄當地氣壓與 6 小時降幅滿 30 天，就能用數字驗證自己是不是變天頭痛體質。',
+            medRate: '每次服藥後記錄「完全緩解／部分／無效」，累積幾次就能清楚比較哪款藥對你最有效。'
+          },
+          ctaTitle: '不想每次看診前翻紀錄、慢慢手算？',
+          ctaDesc: '靜緩 QuietHead 讓你在發作時 2 秒完成極暗 Ultra-Dim 盲錄、提前 48 小時靜音預警氣壓驟降，並一鍵匯出神經科單頁 A4 臨床 PDF — 100% 純本機零帳號。',
+          storeBtn: '前往 App Store 下載靜緩',
+          demoBtn: '免安裝免費線上試玩 →',
+          demoSecondary: '線上試玩 Demo',
+          learnMore: '回到靜緩首頁',
+          disclaimer: '本工具僅供就醫前整理與衛教參考，不構成醫療診斷或治療建議，用藥調整請務必諮詢專業醫師。'
+        }
+      };
+
+      var state = { mmd: '4-7', med: '6-9', aura: 'no', weather: 'yes' };
+      var liveStoreUrl = '';
+      var activeLang = (function () {
+        try {
+          var q = new URLSearchParams(window.location.search).get('lang');
+          if (q && DATA[q]) return q;
+        } catch (e) {}
+        var nav = (navigator.language || 'en').toLowerCase();
+        if (nav.indexOf('ja') === 0) return 'ja';
+        if (nav.indexOf('de') === 0) return 'de';
+        if (nav.indexOf('zh') === 0) return 'zh-TW';
+        return 'en';
+      })();
+
+      function buildSummaryLines(c) {
+        var alerts = [];
+        var isMoh = state.med === '10-14' || state.med === '15+';
+        alerts.push({ warn: isMoh, text: isMoh ? c.mohHigh : c.mohOk });
+        if (state.mmd === '15+') alerts.push({ warn: true, text: c.mmdChronic });
+        else if (state.mmd === '4-7' || state.mmd === '8-14') alerts.push({ warn: false, text: c.mmdPreventive });
+        else alerts.push({ warn: false, text: c.mmdLow });
+
+        var bullets = [
+          state.aura === 'yes' ? c.items.auraYes : c.items.auraNo,
+          state.weather === 'yes' ? c.items.weatherYes : c.items.weatherUnsure,
+          c.items.medRate
+        ];
+        return { alerts: alerts, bullets: bullets };
+      }
+
+      function render() {
+        var c = DATA[activeLang] || DATA.en;
+        document.documentElement.lang = c.htmlLang;
+        document.title = c.title;
+        document.getElementById('brandText').textContent = c.brand;
+        document.getElementById('toolBadge').textContent = c.badge;
+        document.getElementById('toolTitle').textContent = c.h1;
+        document.getElementById('toolLead').textContent = c.lead;
+        document.getElementById('resultTitle').textContent = c.resultTitle;
+        document.getElementById('copyBtn').textContent = c.copyBtn;
+        document.getElementById('ctaTitle').textContent = c.ctaTitle;
+        document.getElementById('ctaDesc').textContent = c.ctaDesc;
+        document.getElementById('learnMoreCta').textContent = c.learnMore;
+        document.getElementById('disclaimer').textContent = c.disclaimer;
+
+        var qParam = '?lang=' + encodeURIComponent(activeLang);
+        document.getElementById('homeLink').href = './' + qParam;
+        document.getElementById('learnMoreCta').href = './' + qParam;
+
+        var storeCta = document.getElementById('storeCta');
+        var demoCta = document.getElementById('demoCta');
+        if (liveStoreUrl) {
+          storeCta.href = liveStoreUrl;
+          storeCta.textContent = c.storeBtn;
+          storeCta.style.display = 'inline-flex';
+          demoCta.className = 'cta-secondary';
+          demoCta.textContent = c.demoSecondary;
+        } else {
+          storeCta.style.display = 'none';
+          demoCta.className = 'cta-primary';
+          demoCta.textContent = c.demoBtn;
+        }
+
+        var qWrap = document.getElementById('questionsWrap');
+        qWrap.innerHTML = '';
+        c.questions.forEach(function (item) {
+          var card = document.createElement('div');
+          card.className = 'q-card';
+          var title = document.createElement('div');
+          title.className = 'q-title';
+          title.textContent = item.q;
+          card.appendChild(title);
+
+          var row = document.createElement('div');
+          row.className = 'opt-row';
+          item.opts.forEach(function (pair) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'opt-btn' + (state[item.id] === pair[0] ? ' selected' : '');
+            btn.textContent = pair[1];
+            btn.addEventListener('click', function () {
+              state[item.id] = pair[0];
+              render();
+            });
+            row.appendChild(btn);
+          });
+          card.appendChild(row);
+          qWrap.appendChild(card);
+        });
+
+        var out = buildSummaryLines(c);
+        var alertsWrap = document.getElementById('alertsWrap');
+        alertsWrap.innerHTML = '';
+        out.alerts.forEach(function (a) {
+          var div = document.createElement('div');
+          div.className = 'alert-pill ' + (a.warn ? 'alert-warn' : 'alert-ok');
+          div.textContent = a.text;
+          alertsWrap.appendChild(div);
+        });
+
+        var ul = document.getElementById('checklistEl');
+        ul.innerHTML = '';
+        out.bullets.forEach(function (b) {
+          var li = document.createElement('li');
+          li.textContent = b;
+          ul.appendChild(li);
+        });
+
+        document.querySelectorAll('.lang-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-lang') === activeLang);
+        });
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          activeLang = b.getAttribute('data-lang') || 'en';
+          render();
+        });
+      });
+
+      document.getElementById('copyBtn').addEventListener('click', function () {
+        var c = DATA[activeLang] || DATA.en;
+        var out = buildSummaryLines(c);
+        var lines = [c.resultTitle, ''].concat(
+          out.alerts.map(function (a) { return '- ' + a.text; }),
+          [''],
+          out.bullets.map(function (b) { return '* ' + b; }),
+          ['', 'QuietHead: https://wenfufucheng.github.io/quiethead-site/']
+        );
+        var txt = lines.join('\n');
+        var btn = document.getElementById('copyBtn');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            btn.textContent = c.copiedBtn;
+            setTimeout(function () { btn.textContent = c.copyBtn; }, 1800);
+          }).catch(function () {});
+        }
+      });
+
+      render();
+
+      fetch('./version.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && typeof data.iosStoreUrl === 'string' && data.iosStoreUrl.indexOf('https://apps.apple.com/') === 0) {
+            liveStoreUrl = data.iosStoreUrl;
+            render();
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>

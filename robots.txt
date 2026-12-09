@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wenfufucheng.github.io/quiethead-site/sitemap.xml
