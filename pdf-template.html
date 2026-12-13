@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free 1-Page Printable Migraine Diary PDF for Neurologists — QuietHead</title>
+  <meta
+    name="description"
+    content="Free 1-page printable A4 migraine &amp; headache diary PDF template designed for neurologist visits (MMD, MOH acute medication count, Aura, triggers &amp; relief). Instant print or Save as PDF."
+  />
+  <link rel="canonical" href="https://wenfufucheng.github.io/quiethead-site/pdf-template.html" />
+  <meta property="og:title" content="Free 1-Page Printable Neurologist Migraine Diary PDF — QuietHead" />
+  <meta
+    property="og:description"
+    content="Print or save a clean 1-page clinical A4 migraine tracking sheet in English, Japanese, German or Traditional Chinese — or auto-generate it in 1 tap with QuietHead iOS."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wenfufucheng.github.io/quiethead-site/pdf-template.html" />
+  <meta property="og:image" content="https://wenfufucheng.github.io/quiethead-site/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://wenfufucheng.github.io/quiethead-site/og-cover.png" />
+  <link rel="icon" href="./icon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "QuietHead Free 1-Page Printable Neurologist Migraine Diary PDF Template",
+        "url": "https://wenfufucheng.github.io/quiethead-site/pdf-template.html",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free 1-page printable A4 migraine diary PDF template for neurologist consultations with Monthly Migraine Days (MMD), acute medication overuse (MOH) tracker, Aura checkboxes, and episode log."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What do neurologists look for in a 1-page migraine diary?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Neurologists prioritize four numbers at a glance: Monthly Migraine Days (MMD), acute painkiller days per month (to screen for Medication-Overuse Headache at >=10 days/month), visual or sensory aura frequency, and which rescue medication actually relieved the pain."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0E1012;
+      --surface: #16191D;
+      --elevated: #1E2229;
+      --border: #2A2F37;
+      --text: #E2E0D9;
+      --muted: #939AA4;
+      --accent: #C99B6D;
+      --accent-soft: rgba(201, 155, 109, 0.14);
+      --accent-border: rgba(201, 155, 109, 0.42);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 26px 20px 72px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 24px;
+    }
+    .back-brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text); font-weight: 700; font-size: 16px;
+    }
+    .back-brand img { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); }
+    .lang-bar {
+      display: inline-flex; gap: 4px; background: var(--surface);
+      border: 1px solid var(--border); padding: 4px; border-radius: 10px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 12px; font-weight: 600; padding: 5px 9px; border-radius: 7px; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent-soft); color: var(--accent); }
+    .badge {
+      display: inline-block; padding: 4px 11px; border-radius: 999px;
+      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      color: var(--accent); font-size: 11.5px; font-weight: 700;
+    }
+    h1 { font-size: clamp(24px, 4.5vw, 35px); margin: 12px 0 8px; line-height: 1.22; color: #EFECE5; }
+    .lead { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+    .action-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 11px 18px; border-radius: 11px; font-size: 14px; font-weight: 700;
+      cursor: pointer; border: 1px solid transparent; text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: #0E1012; }
+    .btn-secondary { background: var(--elevated); color: var(--text); border-color: var(--border); }
+    .btn:hover { opacity: 0.92; }
+
+    /* Printable A4 Sheet */
+    .a4-sheet {
+      background: #FFFFFF;
+      color: #1A1D21;
+      border-radius: 12px;
+      padding: 28px 30px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55);
+      margin-bottom: 24px;
+    }
+    .sheet-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      border-bottom: 2px solid #1A1D21; padding-bottom: 10px; margin-bottom: 14px; gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sheet-title { font-size: 19px; font-weight: 800; color: #111317; margin: 0; }
+    .sheet-sub { font-size: 11.5px; color: #525866; margin-top: 2px; }
+    .sheet-meta { font-size: 11.5px; color: #363C47; text-align: right; }
+    .sheet-summary {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px; margin-bottom: 14px;
+    }
+    @media (max-width: 640px) { .sheet-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .sum-box {
+      border: 1px solid #C8CDD5; border-radius: 6px; padding: 8px 10px;
+    }
+    .sum-lbl { font-size: 10px; font-weight: 700; color: #525866; text-transform: uppercase; }
+    .sum-line { margin-top: 12px; border-bottom: 1px dashed #9CA3AF; height: 14px; font-size: 11px; color: #6B7280; }
+    .check-strip {
+      border: 1px solid #D5DAE1; border-radius: 6px; padding: 8px 12px;
+      font-size: 11.5px; color: #1F242D; margin-bottom: 14px; background: #F8F9FB;
+    }
+    .check-strip strong { color: #111317; }
+    table.log-tbl {
+      width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 12px;
+    }
+    table.log-tbl th {
+      background: #EEF1F5; color: #1A1D21; font-weight: 700; text-align: left;
+      border: 1px solid #BFC6D0; padding: 6px 7px;
+    }
+    table.log-tbl td {
+      border: 1px solid #CFD5DE; padding: 8px 7px; height: 24px; color: #6B7280;
+    }
+    .sheet-notes {
+      border: 1px solid #C8CDD5; border-radius: 6px; padding: 9px 12px; font-size: 11.5px;
+      min-height: 54px; color: #374151;
+    }
+    .sheet-foot {
+      margin-top: 10px; display: flex; justify-content: space-between;
+      font-size: 9.5px; color: #6B7280; flex-wrap: wrap; gap: 6px;
+    }
+
+    .cta-card {
+      background: linear-gradient(135deg, rgba(201,155,109,0.14), rgba(22,25,29,0.96));
+      border: 1px solid var(--accent-border); border-radius: 18px; padding: 20px; margin-bottom: 16px;
+    }
+    .cta-title { font-size: 18px; font-weight: 800; color: #EFECE5; margin: 0 0 6px; }
+    .cta-desc { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+    .tools-nav {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;
+      padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px;
+    }
+    .tools-nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .tools-nav a:hover { text-decoration: underline; }
+
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #FFFFFF !important; color: #111317 !important; }
+      .no-print { display: none !important; }
+      .wrap { max-width: none; padding: 0; margin: 0; }
+      .a4-sheet { box-shadow: none; border-radius: 0; padding: 0; margin: 0; }
+      table.log-tbl td { height: 22px; padding: 5px 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="no-print">
+      <div class="topbar">
+        <a class="back-brand" id="homeLink" href="./">
+          <img src="./icon.png" alt="QuietHead" />
+          <span id="brandName">QuietHead</span>
+        </a>
+        <div class="lang-bar" role="group" aria-label="Language">
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ja">日本語</button>
+          <button class="lang-btn" data-lang="de">DE</button>
+          <button class="lang-btn" data-lang="zh-TW">繁中</button>
+        </div>
+      </div>
+
+      <span class="badge" id="badgeEl">FREE PRINTABLE A4 TEMPLATE · NEUROLOGIST VISIT READY</span>
+      <h1 id="titleEl">Free 1-Page Printable Migraine Diary PDF for Your Neurologist</h1>
+      <p class="lead" id="leadEl">Print or Save as A4 PDF instantly — no email required. Designed around the exact metrics headache specialists ask for (Monthly Migraine Days, acute medication overuse ≥10d/mo, Aura &amp; treatment relief).</p>
+
+      <div class="action-bar">
+        <button type="button" class="btn btn-primary" id="printBtn">Print / Save 1-Page A4 PDF</button>
+        <a class="btn btn-secondary" id="topAppCta" href="./app/">Auto-Generate PDF on iPhone (Web Demo) →</a>
+      </div>
+    </div>
+
+    <div class="a4-sheet" id="a4Sheet">
+      <div class="sheet-head">
+        <div>
+          <h2 class="sheet-title" id="sheetTitle">1-Page Migraine &amp; Headache Clinical Diary (A4)</h2>
+          <div class="sheet-sub" id="sheetSub">Structured symptom summary for neurologist / headache clinic consultation</div>
+        </div>
+        <div class="sheet-meta" id="sheetMeta">Month / Period: ___________________ &nbsp;|&nbsp; Name / DOB: ___________________</div>
+      </div>
+
+      <div class="sheet-summary">
+        <div class="sum-box">
+          <div class="sum-lbl" id="sLbl1">Migraine Days (MMD)</div>
+          <div class="sum-line" id="sHint1">_____ days / mo</div>
+        </div>
+        <div class="sum-box">
+          <div class="sum-lbl" id="sLbl2">Acute Med Days (MOH ≥10)</div>
+          <div class="sum-line" id="sHint2">_____ days / mo</div>
+        </div>
+        <div class="sum-box">
+          <div class="sum-lbl" id="sLbl3">Avg Peak Pain (1–10)</div>
+          <div class="sum-line" id="sHint3">_____ / 10</div>
+        </div>
+        <div class="sum-box">
+          <div class="sum-lbl" id="sLbl4">Visual / Sensory Aura</div>
+          <div class="sum-line" id="sHint4">_____ episodes</div>
+        </div>
+      </div>
+
+      <div class="check-strip" id="checkStrip"></div>
+
+      <table class="log-tbl">
+        <thead>
+          <tr id="tblHeadRow"></tr>
+        </thead>
+        <tbody id="tblBody"></tbody>
+      </table>
+
+      <div class="sheet-notes" id="sheetNotes"></div>
+
+      <div class="sheet-foot">
+        <span id="sheetFootLeft">Personal symptom diary for doctor reference only — not a medical device or diagnostic tool.</span>
+        <span>QuietHead · https://wenfufucheng.github.io/quiethead-site/</span>
+      </div>
+    </div>
+
+    <div class="no-print">
+      <div class="cta-card">
+        <h2 class="cta-title" id="ctaTitle">Skip Hand-Writing Paper Logs at 2 AM</h2>
+        <p class="cta-desc" id="ctaDesc">QuietHead logs attacks in 2 seconds under a warm-charcoal Ultra-Dim dark shield, auto-tracks 48h barometric pressure drops, ranks which rescue med actually works for you, and exports this exact 1-page clinical A4 PDF (with 6-month trends) in 1 tap — 100% on-device, zero accounts.</p>
+        <div class="action-bar" style="margin-bottom:0;">
+          <a class="btn btn-primary" id="primaryCta" href="./app/">Try No-Install Web Demo →</a>
+          <a class="btn btn-secondary" id="pressureCta" href="./pressure.html">Check Live 48h Pressure Forecast</a>
+        </div>
+      </div>
+
+      <div class="tools-nav">
+        <a id="navHome" href="./">← QuietHead Home</a>
+        <a id="navPressure" href="./pressure.html">Live 48h Barometric Pressure Checker</a>
+        <a id="navCheck" href="./check.html">30s Neurologist &amp; MOH Self-Check</a>
+        <a id="navDemo" href="./app/">Live Dark-Mode Web Demo</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var COPY = {
+        en: {
+          brand: 'QuietHead',
+          badge: 'FREE PRINTABLE A4 TEMPLATE · NEUROLOGIST VISIT READY',
+          title: 'Free 1-Page Printable Migraine Diary PDF for Your Neurologist',
+          lead: 'Print or Save as A4 PDF instantly — no email required. Designed around the exact clinical metrics headache specialists ask for (MMD, acute med days MOH ≥10, Aura, and treatment relief).',
+          printBtn: 'Print / Save 1-Page A4 PDF',
+          topDemo: 'Auto-Generate This PDF in QuietHead (Web Demo) →',
+          topAppStore: 'Auto-Generate on iPhone — Download QuietHead →',
+          sheetTitle: '1-Page Migraine & Headache Clinical Diary (A4)',
+          sheetSub: 'Structured summary for neurologist / headache specialist consultation',
+          sheetMeta: 'Month / Period: _________________   |   Patient / DOB: _________________',
+          sLbl1: 'Migraine Days (MMD)', sHint1: '_____ days / mo',
+          sLbl2: 'Acute Med Days (MOH ≥10)', sHint2: '_____ days / mo',
+          sLbl3: 'Avg Peak Pain (1–10)', sHint3: '_____ / 10',
+          sLbl4: 'Aura Episodes', sHint4: '_____ episodes',
+          checkStrip: '<strong>Common Symptoms &amp; Triggers (check all):</strong> &nbsp; ☐ Photophobia &nbsp; ☐ Phonophobia &nbsp; ☐ Nausea &nbsp; ☐ Visual Aura &nbsp; ☐ Barometric Drop &nbsp; ☐ Sleep Shift &nbsp; ☐ Stress &nbsp; ☐ Menstrual',
+          cols: ['Date / Start', 'Duration', 'Pain (1–10)', 'Location / Aura', 'Suspected Trigger / Weather', 'Acute Med & Dose', '2h Relief (✓/△/✗)'],
+          notes: '<strong>Questions for My Doctor / Preventive Med Changes:</strong>',
+          foot: 'Personal symptom diary for consultation reference only — not a medical device or diagnostic tool.',
+          ctaTitle: 'Tired of Filling Out Paper Sheets During an Attack?',
+          ctaDesc: 'QuietHead logs pain in 2 seconds under a photophobia-safe Ultra-Dim dark shield, auto-captures barometric pressure drops, compares medication relief rates, and exports this 1-page A4 neurologist PDF with 6-month trends automatically — 100% on-device, zero accounts.',
+          ctaDemo: 'Try No-Install Web Demo →',
+          ctaAppStore: 'Download QuietHead on the App Store →',
+          ctaPressure: 'Live 48h Barometric Drop Checker',
+          navHome: '← QuietHead Home',
+          navPressure: '48h Pressure Drop Forecast',
+          navCheck: '30s Visit Prep & MOH Self-Check',
+          navDemo: 'Live Dark-Mode Web Demo'
+        },
+        ja: {
+          brand: 'QuietHead',
+          badge: '無料印刷 A4 テンプレート ・ 頭痛外来・神経内科提出用',
+          title: '医師提出用・無料 1枚A4 片頭痛ダイアリー印刷 PDF テンプレート',
+          lead: '登録不要で今すぐ印刷またはPDF保存できます。頭痛専門医・神経内科が診察で重視する4指標（月間頭痛日数・頓服日数 MOH 10日基準・視覚前兆・薬の効き目）をA4 1枚に集約しました。',
+          printBtn: 'A4 1枚PDFとして印刷 / 保存',
+          topDemo: 'スマホで自動作成する（Web体験版）→',
+          topAppStore: 'iPhoneで自動作成 — QuietHead をダウンロード →',
+          sheetTitle: '片頭痛・頭痛 医師提出用ダイアリー（A4・1枚版）',
+          sheetSub: '神経内科・頭痛外来での診察説明補助シート',
+          sheetMeta: '対象月：_______年____月   ｜   氏名：__________________',
+          sLbl1: '月間頭痛日数 (MMD)', sHint1: '_____ 日 / 月',
+          sLbl2: '頓服服薬日数 (MOH目安≥10)', sHint2: '_____ 日 / 月',
+          sLbl3: '平均ピーク痛 (1〜10)', sHint3: '_____ / 10',
+          sLbl4: '前兆（閃輝暗点等）', sHint4: '_____ 回',
+          checkStrip: '<strong>主な随伴症状・きっかけ（該当に✓）：</strong> &nbsp; ☐ 光過敏 &nbsp; ☐ 音過敏 &nbsp; ☐ 吐き気 &nbsp; ☐ 視覚前兆 &nbsp; ☐ 低気圧/気象変化 &nbsp; ☐ 睡眠不足 &nbsp; ☐ ストレス &nbsp; ☐ 生理周期',
+          cols: ['日付・開始', '持続時間', '痛み(1-10)', '痛む場所・前兆', 'きっかけ・低気圧', '頓服薬・用量', '2h効き目(◎/△/×)'],
+          notes: '<strong>医師への質問・予防薬や生活変化のメモ：</strong>',
+          foot: '※通院時の説明補助を目的とした個人の健康記録シートであり、医療機器・診断ツールではありません。',
+          ctaTitle: '手書きの頭痛ノートを毎回まとめる手間をゼロに',
+          ctaDesc: 'QuietHead iOSなら、光がつらい発作時も極暗UIで2秒記録。48時間低気圧予報・薬ごとの効き目比較・6ヶ月推移付きの医師提出用A4 1枚PDFをワンタップで自動生成（完全オフライン・アカウント不要）。',
+          ctaDemo: 'インストール不要でWeb体験 →',
+          ctaAppStore: 'App Store で QuietHead をダウンロード →',
+          ctaPressure: '48時間・低気圧急降下チェッカーを見る',
+          navHome: '← QuietHead トップへ',
+          navPressure: '48時間・低気圧急降下予報',
+          navCheck: '30秒 通院準備＆MOHチェック',
+          navDemo: 'Web版デモを試す'
+        },
+        de: {
+          brand: 'QuietHead',
+          badge: 'KOSTENLOSE A4-DRUCKVORLAGE · FÜR NEUROLOGEN',
+          title: 'Kostenloser 1-Seiten-Kopfschmerzkalender (PDF) für den Arzttermin',
+          lead: 'Sofort ausdrucken oder als A4-PDF speichern — ganz ohne Anmeldung. Enthält alle Kennzahlen, die Neurologen brauchen: monatliche Migränetage (MMD), Akutmedikationstage (MÜKS ≥10), Aura und Wirksamkeit.',
+          printBtn: 'Als 1-Seiten-A4-PDF drucken / speichern',
+          topDemo: 'PDF automatisch mit QuietHead erstellen (Web-Demo) →',
+          topAppStore: 'Automatisch am iPhone — QuietHead laden →',
+          sheetTitle: '1-Seiten Migräne- & Kopfschmerztagebuch (A4)',
+          sheetSub: 'Strukturierte Übersicht für Neurologie- & Schmerzsprechstunde',
+          sheetMeta: 'Zeitraum / Monat: _________________   |   Name / Geb.: _________________',
+          sLbl1: 'Migränetage (MMD)', sHint1: '_____ Tage / Mon.',
+          sLbl2: 'Akutmed.-Tage (MÜKS ≥10)', sHint2: '_____ Tage / Mon.',
+          sLbl3: 'Ø Schmerz (1–10)', sHint3: '_____ / 10',
+          sLbl4: 'Aura-Episoden', sHint4: '_____ Anfälle',
+          checkStrip: '<strong>Häufige Symptome &amp; Auslöser:</strong> &nbsp; ☐ Lichtempfindlich &nbsp; ☐ Lärmempfindlich &nbsp; ☐ Übelkeit &nbsp; ☐ Seh-Aura &nbsp; ☐ Luftdruckabfall &nbsp; ☐ Schlafmangel &nbsp; ☐ Stress &nbsp; ☐ Zyklus',
+          cols: ['Datum / Start', 'Dauer', 'Stärke (1–10)', 'Ort / Aura', 'Auslöser / Wetter', 'Akutmedikament', 'Wirkung (✓/△/✗)'],
+          notes: '<strong>Fragen an die Ärztin / den Arzt &amp; Prophylaxe-Notizen:</strong>',
+          foot: 'Persönliches Symptomtagebuch zur Unterstützung beim Arztgespräch — kein Medizinprodukt.',
+          ctaTitle: 'Keine Lust mehr auf handgeschriebene Zettel im Anfall?',
+          ctaDesc: 'QuietHead erfasst Migräne in 2 Sekunden im augenschonenden Ultra-Dim-Modus, prüft 48h-Luftdruckabfälle, vergleicht Medikamentenwirkungen und erstellt dieses 1-Seiten-Arzt-PDF automatisch — 100 % lokal ohne Konto.',
+          ctaDemo: 'Kostenlose Web-Demo starten →',
+          ctaAppStore: 'QuietHead im App Store laden →',
+          ctaPressure: 'Live 48h-Luftdruckabfall prüfen',
+          navHome: '← QuietHead Startseite',
+          navPressure: '48h-Luftdruck-Prognose',
+          navCheck: '30-Sek. Arzt- & MÜKS-Check',
+          navDemo: 'Live-Web-Demo'
+        },
+        'zh-TW': {
+          brand: '靜緩 QuietHead',
+          badge: '免費列印 A4 模板 ・ 神經內科就診專用',
+          title: '免費列印：神經科就診專用 1 頁偏頭痛紀錄表（A4 PDF）',
+          lead: '免留信箱、一鍵列印或另存 A4 PDF。嚴格對齊神經內科醫師看診最關心的 4 項核心指標：每月偏頭痛天數（MMD）、急性止痛藥天數（MOH ≥10 天警示）、視覺先兆與藥效評估。',
+          printBtn: '列印 / 另存單頁 A4 PDF',
+          topDemo: '用手機自動產生這張 PDF（免安裝試玩）→',
+          topAppStore: '在 iPhone 自動產出 — 前往 App Store 下載 →',
+          sheetTitle: '神經科就診專用・單頁偏頭痛臨床日記（A4）',
+          sheetSub: '供頭痛門診與神經內科看診快速溝通使用',
+          sheetMeta: '紀錄月份：______年____月   ｜   姓名 / 病歷備註：________________',
+          sLbl1: '每月偏頭痛天數 (MMD)', sHint1: '_____ 天 / 月',
+          sLbl2: '急性止痛藥天數 (MOH≥10)', sHint2: '_____ 天 / 月',
+          sLbl3: '平均痛感 (1–10)', sHint3: '_____ / 10',
+          sLbl4: '先兆發作次數', sHint4: '_____ 次',
+          checkStrip: '<strong>常見伴隨症狀與誘因（請勾選）：</strong> &nbsp; ☐ 畏光 &nbsp; ☐ 怕吵 &nbsp; ☐ 噁心嘔吐 &nbsp; ☐ 視覺先兆 &nbsp; ☐ 氣壓驟降 &nbsp; ☐ 睡眠變化 &nbsp; ☐ 壓力 &nbsp; ☐ 生理期',
+          cols: ['日期 / 開始', '持續時長', '痛感(1-10)', '痛位 / 先兆', '可能誘因 / 變天', '服用藥物與劑量', '2h 藥效(✓/△/✗)'],
+          notes: '<strong>看診想問醫師的問題 / 預防用藥調整備註：</strong>',
+          foot: '免責聲明：本表僅供個人症狀紀錄與就醫溝通參考，並非醫療器材或診斷工具。',
+          ctaTitle: '別再半夜畏光手寫紙本表格了',
+          ctaDesc: '靜緩 QuietHead 支援防畏光極暗 Ultra-Dim 2 秒盲操記錄、自動預警 48 小時氣壓驟降、統計哪款止痛藥最有效，看診前一鍵自動匯出含 6 個月趨勢的單頁 A4 PDF（100% 純本機免註冊）。',
+          ctaDemo: '免安裝線上試玩 →',
+          ctaAppStore: '前往 App Store 下載 QuietHead →',
+          ctaPressure: '查詢今日 48h 氣壓驟降預報',
+          navHome: '← 返回靜緩首頁',
+          navPressure: '48h 氣壓驟降即時查詢',
+          navCheck: '30 秒看診準備與 MOH 自測',
+          navDemo: '免安裝線上試玩版'
+        }
+      };
+
+      function detectLang() {
+        var params = new URLSearchParams(window.location.search);
+        var q = (params.get('lang') || '').toLowerCase();
+        if (q === 'ja') return 'ja';
+        if (q === 'de') return 'de';
+        if (q === 'zh-tw' || q === 'zh-hant' || q === 'zh') return 'zh-TW';
+        if (q === 'en') return 'en';
+        var nav = (navigator.language || 'en').toLowerCase();
+        if (nav.indexOf('ja') === 0) return 'ja';
+        if (nav.indexOf('de') === 0) return 'de';
+        if (nav.indexOf('zh') === 0) return 'zh-TW';
+        return 'en';
+      }
+
+      var activeLang = detectLang();
+      var liveStoreUrl = null;
+
+      function render() {
+        var c = COPY[activeLang] || COPY.en;
+        document.documentElement.lang = activeLang;
+        document.getElementById('brandName').textContent = c.brand;
+        document.getElementById('badgeEl').textContent = c.badge;
+        document.getElementById('titleEl').textContent = c.title;
+        document.getElementById('leadEl').textContent = c.lead;
+        document.getElementById('printBtn').textContent = c.printBtn;
+        document.getElementById('sheetTitle').textContent = c.sheetTitle;
+        document.getElementById('sheetSub').textContent = c.sheetSub;
+        document.getElementById('sheetMeta').textContent = c.sheetMeta;
+        document.getElementById('sLbl1').textContent = c.sLbl1;
+        document.getElementById('sHint1').textContent = c.sHint1;
+        document.getElementById('sLbl2').textContent = c.sLbl2;
+        document.getElementById('sHint2').textContent = c.sHint2;
+        document.getElementById('sLbl3').textContent = c.sLbl3;
+        document.getElementById('sHint3').textContent = c.sHint3;
+        document.getElementById('sLbl4').textContent = c.sLbl4;
+        document.getElementById('sHint4').textContent = c.sHint4;
+        document.getElementById('checkStrip').innerHTML = c.checkStrip;
+        document.getElementById('sheetNotes').innerHTML = c.notes;
+        document.getElementById('sheetFootLeft').textContent = c.foot;
+        document.getElementById('ctaTitle').textContent = c.ctaTitle;
+        document.getElementById('ctaDesc').textContent = c.ctaDesc;
+
+        var headTr = document.getElementById('tblHeadRow');
+        headTr.innerHTML = c.cols.map(function (col) { return '<th>' + col + '</th>'; }).join('');
+        var tbody = document.getElementById('tblBody');
+        var rowsHtml = '';
+        for (var r = 0; r < 16; r++) {
+          rowsHtml += '<tr>' + c.cols.map(function () { return '<td></td>'; }).join('') + '</tr>';
+        }
+        tbody.innerHTML = rowsHtml;
+
+        var qs = '?lang=' + encodeURIComponent(activeLang);
+        var topCta = document.getElementById('topAppCta');
+        var primaryCta = document.getElementById('primaryCta');
+        if (liveStoreUrl) {
+          topCta.href = liveStoreUrl;
+          topCta.textContent = c.topAppStore;
+          topCta.target = '_blank';
+          topCta.rel = 'noopener noreferrer';
+          primaryCta.href = liveStoreUrl;
+          primaryCta.textContent = c.ctaAppStore;
+          primaryCta.target = '_blank';
+          primaryCta.rel = 'noopener noreferrer';
+        } else {
+          topCta.href = './app/' + qs;
+          topCta.textContent = c.topDemo;
+          topCta.removeAttribute('target');
+          primaryCta.href = './app/' + qs;
+          primaryCta.textContent = c.ctaDemo;
+          primaryCta.removeAttribute('target');
+        }
+
+        document.getElementById('pressureCta').href = './pressure.html' + qs;
+        document.getElementById('pressureCta').textContent = c.ctaPressure;
+        document.getElementById('homeLink').href = './' + qs;
+        document.getElementById('navHome').href = './' + qs;
+        document.getElementById('navHome').textContent = c.navHome;
+        document.getElementById('navPressure').href = './pressure.html' + qs;
+        document.getElementById('navPressure').textContent = c.navPressure;
+        document.getElementById('navCheck').href = './check.html' + qs;
+        document.getElementById('navCheck').textContent = c.navCheck;
+        document.getElementById('navDemo').href = './app/' + qs;
+        document.getElementById('navDemo').textContent = c.navDemo;
+
+        document.querySelectorAll('.lang-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-lang') === activeLang);
+        });
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          activeLang = b.getAttribute('data-lang') || 'en';
+          render();
+        });
+      });
+
+      document.getElementById('printBtn').addEventListener('click', function () {
+        window.print();
+      });
+
+      render();
+
+      fetch('./version.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && typeof data.iosStoreUrl === 'string' && data.iosStoreUrl.indexOf('https://apps.apple.com/') === 0) {
+            liveStoreUrl = data.iosStoreUrl;
+            render();
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>
