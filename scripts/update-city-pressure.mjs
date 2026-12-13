@@ -224,20 +224,44 @@ function buildSvgChart(points, peakIdx) {
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="48h Barometric Pressure Chart"><defs><linearGradient id="pArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C99B6D" stop-opacity="0.28"/><stop offset="100%" stop-color="#C99B6D" stop-opacity="0"/></linearGradient></defs>${yTicks}<path d="${areaD}" fill="url(#pArea)"/><path d="${lineD}" fill="none" stroke="#C99B6D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${peakMarker}${xTicks}</svg>`;
 }
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function fetchJsonWithRetry(url, timeoutMs = 12000, maxAttempts = 2) {
+  let lastErr;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, { signal: controller.signal });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } catch (err) {
+      lastErr = err;
+      if (attempt < maxAttempts) {
+        await sleep(1500 * attempt);
+      }
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  throw lastErr;
+}
+
 async function fetchCityForecast(city, updatedIso) {
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&hourly=pressure_msl&forecast_days=3&timezone=${encodeURIComponent(city.tz)}`;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 12000);
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&hourly=pressure_msl&past_days=1&forecast_days=3&timezone=${encodeURIComponent(city.tz)}`;
   try {
-    const res = await fetch(url, { signal: controller.signal });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const json = await res.json();
+    const json = await fetchJsonWithRetry(url, 12000, 2);
     const times = json?.hourly?.time || [];
     const vals = json?.hourly?.pressure_msl || [];
+    const offsetMs = (Number(json?.utc_offset_seconds) || 0) * 1000;
     const nowMs = Date.now() - 3600_000;
     let startIdx = 0;
     for (let i = 0; i < times.length; i++) {
-      if (new Date(times[i]).getTime() >= nowMs) { startIdx = i; break; }
+      const itemUtcMs = Date.parse(`${times[i]}Z`) - offsetMs;
+      if (Number.isFinite(itemUtcMs) && itemUtcMs >= nowMs) {
+        startIdx = i;
+        break;
+      }
     }
     const points = [];
     let maxDrop6 = 0;
@@ -262,6 +286,7 @@ async function fetchCityForecast(city, updatedIso) {
     return {
       ok: true,
       updatedIso,
+      startLocal: points[0]?.time || '',
       current: points[0]?.hpa ?? 1013,
       nowStr: fmt(points[0]?.hpa ?? 1013, city.lang),
       minInt: Math.round(Math.min(...hpas)),
@@ -280,6 +305,7 @@ async function fetchCityForecast(city, updatedIso) {
     return {
       ok: false,
       updatedIso,
+      startLocal: '',
       current: 1013,
       nowStr: fmt(1013, city.lang),
       minInt: 1010,
@@ -292,8 +318,6 @@ async function fetchCityForecast(city, updatedIso) {
       riskLabel: L.riskLow,
       points: [],
     };
-  } finally {
-    clearTimeout(timer);
   }
 }
 
@@ -564,12 +588,28 @@ async function main() {
   const todayDate = now.toISOString().slice(0, 10);
   const updatedIso = now.toISOString().slice(0, 16).replace('T', ' ');
 
-  const results = await Promise.all(
-    CITIES.map(async (city) => ({
-      city,
-      forecast: await fetchCityForecast(city, updatedIso),
-    }))
-  );
+  const results = [];
+  const BATCH_SIZE = 3;
+  for (let i = 0; i < CITIES.length; i += BATCH_SIZE) {
+    const batch = CITIES.slice(i, i + BATCH_SIZE);
+    const batchRes = await Promise.all(
+      batch.map(async (city) => ({
+        city,
+        forecast: await fetchCityForecast(city, updatedIso),
+      }))
+    );
+    results.push(...batchRes);
+    if (i + BATCH_SIZE < CITIES.length) {
+      await sleep(250);
+    }
+  }
+
+  const okCount = results.filter((r) => r.forecast.ok).length;
+  if (okCount < 8) {
+    throw new Error(
+      `Aborting deploy: only ${okCount}/${CITIES.length} Open-Meteo city forecasts succeeded (minimum 8 required to protect live pages).`
+    );
+  }
 
   for (const { city, forecast } of results) {
     const html = renderCityPage(city, forecast, results);
@@ -578,8 +618,11 @@ async function main() {
   fs.writeFileSync(path.join(CITY_DIR, 'index.html'), renderCityHub(results, updatedIso), 'utf8');
   updateSitemap(todayDate);
 
-  const okCount = results.filter((r) => r.forecast.ok).length;
-  console.log(`Generated 13 daily city pressure pages (${okCount}/${CITIES.length} live Open-Meteo) + 24-URL sitemap.xml (${todayDate}).`);
+  const sampleLog = results
+    .filter((r) => ['tokyo', 'new-york', 'berlin', 'taipei'].includes(r.city.slug))
+    .map((r) => `${r.city.slug}=${r.forecast.startLocal}(-${r.forecast.dropStr}hPa)`)
+    .join(', ');
+  console.log(`Generated 13 daily city pressure pages (${okCount}/${CITIES.length} live Open-Meteo) + 24-URL sitemap.xml (${todayDate}) | ${sampleLog}`);
 }
 
 main().catch((err) => {
