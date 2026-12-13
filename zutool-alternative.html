@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>広告なし・極暗UIの片頭痛＆低気圧アプリ比較（『頭痛ーる』からの乗り換え・併用）— QuietHead</title>
+  <meta
+    name="description"
+    content="『頭痛ーる』の代わりに広告ゼロ・アカウント不要・深夜でもまぶしくない極暗UIの片頭痛記録アプリをお探しですか？年額¥3,000（月換算¥250）・48時間夜間静音気圧予報・医師提出用A4 1枚PDF対応のQuietHeadを比較解説。"
+  />
+  <link rel="canonical" href="https://wenfufucheng.github.io/quiethead-site/zutool-alternative.html" />
+  <meta property="og:title" content="広告ゼロ・極暗2秒記録・月換算¥250の片頭痛ダイアリー比較 — QuietHead" />
+  <meta
+    property="og:description"
+    content="光過敏にやさしい極暗シールド、48時間低気圧予報（夜間静音）、頓服薬の効き目比較、通院用A4 1枚PDFまで完全オフラインで完結。CSV書き出し永久無料。"
+  />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://wenfufucheng.github.io/quiethead-site/zutool-alternative.html" />
+  <meta property="og:image" content="https://wenfufucheng.github.io/quiethead-site/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://wenfufucheng.github.io/quiethead-site/og-cover.png" />
+  <link rel="icon" href="./icon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "広告なし・極暗UIの片頭痛＆低気圧アプリ比較 — QuietHead",
+        "url": "https://wenfufucheng.github.io/quiethead-site/zutool-alternative.html",
+        "description": "広告なし・完全オフライン・極暗UI・医師提出用A4 1枚PDF・年額¥3,000（月換算¥250）を備えた片頭痛記録アプリQuietHeadと一般的な気圧頭痛アプリの比較ガイド。"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "広告なしで低気圧予報と片頭痛記録ができる無料アプリはありますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。QuietHead（iOS）は広告ゼロ・アカウント登録不要で、無制限の頭痛記録・月別カレンダー・CSV書き出しを永久無料で利用できます。Pro版（7日間無料体験・年額¥3,000／月換算¥250）では48時間気圧相関や医師提出用A4 1枚PDFも作成できます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "神経内科や頭痛外来にそのまま渡せるPDFは作れますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。QuietHeadは月間頭痛日数（MMD）、頓服の飲み過ぎ警告（MOH 10日基準）、視覚前兆、直近6ヶ月推移、薬ごとの効き目比較をA4 1枚の臨床レポートPDFに自動出力します。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0E1012;
+      --surface: #16191D;
+      --elevated: #1E2229;
+      --border: #2A2F37;
+      --text: #E2E0D9;
+      --muted: #939AA4;
+      --accent: #C99B6D;
+      --accent-soft: rgba(201, 155, 109, 0.14);
+      --accent-border: rgba(201, 155, 109, 0.42);
+      --mild: #7CA88A;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Hiragino Sans", "Yu Gothic UI", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .wrap { max-width: 840px; margin: 0 auto; padding: 26px 20px 72px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 26px;
+    }
+    .back-brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text); font-weight: 700; font-size: 16px;
+    }
+    .back-brand img { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); }
+    .lang-bar {
+      display: inline-flex; gap: 4px; background: var(--surface);
+      border: 1px solid var(--border); padding: 4px; border-radius: 10px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 7px; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent-soft); color: var(--accent); }
+    .badge {
+      display: inline-block; padding: 4px 11px; border-radius: 999px;
+      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      color: var(--accent); font-size: 11.5px; font-weight: 700;
+    }
+    h1 { font-size: clamp(24px, 4.5vw, 34px); margin: 12px 0 10px; line-height: 1.28; color: #EFECE5; }
+    .lead { margin: 0 0 24px; color: var(--muted); font-size: 15px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px; margin-bottom: 18px;
+    }
+    .card h2 { font-size: 18px; margin: 0 0 12px; color: #EFECE5; }
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 12px; }
+    td:first-child { font-weight: 700; color: #EFECE5; width: 28%; }
+    .qh-col { color: var(--mild); font-weight: 600; }
+    .other-col { color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+    .point-box {
+      background: var(--elevated); border: 1px solid var(--border);
+      border-radius: 14px; padding: 15px;
+    }
+    .point-box h3 { margin: 0 0 6px; font-size: 15px; color: var(--accent); }
+    .point-box p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .cta-card {
+      background: linear-gradient(135deg, rgba(201,155,109,0.15), rgba(22,25,29,0.96));
+      border: 1px solid var(--accent-border); border-radius: 18px; padding: 22px; margin-bottom: 18px;
+    }
+    .cta-card h2 { margin: 0 0 6px; font-size: 19px; color: #EFECE5; }
+    .cta-card p { margin: 0 0 15px; color: var(--muted); font-size: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 12px 18px; border-radius: 11px; font-size: 14px; font-weight: 700;
+      text-decoration: none; cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #0E1012; }
+    .btn-secondary { background: var(--elevated); color: var(--text); border: 1px solid var(--border); }
+    .btn:hover { opacity: 0.92; }
+    .faq-item { margin-bottom: 12px; }
+    .faq-q { font-weight: 700; font-size: 14px; color: #EFECE5; }
+    .faq-a { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+    .tools-nav {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px;
+      padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px;
+    }
+    .tools-nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .tools-nav a:hover { text-decoration: underline; }
+    .note { font-size: 11.5px; color: var(--muted); margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back-brand" id="homeLink" href="./?lang=ja">
+        <img src="./icon.png" alt="QuietHead" />
+        <span id="brandName">QuietHead</span>
+      </a>
+      <div class="lang-bar" role="group" aria-label="Language">
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="zh-TW">繁體中文</button>
+      </div>
+    </div>
+
+    <span class="badge" id="badgeEl">光過敏・通院向けアプリ比較ガイド</span>
+    <h1 id="titleEl">広告ゼロ・深夜でもまぶしくない片頭痛＆低気圧アプリをお探しの方へ</h1>
+    <p class="lead" id="leadEl">『頭痛ーる』などの定番気圧アプリは便利ですが、「発作中に白い画面や広告がつらい」「頭痛外来で見せやすい1枚PDFが欲しい」「どの頓服薬が効いたか比較したい」と感じる方のために、QuietHeadは完全オフライン・極暗設計で作られました。</p>
+
+    <div class="card">
+      <h2 id="tblTitle">ひと目でわかる機能・設計比較</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th id="thFeature">比較項目</th>
+              <th>QuietHead (iOS)</th>
+              <th id="thOther">一般的な気圧・頭痛記録アプリ</th>
+            </tr>
+          </thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 id="whyTitle">片頭痛持ちが QuietHead を選ぶ 4 つの理由</h2>
+      <div class="grid-2" id="pointsGrid"></div>
+    </div>
+
+    <div class="cta-card">
+      <h2 id="ctaTitle">まずはアカウント登録不要で無料体験</h2>
+      <p id="ctaDesc">日々の頭痛記録・月別カレンダー・服薬管理・夕方リマインダー・CSV書き出しはずっと無料。Pro版も年額¥3,000（月換算¥250・7日間無料）または買い切りで安心して続けられます。</p>
+      <div class="actions">
+        <a class="btn btn-primary" id="primaryCta" href="./app/?lang=ja">インストール不要でWeb体験 →</a>
+        <a class="btn btn-secondary" id="pressureCta" href="./pressure.html?lang=ja">48時間・低気圧予報を試す</a>
+        <a class="btn btn-secondary" id="pdfCta" href="./pdf-template.html?lang=ja">無料印刷・医師用A4 PDF</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 id="faqTitle">よくある質問</h2>
+      <div id="faqList"></div>
+    </div>
+
+    <div class="tools-nav">
+      <a id="navHome" href="./?lang=ja">← QuietHead トップへ</a>
+      <a id="navPressure" href="./pressure.html?lang=ja">48時間・低気圧急降下チェッカー</a>
+      <a id="navPdf" href="./pdf-template.html?lang=ja">無料印刷・医師提出用PDF</a>
+      <a id="navCheck" href="./check.html?lang=ja">30秒 通院準備＆MOHチェック</a>
+      <a href="./migraine-buddy-alternative.html?lang=en">English / Deutsch Comparison</a>
+    </div>
+
+    <p class="note" id="disclaimerEl">※記載の他社サービス名・商標は各権利者に帰属します。本ページは一般的な設計思想の違いを紹介するものであり、QuietHeadは個人の健康記録アプリ（医療機器・診断ツールではありません）です。</p>
+  </div>
+
+  <script>
+    (function () {
+      var COPY = {
+        ja: {
+          brand: 'QuietHead',
+          badge: '光過敏・通院向けアプリ比較ガイド',
+          title: '広告ゼロ・深夜でもまぶしくない片頭痛＆低気圧アプリをお探しの方へ',
+          lead: '『頭痛ーる』などの人気気圧アプリは手軽ですが、「発作中の白い画面やバナー広告がつらい」「頭痛外来でそのまま渡せるA4 1枚PDFが欲しい」「ロキソニンやトリプタンの効き目を自動で比べたい」という声から生まれたのが QuietHead です。',
+          tblTitle: 'ひと目でわかる機能・設計比較',
+          thFeature: '比較項目',
+          thOther: '一般的な気圧・頭痛アプリ（例：頭痛ーる 等）',
+          rows: [
+            ['広告・プライバシー', '完全広告ゼロ・アカウント不要・データは100%端末内保存', '無料版ではバナー・動画広告やアカウント連携がある場合が多い'],
+            ['光過敏（まぶしさ対策）', '炭黒ダーク標準＋再起動しても続く「極暗（Ultra-Dim）シールド」', '明るい背景や白基調の画面が多く深夜の発作時に目に刺さりやすい'],
+            ['48時間低気圧アラート', '海面気圧の6h急降下を先読み＋22:00〜07:59は鳴らさない前夜20:30静音通知', '地域ごとの気圧グラフ表示が中心（深夜通知への配慮は設定次第）'],
+            ['医師提出用レポート', '月間頭痛日数(MMD)・服薬過多(MOH)警告・6ヶ月推移・薬効比較をA4 1枚PDF出力', 'カレンダー画面のスクリーンショットや簡易一覧が中心'],
+            ['薬ごとの効き目比較', '頓服薬（トリプタン・NSAIDs等）を2h後ワンタップ評価し有効率を自動ランキング', '服薬メモ中心で、薬別の有効率自動集計は少なめ'],
+            ['料金の続けやすさ', '年額 ¥3,000（月換算 ¥250・7日無料）／月額 ¥500／買い切りあり・CSV永久無料', '月額 ¥300〜¥600 の継続課金型が主流（買い切り非対応が多い）']
+          ],
+          whyTitle: '片頭痛持ちが QuietHead を選ぶ 4 つの理由',
+          points: [
+            ['1. 深夜2時でも目が痛くならない極暗UI', '発作中に最もつらい白画面を徹底排除。痛みの強さだけ2秒でタップし、詳細は落ち着いてから追記できます。'],
+            ['2. 睡眠を邪魔しない48時間低気圧ガード', '深夜の気圧低下を検知すると、睡眠中に鳴らさず前夜20:30に静かに事前通知。位置情報は一切保存しません。'],
+            ['3. 診察室の3分で伝わるA4 1枚PDF', '頭痛専門医がまず見る「月間頭痛日数・頓服日数（MOH）・前兆・薬効」を1枚に集約し、通院準備が劇的にラクになります。'],
+            ['4. 月換算¥250＆買い切り対応・CSV永久無料', '基本記録とCSV書き出しはずっと無料。Pro版も年額¥3,000（月換算¥250）と続けやすい良心価格です。']
+          ],
+          ctaTitle: '登録不要・広告ゼロの静かな記録を今すぐ体験',
+          ctaDesc: '無制限の記録、カレンダー、カスタム薬登録、夕方リマインダー、CSV書き出しはずっと無料。まずはブラウザの体験版またはApp Storeでお試しください。',
+          ctaDemo: 'インストール不要でWeb体験 →',
+          ctaAppStore: 'App Store で QuietHead をダウンロード →',
+          ctaPressure: '48時間・低気圧予報チェッカー',
+          ctaPdf: '無料印刷・医師用A4 PDFテンプレート',
+          faqTitle: 'よくある質問',
+          faqs: [
+            ['すでに使っている気圧アプリと併用できますか？', 'もちろんです。普段の天気チェックは使い慣れたアプリを見つつ、発作時の2秒極暗記録・薬効比較・通院用A4 1枚PDF作成に QuietHead を使う方も多くいます。'],
+            ['無料版のままでも使い続けられますか？', 'はい。日々の頭痛記録・月別カレンダー・服薬メモ・夕方リマインダー・CSV/JSON書き出しはすべて永久無料です。'],
+            ['月額課金が嫌なのですが買い切りはありますか？', 'はい。年額¥3,000（7日間無料）と月額¥500に加えて、一度きりの買い切りプランも用意しています。']
+          ],
+          navHome: '← QuietHead トップへ',
+          navPressure: '48時間・低気圧急降下予報',
+          navPdf: '無料印刷・医師提出用PDF',
+          navCheck: '30秒 通院準備＆MOHチェック',
+          disclaimer: '※記載の他社サービス名・商標は各権利者に帰属します。QuietHeadは個人の症状記録ツールであり、医療機器・診断ツールではありません。'
+        },
+        'zh-TW': {
+          brand: '靜緩 QuietHead',
+          badge: '防畏光・就醫專用偏頭痛 App 比較指南',
+          title: '正在找「零廣告、免註冊、深夜不刺眼」的偏頭痛與氣壓日記嗎？',
+          lead: '許多常見的頭痛或氣壓 App 在發作時充滿亮白介面、廣告橫幅或繁瑣表單。靜緩 QuietHead 專為畏光時刻與神經科回診打造：100% 純本機儲存、2 秒極暗盲操、48h 夜間靜音氣壓預警與單頁 A4 醫師 PDF。',
+          tblTitle: '重點功能與體驗對比',
+          thFeature: '比較項目',
+          thOther: '一般氣壓 / 偏頭痛紀錄 App',
+          rows: [
+            ['廣告與隱私', '完全零廣告、免註冊帳號、資料 100% 留在本機', '免費版常含廣告或需綁定雲端帳號'],
+            ['畏光防刺眼設計', '暖炭黑主題＋重啟仍記憶的「一鍵 Ultra-Dim 極暗護盾」', '多為亮白介面，半夜發作打開容易刺眼'],
+            ['48h 氣壓驟降預警', '海平面氣壓 6h 驟降偵測＋深夜 22:00–07:59 自動改前晚 20:30 靜音提醒', '多數僅顯示圖表或無夜間靜音移時保護'],
+            ['神經科看診報告', '一鍵輸出單頁 A4 PDF（含 MMD、MOH 用藥過量警示、先兆與 6 個月趨勢）', '多為截圖或散亂文字紀錄'],
+            ['真實藥效對比', '服藥後 1 鍵評分有效/部分/無效，自動排出哪款止痛藥最有效', '多數僅能備註藥名，缺少有效率統計'],
+            ['資料主權與定價', '無限紀錄與原始 CSV/JSON 備份永久免費；支援年付 7 天試用與終身買斷', '多為高價訂閱制且匯出功能常受限']
+          ],
+          whyTitle: '偏頭痛族群選擇靜緩的 4 個理由',
+          points: [
+            ['1. 專為半夜畏光打造，2 秒完成紀錄', '打開不閃白屏，點選 1–10 痛感立刻完成紀錄，舒緩後再慢慢補填誘因與用藥。'],
+            ['2. 48 小時氣壓驟降預警（嚴守睡眠靜音）', '提前預警變天降壓，深夜絕不吵醒你，且不儲存任何個人位置軌跡。'],
+            ['3. 看診溝通省時 5 倍的單頁 A4 PDF', '把醫師最看重的每月發作日、急性止痛藥過量天數（MOH）與藥效排行濃縮在乾淨 1 頁裡。'],
+            ['4. 不綁架你的健康資料', '免帳號、無伺服器，CSV/JSON 原始備份永久免費隨時帶走。']
+          ],
+          ctaTitle: '免註冊立刻免費體驗靜緩',
+          ctaDesc: '無限次紀錄、完整月曆、自訂藥物、晚間提醒與 CSV/JSON 備份永久免費。現在就用瀏覽器線上試玩或前往 App Store 下載。',
+          ctaDemo: '免安裝線上試玩 →',
+          ctaAppStore: '前往 App Store 下載靜緩 →',
+          ctaPressure: '查詢台北/香港 48h 氣壓驟降',
+          ctaPdf: '免費列印神經科 1 頁 A4 PDF',
+          faqTitle: '常見問題',
+          faqs: [
+            ['免費版有哪些限制嗎？', '日常紀錄次數、完整月曆、自訂藥物、晚間提醒與 CSV/JSON 備份全都永久免費；只有進階 6 個月趨勢分析、藥效對比、1 頁臨床 PDF 與 Face ID 鎖屬於選購 Pro 功能。'],
+            ['不想每年被自動扣款，可以一次買斷嗎？', '可以！除了 7 天免費試用的年度方案與月付方案外，靜緩也提供一次性終身買斷選項。']
+          ],
+          navHome: '← 返回靜緩首頁',
+          navPressure: '48h 氣壓驟降即時查詢',
+          navPdf: '免費列印醫師 1 頁 PDF',
+          navCheck: '30 秒看診準備與 MOH 自測',
+          disclaimer: '※所提及之第三方名稱與商標皆屬其各自權利人所有。靜緩為個人症狀日記工具，非醫療器材或診斷工具。'
+        }
+      };
+
+      function detectLang() {
+        var q = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+        if (q === 'zh-tw' || q === 'zh-hant' || q === 'zh') return 'zh-TW';
+        if (q === 'ja') return 'ja';
+        var nav = (navigator.language || 'ja').toLowerCase();
+        return nav.indexOf('zh') === 0 ? 'zh-TW' : 'ja';
+      }
+
+      var activeLang = detectLang();
+      var liveStoreUrl = null;
+
+      function render() {
+        var c = COPY[activeLang] || COPY.ja;
+        document.documentElement.lang = activeLang;
+        document.getElementById('brandName').textContent = c.brand;
+        document.getElementById('badgeEl').textContent = c.badge;
+        document.getElementById('titleEl').textContent = c.title;
+        document.getElementById('leadEl').textContent = c.lead;
+        document.getElementById('tblTitle').textContent = c.tblTitle;
+        document.getElementById('thFeature').textContent = c.thFeature;
+        document.getElementById('thOther').textContent = c.thOther;
+
+        document.getElementById('cmpBody').innerHTML = c.rows.map(function (r) {
+          return '<tr><td>' + r[0] + '</td><td class="qh-col">' + r[1] + '</td><td class="other-col">' + r[2] + '</td></tr>';
+        }).join('');
+
+        document.getElementById('whyTitle').textContent = c.whyTitle;
+        document.getElementById('pointsGrid').innerHTML = c.points.map(function (p) {
+          return '<div class="point-box"><h3>' + p[0] + '</h3><p>' + p[1] + '</p></div>';
+        }).join('');
+
+        document.getElementById('ctaTitle').textContent = c.ctaTitle;
+        document.getElementById('ctaDesc').textContent = c.ctaDesc;
+        var qs = '?lang=' + encodeURIComponent(activeLang);
+        var pCta = document.getElementById('primaryCta');
+        if (liveStoreUrl) {
+          pCta.href = liveStoreUrl;
+          pCta.textContent = c.ctaAppStore;
+          pCta.target = '_blank';
+          pCta.rel = 'noopener noreferrer';
+        } else {
+          pCta.href = './app/' + qs;
+          pCta.textContent = c.ctaDemo;
+          pCta.removeAttribute('target');
+        }
+        document.getElementById('pressureCta').href = './pressure.html' + qs;
+        document.getElementById('pressureCta').textContent = c.ctaPressure;
+        document.getElementById('pdfCta').href = './pdf-template.html' + qs;
+        document.getElementById('pdfCta').textContent = c.ctaPdf;
+
+        document.getElementById('faqTitle').textContent = c.faqTitle;
+        document.getElementById('faqList').innerHTML = c.faqs.map(function (f) {
+          return '<div class="faq-item"><div class="faq-q">' + f[0] + '</div><div class="faq-a">' + f[1] + '</div></div>';
+        }).join('');
+
+        document.getElementById('homeLink').href = './' + qs;
+        document.getElementById('navHome').href = './' + qs;
+        document.getElementById('navHome').textContent = c.navHome;
+        document.getElementById('navPressure').href = './pressure.html' + qs;
+        document.getElementById('navPressure').textContent = c.navPressure;
+        document.getElementById('navPdf').href = './pdf-template.html' + qs;
+        document.getElementById('navPdf').textContent = c.navPdf;
+        document.getElementById('navCheck').href = './check.html' + qs;
+        document.getElementById('navCheck').textContent = c.navCheck;
+        document.getElementById('disclaimerEl').textContent = c.disclaimer;
+
+        document.querySelectorAll('.lang-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-lang') === activeLang);
+        });
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          activeLang = b.getAttribute('data-lang') || 'ja';
+          render();
+        });
+      });
+
+      render();
+      fetch('./version.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (d && typeof d.iosStoreUrl === 'string' && d.iosStoreUrl.indexOf('https://apps.apple.com/') === 0) {
+            liveStoreUrl = d.iosStoreUrl;
+            render();
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>

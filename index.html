@@ -476,6 +476,7 @@
       <a id="navPressure" href="./pressure.html">48h Pressure Drop Checker</a>
       <a id="navPdf" href="./pdf-template.html">Printable Doctor PDF</a>
       <a id="navCheck" href="./check.html">Free Visit Prep &amp; MOH Check</a>
+      <a id="navCompare" href="./migraine-buddy-alternative.html">Compare Apps</a>
       <a id="navPrivacy" href="./privacy.html">Privacy Policy</a>
       <a id="navTerms" href="./terms.html">Terms of Use (EULA)</a>
       <a id="navSupport" href="./support.html">Support &amp; FAQ</a>
@@ -537,7 +538,7 @@
             '6-month clinical trend, 90-day & all-time analytics',
             'Face ID / Passcode privacy lock'
           ],
-          nav: ['Live Web Demo', '48h Pressure Forecast', 'Printable Doctor PDF', 'Visit & MOH Check', 'Privacy Policy', 'Terms of Use (EULA)', 'Support & FAQ'],
+          nav: ['Live Web Demo', '48h Pressure Forecast', 'Printable Doctor PDF', 'Visit & MOH Check', 'Compare vs Migraine Buddy', 'Privacy Policy', 'Terms of Use (EULA)', 'Support & FAQ'],
           disclaimer: 'QuietHead is a personal symptom diary for medical consultation reference only and is not a medical device or diagnostic tool.'
         },
         ja: {
@@ -588,7 +589,7 @@
             '直近6ヶ月推移＆90日間／全期間の長期分析',
             'Face ID／パスコードによるプライバシーロック'
           ],
-          nav: ['Web体験版', '48時間・低気圧予報', '無料印刷・医師用PDF', '受診＆MOHチェック', 'プライバシーポリシー', '利用規約 (EULA)', 'サポート・FAQ'],
+          nav: ['Web体験版', '48時間・低気圧予報', '無料印刷・医師用PDF', '受診＆MOHチェック', '他アプリとの比較', 'プライバシーポリシー', '利用規約 (EULA)', 'サポート・FAQ'],
           disclaimer: 'QuietHead は通院時の参考として使用する個人の症状記録アプリであり、医療機器や診断ツールではありません。'
         },
         de: {
@@ -639,7 +640,7 @@
             '6-Monats-Trend, 90-Tage- & Gesamtzeitraum-Analyse',
             'Face ID / Code-Sperre für deine Daten'
           ],
-          nav: ['Live-Web-Demo', '48h Luftdruck-Check', 'Arzt-PDF Vorlage', 'Arzt- & MOH-Check', 'Datenschutz', 'Nutzungsbedingungen', 'Support & FAQ'],
+          nav: ['Live-Web-Demo', '48h Luftdruck-Check', 'Arzt-PDF Vorlage', 'Arzt- & MOH-Check', 'App-Vergleich', 'Datenschutz', 'Nutzungsbedingungen', 'Support & FAQ'],
           disclaimer: 'QuietHead ist ein persönliches Symptomtagebuch zur Unterstützung beim Arztgespräch und kein Medizinprodukt.'
         },
         'zh-TW': {
@@ -690,7 +691,7 @@
             '近 6 個月臨床趨勢、90 天與全部期間分析',
             'Face ID／裝置密碼本機隱私鎖'
           ],
-          nav: ['線上試玩版', '48h 氣壓驟降查詢', '免費列印醫師 PDF', '看診＆MOH自測', '隱私權政策', '使用條款 (EULA)', '技術支援與 FAQ'],
+          nav: ['線上試玩版', '48h 氣壓驟降查詢', '免費列印醫師 PDF', '看診＆MOH自測', '偏頭痛 App 比較', '隱私權政策', '使用條款 (EULA)', '技術支援與 FAQ'],
           disclaimer: '靜緩 QuietHead 僅作為個人症狀記錄與就醫溝通參考工具，非醫療器材亦不構成醫療診斷。'
         }
       };
@@ -805,6 +806,8 @@
         document.getElementById('navPdf').href = './pdf-template.html' + q;
         document.getElementById('privacyCta').href = './privacy.html' + q;
         document.getElementById('navCheck').href = './check.html' + q;
+        document.getElementById('navCompare').href =
+          (lang === 'ja' || lang === 'zh-TW' ? './zutool-alternative.html' : './migraine-buddy-alternative.html') + q;
         document.getElementById('navPrivacy').href = './privacy.html' + q;
         document.getElementById('navTerms').href = './terms.html' + q;
         document.getElementById('navSupport').href = './support.html' + q;
@@ -812,9 +815,10 @@
         setText('navPressure', c.nav[1]);
         setText('navPdf', c.nav[2]);
         setText('navCheck', c.nav[3]);
-        setText('navPrivacy', c.nav[4]);
-        setText('navTerms', c.nav[5]);
-        setText('navSupport', c.nav[6]);
+        setText('navCompare', c.nav[4]);
+        setText('navPrivacy', c.nav[5]);
+        setText('navTerms', c.nav[6]);
+        setText('navSupport', c.nav[7]);
 
         var btns = document.querySelectorAll('.lang-btn');
         btns.forEach(function (b) {
