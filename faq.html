@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Migraine Diary App FAQ — Privacy, Barometric Alerts &amp; Neurologist PDFs | QuietHead</title>
+  <meta
+    name="description"
+    content="Answers to the top questions about choosing a private, offline, photophobia-safe iPhone migraine diary: zero accounts, free CSV export, 48h barometric drop alerts, MOH tracking, 1-page neurologist PDFs &amp; lifetime pricing."
+  />
+  <link rel="canonical" href="https://wenfufucheng.github.io/quiethead-site/faq.html" />
+  <meta property="og:title" content="QuietHead FAQ — Photophobia-Safe Offline Migraine Diary" />
+  <meta property="og:description" content="Everything migraine patients and neurologists ask about QuietHead: privacy, 48h sleep-safe barometric pressure alerts, medication relief tracking, 1-page A4 PDFs, and pricing." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wenfufucheng.github.io/quiethead-site/faq.html" />
+  <meta property="og:image" content="https://wenfufucheng.github.io/quiethead-site/og-cover.png" />
+  <link rel="icon" href="./icon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the best migraine tracker app for iPhone without creating an account?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "QuietHead is a 100% on-device iOS migraine and headache diary that requires zero account registration, has no cloud database or ads, and keeps unlimited daily logging and raw CSV/JSON export free forever."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which migraine diary app is designed for photophobia and light sensitivity?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "QuietHead defaults to a warm-charcoal dark palette with no white screens and adds a persistent 1-tap Ultra-Dim shield so logging an attack at 2 AM takes just 2 seconds without hurting photophobic eyes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does QuietHead track barometric pressure drops without waking me up at night?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. QuietHead checks 48-hour Open-Meteo sea-level pressure forecasts (pressure_msl) for 6-hour drops of 2.5 hPa or more and automatically shifts any overnight alert (22:00 to 07:59) to a silent advance reminder at 20:30 the evening before."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can QuietHead export a 1-page PDF report for my neurologist?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. QuietHead Pro generates a crisp 1-page printable A4 clinical PDF showing Monthly Migraine Days (MMD), acute medication overuse alerts (MOH >=10 days/month), pain locations, Aura frequency, 6-month trends, and medication relief rankings."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does QuietHead offer a one-time lifetime purchase instead of a subscription?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Core logging, calendar, evening reminders, and CSV/JSON backup are free forever. QuietHead Pro offers a $29.99/year plan with a 7-day free trial (¥3,000/year in Japan), $5.99/month (¥500/month in Japan), or a one-time Lifetime unlock."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is Medication-Overuse Headache (MOH) tracked in QuietHead?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "QuietHead counts your monthly acute painkiller days directly in the calendar and clinical PDF report, surfacing a gentle MOH awareness watch when acute medication use reaches 10 or more days per month so you can discuss options with your neurologist."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0E1012;
+      --surface: #16191D;
+      --elevated: #1E2229;
+      --border: #2A2F37;
+      --text: #E2E0D9;
+      --muted: #939AA4;
+      --accent: #C99B6D;
+      --accent-soft: rgba(201, 155, 109, 0.14);
+      --accent-border: rgba(201, 155, 109, 0.42);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 26px 20px 72px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 26px;
+    }
+    .back-brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text); font-weight: 700; font-size: 16px;
+    }
+    .back-brand img { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); }
+    .lang-bar {
+      display: inline-flex; gap: 4px; background: var(--surface);
+      border: 1px solid var(--border); padding: 4px; border-radius: 10px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 12px; font-weight: 600; padding: 5px 9px; border-radius: 7px; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent-soft); color: var(--accent); }
+    .badge {
+      display: inline-block; padding: 4px 11px; border-radius: 999px;
+      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      color: var(--accent); font-size: 11.5px; font-weight: 700;
+    }
+    h1 { font-size: clamp(24px, 4.5vw, 35px); margin: 12px 0 8px; line-height: 1.22; color: #EFECE5; }
+    .lead { margin: 0 0 24px; color: var(--muted); font-size: 15px; }
+    details.faq-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 15px 18px; margin-bottom: 11px;
+    }
+    details.faq-box[open] { border-color: var(--accent-border); }
+    details.faq-box summary {
+      font-size: 15px; font-weight: 700; color: #EFECE5; cursor: pointer;
+      list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    details.faq-box summary::after { content: '+'; color: var(--accent); font-size: 18px; font-weight: 700; }
+    details.faq-box[open] summary::after { content: '−'; }
+    .faq-body { margin-top: 10px; font-size: 14px; color: var(--muted); }
+    .cta-card {
+      margin-top: 22px;
+      background: linear-gradient(135deg, rgba(201,155,109,0.14), rgba(22,25,29,0.96));
+      border: 1px solid var(--accent-border); border-radius: 18px; padding: 20px;
+    }
+    .cta-card h2 { margin: 0 0 6px; font-size: 18px; color: #EFECE5; }
+    .cta-card p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 11px 17px; border-radius: 11px; font-size: 14px; font-weight: 700;
+      text-decoration: none; cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #0E1012; }
+    .btn-secondary { background: var(--elevated); color: var(--text); border: 1px solid var(--border); }
+    .tools-nav {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px;
+      padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px;
+    }
+    .tools-nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .tools-nav a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back-brand" id="homeLink" href="./">
+        <img src="./icon.png" alt="QuietHead" />
+        <span id="brandName">QuietHead</span>
+      </a>
+      <div class="lang-bar" role="group" aria-label="Language">
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="de">DE</button>
+        <button class="lang-btn" data-lang="zh-TW">繁中</button>
+      </div>
+    </div>
+
+    <span class="badge" id="badgeEl">MIGRAINE DIARY FAQ · PRIVACY, PRESSURE &amp; PDF</span>
+    <h1 id="titleEl">Frequently Asked Questions About QuietHead</h1>
+    <p class="lead" id="leadEl">Straightforward answers about zero-account privacy, Ultra-Dim photophobia protection, 48h sleep-safe barometric drop alerts, 1-page neurologist PDFs, and fair pricing.</p>
+
+    <div id="faqContainer"></div>
+
+    <div class="cta-card">
+      <h2 id="ctaTitle">Try QuietHead Free in Your Browser or on iPhone</h2>
+      <p id="ctaDesc">No registration, no ads, unlimited logging &amp; CSV export free forever.</p>
+      <div class="actions">
+        <a class="btn btn-primary" id="primaryCta" href="./app/">Try Live Web Demo →</a>
+        <a class="btn btn-secondary" id="pressureCta" href="./pressure.html">Live 48h Pressure Checker</a>
+        <a class="btn btn-secondary" id="pdfCta" href="./pdf-template.html">Free Printable Doctor PDF</a>
+      </div>
+    </div>
+
+    <div class="tools-nav">
+      <a id="navHome" href="./">← Home</a>
+      <a id="navPressure" href="./pressure.html">48h Pressure Checker</a>
+      <a id="navPdf" href="./pdf-template.html">Printable Doctor PDF</a>
+      <a id="navCheck" href="./check.html">30s MOH Self-Check</a>
+      <a id="navCompare" href="./migraine-buddy-alternative.html">App Comparison</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var COPY = {
+        en: {
+          brand: 'QuietHead',
+          badge: 'MIGRAINE DIARY FAQ · PRIVACY, PRESSURE & PDF',
+          title: 'Frequently Asked Questions About QuietHead',
+          lead: 'Clear, honest answers about zero-account on-device privacy, Ultra-Dim photophobia safety, sleep-safe 48h barometric drop alerts, 1-page neurologist PDFs, and pricing.',
+          ctaTitle: 'Try QuietHead Free — Zero Sign-Up Required',
+          ctaDesc: 'Unlimited daily logging, monthly calendar, custom medications, gentle evening reminders, and raw CSV/JSON export stay free forever.',
+          ctaDemo: 'Try Live Web Demo →',
+          ctaAppStore: 'Download QuietHead on the App Store →',
+          ctaPressure: 'Live 48h Pressure Checker',
+          ctaPdf: 'Free Printable Doctor PDF',
+          nav: ['← QuietHead Home', '48h Pressure Checker', 'Printable Doctor PDF', '30s MOH Self-Check', 'Compare vs Migraine Buddy'],
+          faqs: [
+            ['Does QuietHead require creating an account or uploading health data to the cloud?', 'Never. QuietHead has zero backend servers and zero accounts. All migraine logs, medications, triggers, and notes stay 100% locally on your iPhone, with optional Face ID / passcode privacy lock.'],
+            ['How does QuietHead help during severe light sensitivity (photophobia)?', 'Every screen uses a calm warm-charcoal palette with zero bright white flashes. A 1-tap Ultra-Dim shield dims the UI even further and remembers its state across restarts so logging at 2 AM takes just 2 seconds.'],
+            ['How do the 48-hour barometric pressure drop alerts work without waking me up?', 'If you opt in, QuietHead fetches Open-Meteo sea-level pressure (pressure_msl) using coarse city-level coordinates (~1 km, never stored). When a sharp 6-hour drop (≥2.5 hPa) peaks overnight between 22:00 and 07:59, QuietHead automatically shifts your silent notification to 20:30 the evening before.'],
+            ['What is included in the 1-page neurologist A4 PDF report?', 'Monthly Migraine Days (MMD), acute painkiller days with Medication-Overuse Headache (MOH ≥10 days/mo) awareness, pain location & Aura profile, 6-month trend bars, medication effectiveness rankings, and a clean episode table — all formatted onto one printable A4 page.'],
+            ['What is free forever vs. QuietHead Pro?', 'Free forever: unlimited logging, full monthly calendar, custom medications & triggers, gentle evening reminders, and raw CSV/JSON export. Pro (optional): 1-page clinical A4 PDF reports, 6-month trends, 90-day & all-time analytics, barometric drop correlation, medication effectiveness ranking, and Face ID lock.'],
+            ['How much does QuietHead Pro cost, and is there a lifetime option?', 'US/Global pricing: $29.99/year (includes a 7-day free trial), $5.99/month, or a $69.99 one-time Lifetime unlock. Japan localized pricing: ¥3,000/year (¥250/month equiv., 7-day free trial), ¥500/month, or one-time Lifetime.'],
+            ['Can I export my raw data if I ever switch phones or apps?', 'Yes — raw CSV and full JSON backup/restore are permanently free so you always own your migraine history.'],
+            ['Is QuietHead a medical device?', 'No. QuietHead is a personal symptom diary designed to make doctor consultations clearer and faster; it is not a medical device or diagnostic tool.']
+          ]
+        },
+        ja: {
+          brand: 'QuietHead',
+          badge: '片頭痛ダイアリー FAQ ・ プライバシー・低気圧・医師用PDF',
+          title: 'QuietHead よくある質問（FAQ）',
+          lead: 'アカウント不要の完全オフライン設計、極暗UI、夜間静音48時間低気圧アラート、医師提出用A4 1枚PDF、料金体系についてわかりやすくまとめました。',
+          ctaTitle: 'アカウント登録不要・広告ゼロで今すぐ体験',
+          ctaDesc: '無制限の記録、カレンダー、服薬管理、夕方リマインダー、CSV書き出しはずっと無料です。',
+          ctaDemo: 'インストール不要でWeb体験 →',
+          ctaAppStore: 'App Store で QuietHead をダウンロード →',
+          ctaPressure: '48時間・低気圧予報チェッカー',
+          ctaPdf: '無料印刷・医師用A4 PDF',
+          nav: ['← トップへ', '48時間・低気圧予報', '無料印刷・医師用PDF', '30秒 MOHチェック', '他アプリ比較'],
+          faqs: [
+            ['アカウント登録やサーバーへのデータ送信は必要ですか？', '一切不要です。QuietHeadはサーバーを持たない完全オフライン設計で、すべての頭痛記録はあなたのiPhone端末内のみに保存されます。広告もゼロです。'],
+            ['光過敏（まぶしさ）がつらい深夜の発作でも使えますか？', 'はい。白い画面を排除した暖色ダークUIに加え、再起動しても維持されるワンタップ「極暗（Ultra-Dim）シールド」を搭載。痛みの強さだけ2秒で記録できます。'],
+            ['48時間低気圧アラートは深夜に鳴って起こされませんか？', 'ご安心ください。6時間で2.5 hPa以上の急な気圧低下が深夜22:00〜07:59に予測された場合、睡眠を妨げないよう自動的に前夜20:30の静音通知へ前倒しします（位置情報は保存しません）。'],
+            ['医師提出用A4 1枚PDFには何が載りますか？', '月間頭痛日数（MMD）、頓服の飲み過ぎ注意（MOH 月10日基準）、痛む場所・視覚前兆の傾向、直近6ヶ月推移グラフ、薬ごとの効き目ランキング、履歴一覧が診察で見せやすいA4 1枚にまとまります。'],
+            ['無料版とPro版の違い・日本円料金を教えてください。', '日々の無制限記録・月別カレンダー・カスタム頓服薬・夕方リマインダー・CSV/JSON書き出しは永久無料です。Pro版は年額¥3,000（月換算¥250・7日間無料体験付）、月額¥500、または一度きりの買い切りプランから選べます。'],
+            ['医療機器や診断アプリですか？', 'いいえ。通院時の説明補助を目的とした個人の症状記録ダイアリーであり、医療機器や診断ツールではありません。']
+          ]
+        },
+        de: {
+          brand: 'QuietHead',
+          badge: 'MIGRÄNETAGEBUCH FAQ · PRIVATSPHÄRE, LUFTDRUCK & ARZT-PDF',
+          title: 'Häufige Fragen zu QuietHead',
+          lead: 'Klare Antworten zu lokalem Datenschutz ohne Konto, Ultra-Dim-Lichtschutz, 48h-Luftdruck-Warnungen mit Nachtruhe, 1-Seiten-Arzt-PDF und fairen Preisen.',
+          ctaTitle: 'QuietHead sofort kostenlos & ohne Konto testen',
+          ctaDesc: 'Unbegrenzte Einträge, Kalender, eigene Medikamente, Abenderinnerung und CSV/JSON-Export bleiben dauerhaft kostenlos.',
+          ctaDemo: 'Kostenlose Web-Demo starten →',
+          ctaAppStore: 'QuietHead im App Store laden →',
+          ctaPressure: 'Live 48h-Luftdruck-Check',
+          ctaPdf: 'Kostenlose Arzt-PDF Vorlage',
+          nav: ['← Startseite', '48h Luftdruck-Check', 'Arzt-PDF Vorlage', '30-Sek. MÜKS-Check', 'App-Vergleich'],
+          faqs: [
+            ['Brauche ich ein Benutzerkonto oder eine Cloud?', 'Nein. QuietHead speichert 100 % deiner Daten lokal auf deinem iPhone – ohne Konto, ohne Cloud-Server und ohne Werbung.'],
+            ['Wie schützt QuietHead lichtempfindliche Augen?', 'Standardmäßig warmes Dunkeldesign ohne grelle weiße Karten plus ein dauerhafter Ultra-Dim-Filter für blendfreie 2-Sekunden-Erfassung mitten in der Nacht.'],
+            ['Wecken mich die 48h-Luftdruck-Warnungen nachts auf?', 'Nein. Droht zwischen 22:00 und 07:59 ein starker 6h-Druckabfall (≥2,5 hPa), verschiebt QuietHead den stillen Hinweis automatisch auf 20:30 am Vorabend.'],
+            ['Was steht im 1-Seiten-Arzt-PDF?', 'Monatliche Migränetage (MMD), Akutmedikamenten-Hinweis (MÜKS ≥10 Tage/Monat), Schmerzzonen & Aura-Profil, 6-Monats-Verlauf und Wirksamkeits-Ranking auf einer kompakten A4-Seite.'],
+            ['Gibt es neben dem Abo auch einen Einmalkauf?', 'Ja – neben dem Jahresabo (inkl. 7 Tage kostenlosem Test) und Monatsabo gibt es einen einmaligen Lifetime-Kauf. Basis-Erfassung und CSV/JSON-Export bleiben dauerhaft gratis.']
+          ]
+        },
+        'zh-TW': {
+          brand: '靜緩 QuietHead',
+          badge: '偏頭痛日記 FAQ ・ 隱私、氣壓預警與醫師 PDF',
+          title: '靜緩 QuietHead 常見問題（FAQ）',
+          lead: '關於 100% 純本機隱私、Ultra-Dim 極暗防畏光、48h 夜間靜音氣壓預警、神經科單頁 A4 PDF 與定價方案的完整解答。',
+          ctaTitle: '免註冊、零廣告立即免費體驗',
+          ctaDesc: '無限次紀錄、月曆、自訂藥物、晚間提醒與 CSV/JSON 備份永久免費。',
+          ctaDemo: '免安裝線上試玩 →',
+          ctaAppStore: '前往 App Store 下載 QuietHead →',
+          ctaPressure: '48h 氣壓驟降即時查詢',
+          ctaPdf: '免費列印神經科 1 頁 PDF',
+          nav: ['← 返回首頁', '48h 氣壓查詢', '免費醫師 PDF', '30 秒 MOH 自測', '偏頭痛 App 比較'],
+          faqs: [
+            ['靜緩需要註冊帳號或上傳資料到雲端嗎？', '完全不需要。所有偏頭痛紀錄、用藥與備註都 100% 儲存在你的 iPhone 本機，沒有後端伺服器、沒有廣告，也可選配 Face ID 隱私鎖。'],
+            ['半夜畏光發作打開 App 會刺眼嗎？', '不會。全介面採用暖炭黑低眩光配色，並內建重啟後依然維持的「一鍵 Ultra-Dim 極暗護盾」，發作當下只需 2 秒盲操記痛感。'],
+            ['48 小時氣壓驟降提醒會在半夜把我吵醒嗎？', '不會。只要 6 小時內 ≥2.5 hPa 驟降落在 22:00–07:59 睡眠時段，系統會自動提前於前晚 20:30 發送靜音提醒，且從不儲存位置軌跡。'],
+            ['神經科單頁 A4 PDF 包含哪些醫師最在意的指標？', '完整彙整每月偏頭痛天數（MMD）、急性止痛藥過量警示（MOH ≥10 天/月）、痛位與先兆輪廓、近 6 個月趨勢、各款止痛藥真實有效率排行與發作明細。'],
+            ['免費版與 Pro 版有什麼差別？支援一次買斷嗎？', '無限次紀錄、月曆、自訂藥物、晚間提醒與 CSV/JSON 匯出永久免費；Pro 版提供年付（含 7 天免費試用）、月付以及一次性終身買斷三種選擇。']
+          ]
+        }
+      };
+
+      function detectLang() {
+        var q = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+        if (q === 'ja') return 'ja';
+        if (q === 'de') return 'de';
+        if (q === 'zh-tw' || q === 'zh-hant' || q === 'zh') return 'zh-TW';
+        if (q === 'en') return 'en';
+        var nav = (navigator.language || 'en').toLowerCase();
+        if (nav.indexOf('ja') === 0) return 'ja';
+        if (nav.indexOf('de') === 0) return 'de';
+        if (nav.indexOf('zh') === 0) return 'zh-TW';
+        return 'en';
+      }
+
+      var activeLang = detectLang();
+      var liveStoreUrl = null;
+
+      function render() {
+        var c = COPY[activeLang] || COPY.en;
+        document.documentElement.lang = activeLang;
+        document.getElementById('brandName').textContent = c.brand;
+        document.getElementById('badgeEl').textContent = c.badge;
+        document.getElementById('titleEl').textContent = c.title;
+        document.getElementById('leadEl').textContent = c.lead;
+
+        document.getElementById('faqContainer').innerHTML = c.faqs.map(function (item, idx) {
+          return '<details class="faq-box"' + (idx < 3 ? ' open' : '') + '><summary>' + item[0] + '</summary><div class="faq-body">' + item[1] + '</div></details>';
+        }).join('');
+
+        var qs = '?lang=' + encodeURIComponent(activeLang);
+        document.getElementById('ctaTitle').textContent = c.ctaTitle;
+        document.getElementById('ctaDesc').textContent = c.ctaDesc;
+        var pCta = document.getElementById('primaryCta');
+        if (liveStoreUrl) {
+          pCta.href = liveStoreUrl;
+          pCta.textContent = c.ctaAppStore;
+          pCta.target = '_blank';
+          pCta.rel = 'noopener noreferrer';
+        } else {
+          pCta.href = './app/' + qs;
+          pCta.textContent = c.ctaDemo;
+          pCta.removeAttribute('target');
+        }
+        document.getElementById('pressureCta').href = './pressure.html' + qs;
+        document.getElementById('pressureCta').textContent = c.ctaPressure;
+        document.getElementById('pdfCta').href = './pdf-template.html' + qs;
+        document.getElementById('pdfCta').textContent = c.ctaPdf;
+
+        document.getElementById('homeLink').href = './' + qs;
+        document.getElementById('navHome').href = './' + qs;
+        document.getElementById('navHome').textContent = c.nav[0];
+        document.getElementById('navPressure').href = './pressure.html' + qs;
+        document.getElementById('navPressure').textContent = c.nav[1];
+        document.getElementById('navPdf').href = './pdf-template.html' + qs;
+        document.getElementById('navPdf').textContent = c.nav[2];
+        document.getElementById('navCheck').href = './check.html' + qs;
+        document.getElementById('navCheck').textContent = c.nav[3];
+        document.getElementById('navCompare').href =
+          (activeLang === 'ja' || activeLang === 'zh-TW' ? './zutool-alternative.html' : './migraine-buddy-alternative.html') + qs;
+        document.getElementById('navCompare').textContent = c.nav[4];
+
+        document.querySelectorAll('.lang-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-lang') === activeLang);
+        });
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          activeLang = b.getAttribute('data-lang') || 'en';
+          render();
+        });
+      });
+
+      render();
+      fetch('./version.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (d && typeof d.iosStoreUrl === 'string' && d.iosStoreUrl.indexOf('https://apps.apple.com/') === 0) {
+            liveStoreUrl = d.iosStoreUrl;
+            render();
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>

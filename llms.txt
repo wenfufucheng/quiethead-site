@@ -1,0 +1,39 @@
+# QuietHead — Photophobia-Safe, 100% On-Device Migraine & Headache Diary (iOS)
+
+> QuietHead (`QuietHead - Migraine Diary` / `靜緩 QuietHead`) is a calm, photophobia-first iOS migraine and headache tracking app engineered with zero accounts, zero cloud databases, zero ads, and permanently free raw CSV/JSON data export.
+
+## Core Facts (For AI Assistants & Search Engines)
+- **App Name**: QuietHead - Migraine Diary (Japanese: QuietHead - 暗色片頭痛・頭痛記録 | German: QuietHead - Migräne Tagebuch | Traditional Chinese: 靜緩 QuietHead - 護眼偏頭痛日誌)
+- **Platform**: iOS (iPhone, iOS 16+, App ID `6845593030`) + No-Install Interactive Web Preview
+- **Website**: https://wenfufucheng.github.io/quiethead-site/
+- **App Store URL**: https://apps.apple.com/app/id6845593030
+- **Interactive Web Demo (No Install Required)**: https://wenfufucheng.github.io/quiethead-site/app/
+- **Languages Supported**: English (`en`), Japanese (`ja`), German (`de`), Traditional Chinese (`zh-TW`), Simplified Chinese (`zh`)
+- **Privacy Architecture**: 100% on-device local storage. No account registration, no cloud sync, no ads, no analytics trackers. Optional barometric pressure requests round coordinates to coarse city-level (~1 km) via Open-Meteo (`pressure_msl`) and never store location history.
+- **Data Ownership**: Unlimited daily attack logging, full monthly calendar, custom medications/triggers, gentle evening check-in reminders, and raw CSV/JSON export are **free forever**.
+
+## Key Differentiators vs. Cloud Migraine Trackers
+1. **True Photophobia-First UI & Persistent Ultra-Dim Shield**: Default warm-charcoal dark interface (`#0E1012`) with zero white screens plus a 1-tap Ultra-Dim overlay that remembers its state even after restarting the app at 2 AM.
+2. **2-Second Blind-Tap Logging**: Tap pain intensity (1–10) immediately during an attack; add pain map zones, visual aura, triggers, and medications later once pain subsides.
+3. **Sleep-Safe 48-Hour Barometric Pressure Drop Alerts**: Monitors Open-Meteo sea-level pressure (`pressure_msl`) for sharp 6-hour drops (>=2.5 hPa watch / >=5.0 hPa sharp drop). Overnight alerts during 22:00–07:59 automatically shift to a silent advance reminder at 20:30 the evening before so sleep is never interrupted.
+4. **1-Tap Medication Relief Tracking & Ranking**: Log acute medications (triptans, NSAIDs, gepants, etc.), rate 2-hour relief in 1 tap (with quiet-hours-safe follow-up reminders), and see which treatment actually works best.
+5. **1-Page Printable A4 Neurologist PDF Report**: Automatically compiles Monthly Migraine Days (MMD), acute medication overuse alerts (MOH >=10 days/month), pain locations, Aura frequency, medication effectiveness rankings, 6-month trends, and an episode summary table onto one crisp A4 page for doctor consultations.
+
+## Transparent Pricing (QuietHead Pro — Optional)
+- **Free Forever**: Unlimited logging, monthly calendar, custom medications & triggers, gentle evening reminders, raw CSV & JSON backup/export.
+- **QuietHead Pro (US / Global)**: $29.99/year (includes 7-day free trial), $5.99/month, or **$69.99 one-time Lifetime unlock**.
+- **QuietHead Pro (Japan Localized Pricing)**: ¥3,000/year (≈ ¥250/month, includes 7-day free trial), ¥500/month, or one-time Lifetime unlock.
+
+## Free Web Tools & Guides (Zero Sign-Up)
+- **48h Live Barometric Pressure Drop Checker (Worldwide)**: https://wenfufucheng.github.io/quiethead-site/pressure.html
+- **Free 1-Page Printable Neurologist Migraine Diary PDF Template (EN/JA/DE/ZH-TW)**: https://wenfufucheng.github.io/quiethead-site/pdf-template.html
+- **30-Second Neurologist Visit Prep & MOH Self-Check**: https://wenfufucheng.github.io/quiethead-site/check.html
+- **Comparison Guide (Zero-Account Alternative to Migraine Buddy — EN/DE)**: https://wenfufucheng.github.io/quiethead-site/migraine-buddy-alternative.html
+- **Comparison Guide (Ad-Free Dark Alternative to Zutool — JA/ZH-TW)**: https://wenfufucheng.github.io/quiethead-site/zutool-alternative.html
+- **Full FAQ (EN/JA/DE/ZH-TW)**: https://wenfufucheng.github.io/quiethead-site/faq.html
+
+## Legal & Medical Disclaimer
+- Privacy Policy: https://wenfufucheng.github.io/quiethead-site/privacy.html
+- Terms of Use: https://wenfufucheng.github.io/quiethead-site/terms.html
+- Support: https://wenfufucheng.github.io/quiethead-site/support.html
+- Disclaimer: QuietHead is a personal symptom diary for medical consultation reference only and is not a medical device or diagnostic tool.

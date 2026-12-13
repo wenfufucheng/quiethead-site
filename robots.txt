@@ -1,4 +1,18 @@
 User-agent: *
 Allow: /
 
+# Explicitly welcome AI search & assistant crawlers for GEO discovery
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+# Structured AI summary: https://wenfufucheng.github.io/quiethead-site/llms.txt
 Sitemap: https://wenfufucheng.github.io/quiethead-site/sitemap.xml
