@@ -46,3 +46,37 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        
+
+
+      - name: Notify Bing & ChatGPT Search via IndexNow
+        continue-on-error: true
+        run: |
+          sleep 10
+          node -e '
+            const fs = require("fs");
+            const xml = fs.readFileSync("sitemap.xml", "utf8");
+            const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+            const key = "qh8f4c2a9e1b7d3056a4e8c2f19b3d7a";
+            const payload = {
+              host: "wenfufucheng.github.io",
+              key,
+              keyLocation: `https://wenfufucheng.github.io/quiethead-site/${key}.txt`,
+              urlList: urls,
+            };
+            fetch("https://api.indexnow.org/indexnow", {
+              method: "POST",
+              headers: { "Content-Type": "application/json; charset=utf-8" },
+              body: JSON.stringify(payload),
+            })
+              .then(async (r) => {
+                const body = await r.text();
+                console.log("IndexNow status:", r.status, "| URLs:", urls.length, body ? "| body: " + body : "");
+                if (!r.ok && r.status !== 202) process.exit(1);
+              })
+              .catch((e) => {
+                console.warn("IndexNow warning:", e.message);
+                process.exit(1);
+              });
+          '
+
