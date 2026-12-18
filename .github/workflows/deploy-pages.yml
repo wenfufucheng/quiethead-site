@@ -1,4 +1,4 @@
-name: Deploy QuietHead Site & Daily 12-City Pressure SEO
+name: Deploy QuietHead Site & Daily 30-City Pressure SEO
 
 on:
   push:
@@ -32,7 +32,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Refresh 12-city daily 48h pressure SEO pages & sitemap
+      - name: Refresh 30-city daily 48h pressure SEO pages & sitemap
         run: node scripts/update-city-pressure.mjs
 
       - name: Setup GitHub Pages
@@ -43,11 +43,12 @@ jobs:
         with:
           path: "."
 
+      - name: Wait for Pages artifact metadata propagation
+        run: sleep 5
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-        
-
 
       - name: Notify Bing & ChatGPT Search via IndexNow
         continue-on-error: true
@@ -79,4 +80,3 @@ jobs:
                 process.exit(1);
               });
           '
-
