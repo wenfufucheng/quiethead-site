@@ -9,16 +9,43 @@ const CITY_DIR = path.join(SITE_DIR, 'city');
 const BASE_URL = 'https://wenfufucheng.github.io/quiethead-site';
 
 const CITIES = [
+  // Japan (7 cities · ja)
   { slug: 'tokyo', lang: 'ja', lat: 35.68, lon: 139.69, tz: 'Asia/Tokyo', name: '東京', enName: 'Tokyo', country: '日本' },
   { slug: 'osaka', lang: 'ja', lat: 34.69, lon: 135.50, tz: 'Asia/Tokyo', name: '大阪', enName: 'Osaka', country: '日本' },
   { slug: 'sapporo', lang: 'ja', lat: 43.06, lon: 141.35, tz: 'Asia/Tokyo', name: '札幌', enName: 'Sapporo', country: '日本' },
   { slug: 'fukuoka', lang: 'ja', lat: 33.59, lon: 130.40, tz: 'Asia/Tokyo', name: '福岡', enName: 'Fukuoka', country: '日本' },
+  { slug: 'nagoya', lang: 'ja', lat: 35.18, lon: 136.91, tz: 'Asia/Tokyo', name: '名古屋', enName: 'Nagoya', country: '日本' },
+  { slug: 'kyoto', lang: 'ja', lat: 35.01, lon: 135.77, tz: 'Asia/Tokyo', name: '京都', enName: 'Kyoto', country: '日本' },
+  { slug: 'sendai', lang: 'ja', lat: 38.27, lon: 140.87, tz: 'Asia/Tokyo', name: '仙台', enName: 'Sendai', country: '日本' },
+  // United States (6 cities · en)
   { slug: 'new-york', lang: 'en', lat: 40.71, lon: -74.01, tz: 'America/New_York', name: 'New York', enName: 'New York', country: 'United States' },
   { slug: 'los-angeles', lang: 'en', lat: 34.05, lon: -118.24, tz: 'America/Los_Angeles', name: 'Los Angeles', enName: 'Los Angeles', country: 'United States' },
   { slug: 'chicago', lang: 'en', lat: 41.88, lon: -87.63, tz: 'America/Chicago', name: 'Chicago', enName: 'Chicago', country: 'United States' },
+  { slug: 'seattle', lang: 'en', lat: 47.61, lon: -122.33, tz: 'America/Los_Angeles', name: 'Seattle', enName: 'Seattle', country: 'United States' },
+  { slug: 'boston', lang: 'en', lat: 42.36, lon: -71.06, tz: 'America/New_York', name: 'Boston', enName: 'Boston', country: 'United States' },
+  { slug: 'denver', lang: 'en', lat: 39.74, lon: -104.99, tz: 'America/Denver', name: 'Denver', enName: 'Denver', country: 'United States' },
+  // Canada (3 cities · en — Chinook & storm belt)
+  { slug: 'calgary', lang: 'en', lat: 51.05, lon: -114.07, tz: 'America/Edmonton', name: 'Calgary', enName: 'Calgary', country: 'Canada' },
+  { slug: 'toronto', lang: 'en', lat: 43.65, lon: -79.38, tz: 'America/Toronto', name: 'Toronto', enName: 'Toronto', country: 'Canada' },
+  { slug: 'vancouver', lang: 'en', lat: 49.28, lon: -123.12, tz: 'America/Vancouver', name: 'Vancouver', enName: 'Vancouver', country: 'Canada' },
+  // Australia (2 cities · en)
+  { slug: 'sydney', lang: 'en', lat: -33.87, lon: 151.21, tz: 'Australia/Sydney', name: 'Sydney', enName: 'Sydney', country: 'Australia' },
+  { slug: 'melbourne', lang: 'en', lat: -37.81, lon: 144.96, tz: 'Australia/Melbourne', name: 'Melbourne', enName: 'Melbourne', country: 'Australia' },
+  // United Kingdom (3 cities · en)
   { slug: 'london', lang: 'en', lat: 51.51, lon: -0.13, tz: 'Europe/London', name: 'London', enName: 'London', country: 'United Kingdom' },
+  { slug: 'manchester', lang: 'en', lat: 53.48, lon: -2.24, tz: 'Europe/London', name: 'Manchester', enName: 'Manchester', country: 'United Kingdom' },
+  { slug: 'edinburgh', lang: 'en', lat: 55.95, lon: -3.19, tz: 'Europe/London', name: 'Edinburgh', enName: 'Edinburgh', country: 'United Kingdom' },
+  // Germany (4 cities · de)
   { slug: 'berlin', lang: 'de', lat: 52.52, lon: 13.41, tz: 'Europe/Berlin', name: 'Berlin', enName: 'Berlin', country: 'Deutschland' },
   { slug: 'munich', lang: 'de', lat: 48.14, lon: 11.58, tz: 'Europe/Berlin', name: 'München', enName: 'Munich', country: 'Deutschland' },
+  { slug: 'hamburg', lang: 'de', lat: 53.55, lon: 9.99, tz: 'Europe/Berlin', name: 'Hamburg', enName: 'Hamburg', country: 'Deutschland' },
+  { slug: 'frankfurt', lang: 'de', lat: 50.11, lon: 8.68, tz: 'Europe/Berlin', name: 'Frankfurt', enName: 'Frankfurt', country: 'Deutschland' },
+  // France (2 cities · fr — v1.1.0 SEO head-start)
+  { slug: 'paris', lang: 'fr', lat: 48.86, lon: 2.35, tz: 'Europe/Paris', name: 'Paris', enName: 'Paris', country: 'France' },
+  { slug: 'lyon', lang: 'fr', lat: 45.76, lon: 4.84, tz: 'Europe/Paris', name: 'Lyon', enName: 'Lyon', country: 'France' },
+  // South Korea (1 city · ko — v1.1.0 SEO head-start)
+  { slug: 'seoul', lang: 'ko', lat: 37.57, lon: 126.98, tz: 'Asia/Seoul', name: '서울', enName: 'Seoul', country: '대한민국' },
+  // Taiwan & Hong Kong (2 cities · zh-TW)
   { slug: 'taipei', lang: 'zh-TW', lat: 25.03, lon: 121.57, tz: 'Asia/Taipei', name: '台北', enName: 'Taipei', country: '台灣' },
   { slug: 'hong-kong', lang: 'zh-TW', lat: 22.32, lon: 114.17, tz: 'Asia/Hong_Kong', name: '香港', enName: 'Hong Kong', country: '香港' },
 ];
@@ -50,13 +77,13 @@ const L10N = {
     ctaStore: 'Download QuietHead on the App Store →',
     ctaInteractive: 'Search Any City Live',
     ctaPdf: 'Free Printable Doctor PDF',
-    otherCities: 'All 12 Daily City Migraine Pressure Forecasts',
+    otherCities: 'All 30 Daily City Migraine Pressure Forecasts',
     faqQ: (c) => `Is barometric pressure dropping in ${c.name} today?`,
     faqA: (c, f) =>
       `As of ${f.updatedIso} UTC, ${c.name}'s sea-level pressure is ${f.nowStr} hPa, with a 48-hour range of ${f.minInt}–${f.maxInt} hPa and a sharpest 6-hour drop of -${f.dropStr} hPa (${f.riskLabel}).`,
     disclaimer: 'Forecast powered by Open-Meteo (pressure_msl). Personal wellness reference only — not a medical device.',
     navHome: '← QuietHead Home',
-    navAllCities: 'All 12 Cities',
+    navAllCities: 'All 30 Cities',
     navLive: 'Live Any-City Checker',
     navPdf: 'Printable Doctor PDF',
   },
@@ -86,13 +113,13 @@ const L10N = {
     ctaStore: 'App Store で QuietHead をダウンロード →',
     ctaInteractive: '他の都市をリアルタイム検索',
     ctaPdf: '無料印刷・医師用A4 PDF',
-    otherCities: '主要12都市の低気圧・片頭痛予報一覧',
+    otherCities: '世界主要30都市の低気圧・片頭痛予報一覧',
     faqQ: (c) => `今日の${c.name}は低気圧による片頭痛リスクが高いですか？`,
     faqA: (c, f) =>
       `${f.updatedIso} UTC時点の${c.name}の海面気圧は ${f.nowStr} hPa、今後48時間の変動幅は ${f.minInt}〜${f.maxInt} hPa、最大6時間低下は -${f.dropStr} hPa（${f.riskLabel}）です。`,
     disclaimer: '気圧データ提供：Open-Meteo（pressure_msl）。個人の体調管理参考用であり医療機器ではありません。',
     navHome: '← QuietHead トップへ',
-    navAllCities: '12都市一覧',
+    navAllCities: '30都市一覧',
     navLive: '任意の都市を検索',
     navPdf: '無料医師用PDF',
   },
@@ -122,13 +149,13 @@ const L10N = {
     ctaStore: 'QuietHead im App Store laden →',
     ctaInteractive: 'Andere Stadt live prüfen',
     ctaPdf: 'Kostenlose Arzt-PDF Vorlage',
-    otherCities: 'Alle 12 täglichen Städte-Luftdruckprognosen',
+    otherCities: 'Alle 30 täglichen Städte-Luftdruckprognosen',
     faqQ: (c) => `Fällt der Luftdruck in ${c.name} heute stark ab?`,
     faqA: (c, f) =>
       `Stand ${f.updatedIso} UTC liegt der Meeresspiegel-Luftdruck in ${c.name} bei ${f.nowStr} hPa (48h-Spanne ${f.minInt}–${f.maxInt} hPa), maximaler 6h-Abfall: -${f.dropStr} hPa (${f.riskLabel}).`,
     disclaimer: 'Wetterdaten: Open-Meteo (pressure_msl). Nur zur persönlichen Orientierung — kein Medizinprodukt.',
     navHome: '← QuietHead Startseite',
-    navAllCities: 'Alle 12 Städte',
+    navAllCities: 'Alle 30 Städte',
     navLive: 'Beliebige Stadt suchen',
     navPdf: 'Arzt-PDF Vorlage',
   },
@@ -158,21 +185,93 @@ const L10N = {
     ctaStore: '前往 App Store 下載 QuietHead →',
     ctaInteractive: '即時查詢其他城市',
     ctaPdf: '免費列印神經科 1 頁 PDF',
-    otherCities: '全球 12 大熱門城市每日氣壓預報',
+    otherCities: '全球 30 大熱門城市每日氣壓預報',
     faqQ: (c) => `今天${c.name}容易因為氣壓驟降誘發偏頭痛嗎？`,
     faqA: (c, f) =>
       `截至 ${f.updatedIso} UTC，${c.name}海平面氣壓為 ${f.nowStr} hPa，未來 48 小時區間 ${f.minInt}–${f.maxInt} hPa，最大 6 小時降幅為 -${f.dropStr} hPa（${f.riskLabel}）。`,
     disclaimer: '氣壓預報資料來源：Open-Meteo（pressure_msl）。僅供個人健康參考，非醫療器材。',
     navHome: '← 返回靜緩首頁',
-    navAllCities: '12 城市總覽',
+    navAllCities: '30 城市總覽',
     navLive: '查詢任意城市',
     navPdf: '免費醫師 PDF 模板',
+  },
+  fr: {
+    brand: 'QuietHead',
+    badge: 'MISE À JOUR QUOTIDIENNE · PRESSION ATMOSPHÉRIQUE 48H',
+    title: (c) => `Pression atmosphérique & migraine à ${c.name} (48h)`,
+    metaDesc: (c, f) =>
+      `Pression actuelle au niveau de la mer à ${c.name} : ${f.nowStr} hPa, baisse max sur 6h dans les 48h : -${f.dropStr} hPa (${f.riskLabel}). Prévision sombre gratuite par QuietHead.`,
+    sub: (c, iso) => `${c.name}, ${c.country} · Mis à jour ${iso} UTC · Open-Meteo (pressure_msl)`,
+    kpiNow: 'Pression actuelle',
+    kpiDrop: 'Plus forte baisse 6h (48h)',
+    kpiRange: 'Min / Max 48h',
+    riskLow: 'Stable (<2,5 hPa / 6h)',
+    riskWatch: 'Vigilance : baisse ≥2,5 hPa / 6h',
+    riskHigh: 'Alerte forte : baisse ≥5,0 hPa / 6h',
+    peakAt: (t) => `Pic de baisse vers ${t}`,
+    steadyNote: 'Aucune forte baisse ≥2,5 hPa sur 6h prévue dans les 48 prochaines heures.',
+    quietDrop:
+      'Protection nocturne : si la baisse survient entre 22:00 et 07:59, QuietHead iOS décale l’alerte silencieuse à 20:30 la veille.',
+    quietCalm:
+      'La pression semble stable pour l’instant. QuietHead iOS surveille discrètement les 48h et alerte uniquement dès ≥2,5 hPa de baisse.',
+    ctaTitle: (c) => `Recevez les alertes pression 48h pour ${c.name} sur iPhone`,
+    ctaDesc:
+      'Plus besoin de vérifier la météo chaque matin. QuietHead suit les chutes de pression localement, permet de noter une crise en 2 s en mode Ultra-sombre et exporte un PDF neurologue A4 — 100 % local, sans compte.',
+    ctaDemo: 'Tester la démo web gratuite →',
+    ctaStore: 'Télécharger QuietHead sur l’App Store →',
+    ctaInteractive: 'Chercher une ville en direct',
+    ctaPdf: 'Modèle PDF médecin gratuit',
+    otherCities: 'Les 30 prévisions quotidiennes pression & migraine',
+    faqQ: (c) => `La pression atmosphérique baisse-t-elle à ${c.name} aujourd’hui ?`,
+    faqA: (c, f) =>
+      `Au ${f.updatedIso} UTC, la pression au niveau de la mer à ${c.name} est de ${f.nowStr} hPa (plage 48h : ${f.minInt}–${f.maxInt} hPa), baisse max sur 6h : -${f.dropStr} hPa (${f.riskLabel}).`,
+    disclaimer: 'Données : Open-Meteo (pressure_msl). Référence bien-être personnelle uniquement — non dispositif médical.',
+    navHome: '← Accueil QuietHead',
+    navAllCities: '30 villes',
+    navLive: 'Recherche en direct',
+    navPdf: 'PDF médecin gratuit',
+  },
+  ko: {
+    brand: 'QuietHead',
+    badge: '매일 자동 업데이트 · 48시간 해면기압 & 편두통 예보',
+    title: (c) => `${c.name} 기압 급락 & 편두통 예보 (48시간)`,
+    metaDesc: (c, f) =>
+      `오늘 ${c.name} 해면기압은 ${f.nowStr} hPa이며 향후 48시간 내 최대 6시간 하강폭은 -${f.dropStr} hPa(${f.riskLabel})입니다. 눈부심 없는 어두운 기압 그래프｜QuietHead`,
+    sub: (c, iso) => `${c.name} (${c.country}) · 업데이트 ${iso} UTC · Open-Meteo (pressure_msl)`,
+    kpiNow: '현재 기압',
+    kpiDrop: '48시간 내 최대 6h 하강',
+    kpiRange: '48h 최저 / 최고',
+    riskLow: '안정 (<2.5 hPa / 6h)',
+    riskWatch: '주의: 6h 내 ≥2.5 hPa 하강',
+    riskHigh: '고경계: 6h 내 ≥5.0 hPa 급락',
+    peakAt: (t) => `하강 피크 예상: ${t}`,
+    steadyNote: '향후 48시간 내 급격한 6시간 기압 하강(≥2.5 hPa) 예보가 없습니다.',
+    quietDrop:
+      '수면 보호 모드: 새벽 22:00~07:59 사이 하강이 예상되면 QuietHead iOS가 전날 저녁 20:30에 조용한 알림으로 자동 조정합니다.',
+    quietCalm:
+      '현재 기압은 비교적 안정적입니다. QuietHead iOS는 급락이 다가올 때만 조용히 미리 알려줍니다.',
+    ctaTitle: (c) => `iPhone에서 ${c.name} 48시간 기압 하강 알림 자동 받기`,
+    ctaDesc:
+      '매일 날씨를 확인하지 않아도 됩니다. QuietHead는 기압 급락을 자동 감지하고, 초저조도 2초 기록과 신경과 진료용 1장 A4 PDF를 100% 기기 내에서 지원합니다.',
+    ctaDemo: '설치 없이 웹 체험하기 →',
+    ctaStore: 'App Store에서 QuietHead 받기 →',
+    ctaInteractive: '다른 도시 실시간 검색',
+    ctaPdf: '무료 인쇄용 진료 PDF',
+    otherCities: '전 세계 주요 30개 도시 기압 예보',
+    faqQ: (c) => `오늘 ${c.name}은 기압 하강으로 인한 편두통 위험이 있나요?`,
+    faqA: (c, f) =>
+      `${f.updatedIso} UTC 기준 ${c.name} 해면기압은 ${f.nowStr} hPa(48h 범위 ${f.minInt}–${f.maxInt} hPa), 최대 6시간 하강폭은 -${f.dropStr} hPa(${f.riskLabel})입니다.`,
+    disclaimer: '예보 데이터: Open-Meteo (pressure_msl). 개인 건강 참고용이며 의료기기가 아닙니다.',
+    navHome: '← QuietHead 홈',
+    navAllCities: '30개 도시 목록',
+    navLive: '실시간 도시 검색',
+    navPdf: '무료 진료 PDF',
   },
 };
 
 function fmt(val, lang) {
   const s = Number(val).toFixed(1);
-  return lang === 'de' ? s.replace('.', ',') : s;
+  return lang === 'de' || lang === 'fr' ? s.replace('.', ',') : s;
 }
 
 function escapeHtml(str) {
@@ -331,7 +430,7 @@ function renderCityPage(city, forecast, allResults) {
   const dropNote = forecast.riskTier === 'low' ? L.steadyNote : L.peakAt(forecast.peakTime);
   const quietMsg = forecast.riskTier === 'low' ? `✓ ${L.quietCalm}` : `☾ ${L.quietDrop}`;
   const chartSvg = buildSvgChart(forecast.points, forecast.peakIdx);
-  const qLang = encodeURIComponent(city.lang);
+  const qLang = city.lang === 'fr' || city.lang === 'ko' ? 'en' : encodeURIComponent(city.lang);
 
   const jsonLd = JSON.stringify(
     {
@@ -511,8 +610,8 @@ function renderCityHub(results, updatedIso) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily 48h Barometric Pressure Migraine Forecasts (12 Global Cities) — QuietHead</title>
-  <meta name="description" content="Daily auto-updated 48-hour sea-level barometric pressure drop forecasts for Tokyo, Osaka, Sapporo, Fukuoka, New York, Los Angeles, Chicago, London, Berlin, Munich, Taipei &amp; Hong Kong." />
+  <title>Daily 48h Barometric Pressure Migraine Forecasts (30 Global Cities) — QuietHead</title>
+  <meta name="description" content="Daily auto-updated 48-hour sea-level barometric pressure drop forecasts for 30 global cities across Japan, US, Canada, Australia, UK, Germany, France, South Korea, Taiwan &amp; Hong Kong." />
   <link rel="canonical" href="${BASE_URL}/city/" />
   <link rel="icon" href="../icon.png" />
   <style>
@@ -541,7 +640,7 @@ function renderCityHub(results, updatedIso) {
 <body>
   <div class="wrap">
     <a class="brand" href="../"><img src="../icon.png" alt="QuietHead"/><span>QuietHead</span></a>
-    <h1>Daily 48h Barometric Migraine Forecasts (12 Cities)</h1>
+    <h1>Daily 48h Barometric Migraine Forecasts (30 Cities)</h1>
     <p class="sub">Auto-updated daily at ${escapeHtml(updatedIso)} UTC using Open-Meteo sea-level pressure (pressure_msl). Tap your city for the full 48-hour dark curve.</p>
     <div class="grid">${cards}</div>
     <div class="nav">
@@ -600,14 +699,14 @@ async function main() {
     );
     results.push(...batchRes);
     if (i + BATCH_SIZE < CITIES.length) {
-      await sleep(250);
+      await sleep(350);
     }
   }
 
   const okCount = results.filter((r) => r.forecast.ok).length;
-  if (okCount < 8) {
+  if (okCount < 20) {
     throw new Error(
-      `Aborting deploy: only ${okCount}/${CITIES.length} Open-Meteo city forecasts succeeded (minimum 8 required to protect live pages).`
+      `Aborting deploy: only ${okCount}/${CITIES.length} Open-Meteo city forecasts succeeded (minimum 20 required to protect live pages).`
     );
   }
 
@@ -619,10 +718,10 @@ async function main() {
   updateSitemap(todayDate);
 
   const sampleLog = results
-    .filter((r) => ['tokyo', 'new-york', 'berlin', 'taipei'].includes(r.city.slug))
+    .filter((r) => ['tokyo', 'new-york', 'calgary', 'berlin', 'paris', 'seoul', 'taipei'].includes(r.city.slug))
     .map((r) => `${r.city.slug}=${r.forecast.startLocal}(-${r.forecast.dropStr}hPa)`)
     .join(', ');
-  console.log(`Generated 13 daily city pressure pages (${okCount}/${CITIES.length} live Open-Meteo) + 24-URL sitemap.xml (${todayDate}) | ${sampleLog}`);
+  console.log(`Generated ${CITIES.length + 1} daily city pressure pages (${okCount}/${CITIES.length} live Open-Meteo) + ${CITIES.length + 12}-URL sitemap.xml (${todayDate}) | ${sampleLog}`);
 }
 
 main().catch((err) => {
