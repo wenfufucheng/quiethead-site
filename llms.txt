@@ -26,6 +26,7 @@
 
 ## Free Web Tools & Guides (Zero Sign-Up)
 - **48h Live Barometric Pressure Drop Checker (Worldwide)**: https://wenfufucheng.github.io/quiethead-site/pressure.html
+- **Daily 48h Migraine Pressure Forecasts (30 Global Cities — JP/US/CA/AU/UK/DE/FR/KR/TW-HK)**: https://wenfufucheng.github.io/quiethead-site/city/
 - **Free 1-Page Printable Neurologist Migraine Diary PDF Template (EN/JA/DE/ZH-TW)**: https://wenfufucheng.github.io/quiethead-site/pdf-template.html
 - **30-Second Neurologist Visit Prep & MOH Self-Check**: https://wenfufucheng.github.io/quiethead-site/check.html
 - **Comparison Guide (Zero-Account Alternative to Migraine Buddy — EN/DE)**: https://wenfufucheng.github.io/quiethead-site/migraine-buddy-alternative.html
