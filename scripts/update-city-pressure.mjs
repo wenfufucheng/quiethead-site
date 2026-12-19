@@ -579,10 +579,11 @@ function renderCityPage(city, forecast, allResults) {
   </div>
   <script>
     (function(){
+      function withCampaign(rawUrl,ct){try{var u=new URL(rawUrl);if(u.searchParams.has('pt')||u.searchParams.has('ct')){u.searchParams.set('ct',ct);if(!u.searchParams.has('mt'))u.searchParams.set('mt','8');return u.toString();}return rawUrl;}catch(e){return rawUrl;}}
       fetch('../version.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
         if(d&&typeof d.iosStoreUrl==='string'&&d.iosStoreUrl.indexOf('https://apps.apple.com/')===0){
           var el=document.getElementById('primaryCta');
-          el.href=d.iosStoreUrl; el.textContent=${JSON.stringify(L.ctaStore)}; el.target='_blank'; el.rel='noopener noreferrer';
+          el.href=withCampaign(d.iosStoreUrl,'web_city'); el.textContent=${JSON.stringify(L.ctaStore)}; el.target='_blank'; el.rel='noopener noreferrer';
         }
       }).catch(function(){});
     })();
