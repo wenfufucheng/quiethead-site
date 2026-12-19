@@ -430,7 +430,7 @@ function renderCityPage(city, forecast, allResults) {
   const dropNote = forecast.riskTier === 'low' ? L.steadyNote : L.peakAt(forecast.peakTime);
   const quietMsg = forecast.riskTier === 'low' ? `✓ ${L.quietCalm}` : `☾ ${L.quietDrop}`;
   const chartSvg = buildSvgChart(forecast.points, forecast.peakIdx);
-  const qLang = city.lang === 'fr' || city.lang === 'ko' ? 'en' : encodeURIComponent(city.lang);
+  const qLang = encodeURIComponent(city.lang);
 
   const jsonLd = JSON.stringify(
     {
