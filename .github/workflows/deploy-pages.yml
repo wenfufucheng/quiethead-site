@@ -12,6 +12,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  issues: write
 
 concurrency:
   group: "pages"
@@ -80,3 +81,10 @@ jobs:
                 process.exit(1);
               });
           '
+
+      - name: Check 30-city storm drops (<= -6.0 hPa / 6h) & open daily alert issue
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: node scripts/check-storm-alert.mjs
