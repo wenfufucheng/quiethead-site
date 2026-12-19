@@ -663,6 +663,7 @@ function updateSitemap(todayDate) {
     ['/check.html', '0.9'],
     ['/city/', '0.9'],
     ['/migraine-buddy-alternative.html', '0.85'],
+    ['/weatherx-alternative.html', '0.85'],
     ['/zutool-alternative.html', '0.85'],
     ['/faq.html', '0.85'],
     ['/app/', '0.8'],
@@ -679,6 +680,7 @@ function updateSitemap(todayDate) {
     .join('\n');
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
   fs.writeFileSync(path.join(SITE_DIR, 'sitemap.xml'), xml, 'utf8');
+  return staticUrls.length + cityUrls.length;
 }
 
 async function main() {
@@ -715,13 +717,13 @@ async function main() {
     fs.writeFileSync(path.join(CITY_DIR, `${city.slug}.html`), html, 'utf8');
   }
   fs.writeFileSync(path.join(CITY_DIR, 'index.html'), renderCityHub(results, updatedIso), 'utf8');
-  updateSitemap(todayDate);
+  const totalSitemapUrls = updateSitemap(todayDate);
 
   const sampleLog = results
     .filter((r) => ['tokyo', 'new-york', 'calgary', 'berlin', 'paris', 'seoul', 'taipei'].includes(r.city.slug))
     .map((r) => `${r.city.slug}=${r.forecast.startLocal}(-${r.forecast.dropStr}hPa)`)
     .join(', ');
-  console.log(`Generated ${CITIES.length + 1} daily city pressure pages (${okCount}/${CITIES.length} live Open-Meteo) + ${CITIES.length + 12}-URL sitemap.xml (${todayDate}) | ${sampleLog}`);
+  console.log(`Generated ${CITIES.length + 1} daily city pressure pages (${okCount}/${CITIES.length} live Open-Meteo) + ${totalSitemapUrls}-URL sitemap.xml (${todayDate}) | ${sampleLog}`);
 }
 
 main().catch((err) => {
