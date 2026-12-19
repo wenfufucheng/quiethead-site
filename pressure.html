@@ -94,7 +94,7 @@
     }
     .back-brand img { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); }
     .lang-bar {
-      display: inline-flex; gap: 4px; background: var(--surface);
+      display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--surface);
       border: 1px solid var(--border); padding: 4px; border-radius: 10px;
     }
     .lang-btn {
@@ -203,6 +203,8 @@
         <button class="lang-btn" data-lang="en">EN</button>
         <button class="lang-btn" data-lang="ja">日本語</button>
         <button class="lang-btn" data-lang="de">DE</button>
+        <button class="lang-btn" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="ko">한국어</button>
         <button class="lang-btn" data-lang="zh-TW">繁中</button>
       </div>
     </div>
@@ -275,7 +277,7 @@
 
     <div class="tools-nav" id="toolsNav">
       <a id="navHome" href="./">← QuietHead Home</a>
-      <a id="navCities" href="./city/">12 Cities Daily Forecasts</a>
+      <a id="navCities" href="./city/">30 Cities Daily Forecasts</a>
       <a id="navCheck" href="./check.html">30s Neurologist &amp; MOH Self-Check</a>
       <a id="navPdf" href="./pdf-template.html">Free 1-Page Printable Doctor PDF</a>
       <a id="navDemo" href="./app/">Live Dark-Mode Web Demo</a>
@@ -287,16 +289,18 @@
   <script>
     (function () {
       var PRESETS = [
-        { id: 'tokyo', lat: 35.68, lon: 139.69, labels: { en: 'Tokyo', ja: '東京', de: 'Tokio', 'zh-TW': '東京' } },
-        { id: 'osaka', lat: 34.69, lon: 135.50, labels: { en: 'Osaka', ja: '大阪', de: 'Osaka', 'zh-TW': '大阪' } },
-        { id: 'ny', lat: 40.71, lon: -74.01, labels: { en: 'New York', ja: 'ニューヨーク', de: 'New York', 'zh-TW': '紐約' } },
-        { id: 'london', lat: 51.51, lon: -0.13, labels: { en: 'London', ja: 'ロンドン', de: 'London', 'zh-TW': '倫敦' } },
-        { id: 'berlin', lat: 52.52, lon: 13.41, labels: { en: 'Berlin', ja: 'ベルリン', de: 'Berlin', 'zh-TW': '柏林' } },
-        { id: 'taipei', lat: 25.03, lon: 121.57, labels: { en: 'Taipei', ja: '台北', de: 'Taipeh', 'zh-TW': '台北' } },
-        { id: 'hk', lat: 22.32, lon: 114.17, labels: { en: 'Hong Kong', ja: '香港', de: 'Hongkong', 'zh-TW': '香港' } }
+        { id: 'tokyo', lat: 35.68, lon: 139.69, labels: { en: 'Tokyo', ja: '東京', de: 'Tokio', fr: 'Tokyo', ko: '도쿄', 'zh-TW': '東京' } },
+        { id: 'osaka', lat: 34.69, lon: 135.50, labels: { en: 'Osaka', ja: '大阪', de: 'Osaka', fr: 'Osaka', ko: '오사카', 'zh-TW': '大阪' } },
+        { id: 'seoul', lat: 37.57, lon: 126.98, labels: { en: 'Seoul', ja: 'ソウル', de: 'Seoul', fr: 'Séoul', ko: '서울', 'zh-TW': '首爾' } },
+        { id: 'ny', lat: 40.71, lon: -74.01, labels: { en: 'New York', ja: 'ニューヨーク', de: 'New York', fr: 'New York', ko: '뉴욕', 'zh-TW': '紐約' } },
+        { id: 'london', lat: 51.51, lon: -0.13, labels: { en: 'London', ja: 'ロンドン', de: 'London', fr: 'Londres', ko: '런던', 'zh-TW': '倫敦' } },
+        { id: 'paris', lat: 48.86, lon: 2.35, labels: { en: 'Paris', ja: 'パリ', de: 'Paris', fr: 'Paris', ko: '파리', 'zh-TW': '巴黎' } },
+        { id: 'berlin', lat: 52.52, lon: 13.41, labels: { en: 'Berlin', ja: 'ベルリン', de: 'Berlin', fr: 'Berlin', ko: '베를린', 'zh-TW': '柏林' } },
+        { id: 'taipei', lat: 25.03, lon: 121.57, labels: { en: 'Taipei', ja: '台北', de: 'Taipeh', fr: 'Taipei', ko: '타이베이', 'zh-TW': '台北' } },
+        { id: 'hk', lat: 22.32, lon: 114.17, labels: { en: 'Hong Kong', ja: '香港', de: 'Hongkong', fr: 'Hong Kong', ko: '홍콩', 'zh-TW': '香港' } }
       ];
 
-      var DEFAULT_CITY_BY_LANG = { en: 'ny', ja: 'tokyo', de: 'berlin', 'zh-TW': 'taipei' };
+      var DEFAULT_CITY_BY_LANG = { en: 'ny', ja: 'tokyo', de: 'berlin', fr: 'paris', ko: 'seoul', 'zh-TW': 'taipei' };
 
       var COPY = {
         en: {
@@ -422,6 +426,88 @@
           navDemo: 'Live-Web-Demo',
           disclaimer: 'Wetterdaten: Open-Meteo (pressure_msl). Nur zur persönlichen Orientierung — kein Medizinprodukt.'
         },
+        'fr': {
+          brand: 'QuietHead',
+          badge: 'OUTIL GRATUIT EN DIRECT · PRESSION 48 H',
+          title: 'Prévision de baisse de pression atmosphérique 48 h & migraine',
+          lead: 'Consultez la pression au niveau de la mer (hPa) pour toute ville dans le monde et repérez les baisses rapides sur 6 h (≥2,5 hPa) avant la crise. Thème sombre anti-éblouissement, sans inscription.',
+          placeholder: 'Rechercher une ville (ex. Paris, Lyon, Montréal, Bruxelles)...',
+          searchBtn: 'Vérifier sur 48 h',
+          geoBtn: 'Ma position',
+          loading: 'Chargement des prévisions de pression 48 h...',
+          notFound: 'Ville introuvable. Essayez un autre nom ou choisissez une ville ci-dessus.',
+          errFetch: 'Open-Meteo est temporairement inaccessible. Réessayez dans un instant.',
+          geoDenied: 'Autorisation de localisation refusée. Utilisez la recherche ci-dessus.',
+          citySub: 'Pression atmosphérique Open-Meteo en direct (pressure_msl) · 48 prochaines heures',
+          kpiNowLbl: 'Pression actuelle',
+          kpiNowNote: 'Niveau de la mer (hPa)',
+          kpiDropLbl: 'Plus forte baisse 6 h (48 h)',
+          kpiRangeLbl: 'Min / Max 48 h',
+          kpiRangeNote: 'amplitude en hPa',
+          riskLow: 'Stable (<2,5 hPa / 6 h)',
+          riskWatch: 'Vigilance : baisse ≥2,5 hPa / 6 h',
+          riskHigh: 'Alerte forte : baisse ≥5,0 hPa / 6 h',
+          peakAt: 'Baisse maximale vers ',
+          steadyNote: 'Aucune baisse rapide sur 6 h prévue dans les 48 prochaines heures.',
+          quietDropMsg: 'Garde sommeil : QuietHead iOS surveille cette baisse et décale les alertes de nuit (22 h–8 h) à 20 h 30 la veille en silence.',
+          quietCalmMsg: 'La pression reste assez calme sur 48 h. QuietHead iOS veille en arrière-plan et reste silencieux sauf baisse ≥2,5 hPa / 6 h.',
+          ctaTitle: 'Alertes pression 48 h automatiques & silencieuses sur iPhone',
+          ctaDesc: 'Fini les graphiques à vérifier chaque matin. QuietHead alerte avant une baisse, saisit la crise en 2 s en mode Ultra-sombre et exporte le PDF A4 pour votre neurologue — 100 % local.',
+          ctaDemo: 'Essayer la démo Web →',
+          ctaAppStore: 'Télécharger QuietHead sur l’App Store →',
+          ctaSecondary: 'PDF gratuit 1 page pour le neurologue',
+          faqTitle: 'Guide express pression & migraine',
+          faq1Q: 'Quelle baisse de pression déclenche souvent une migraine ?',
+          faq1A: 'Beaucoup de personnes sensibles à la météo remarquent des symptômes dès -2,5 hPa en 6 h, et encore plus lors de dépressions marquées (-5,0 hPa et plus).',
+          faq2Q: 'Ma position est-elle enregistrée sur un serveur ?',
+          faq2A: 'Non. Les coordonnées sont arrondies (~1 km) uniquement pour interroger Open-Meteo, sans compte ni historique stocké.',
+          navHome: '← Accueil QuietHead',
+          navCheck: 'Auto-test consultation & MOH',
+          navPdf: 'Modèle PDF neurologue gratuit',
+          navDemo: 'Démo Web mode sombre',
+          disclaimer: 'Données météo : Open-Meteo (pressure_msl). Information personnelle uniquement — non dispositif médical ni outil de diagnostic.'
+        },
+        'ko': {
+          brand: 'QuietHead',
+          badge: '무료 실시간 도구 · 48시간 해면기압 예보',
+          title: '48시간 기압 급강하 & 편두통 위험 예보 조회',
+          lead: '서울·도쿄·뉴욕 등 전 세계 도시의 해면기압(hPa)과 6시간 내 급강하(≥2.5 hPa)를 로그인 없이 바로 확인하세요. 눈부심 없는 다크 차트.',
+          placeholder: '도시명 입력 (예: Seoul, Busan, Tokyo, New York)...',
+          searchBtn: '48시간 기압 조회',
+          geoBtn: '내 위치로 조회',
+          loading: '48시간 기압 예보를 불러오는 중...',
+          notFound: '도시를 찾을 수 없습니다. 영문 도시명이나 위 버튼을 선택해 주세요.',
+          errFetch: 'Open-Meteo 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.',
+          geoDenied: '위치 권한이 거부되었습니다. 위 검색창에서 도시를 검색하세요.',
+          citySub: 'Open-Meteo 실시간 해면기압 (pressure_msl) · 향후 48시간',
+          kpiNowLbl: '현재 기압',
+          kpiNowNote: '해면 보정 (hPa)',
+          kpiDropLbl: '최대 6시간 하강폭 (48h)',
+          kpiRangeLbl: '48시간 최저 / 최고',
+          kpiRangeNote: 'hPa 변동 폭',
+          riskLow: '안정 (<2.5 hPa / 6h)',
+          riskWatch: '주의: 6시간 내 ≥2.5 hPa 하강',
+          riskHigh: '고위험: 6시간 내 ≥5.0 hPa 급강하',
+          peakAt: '최대 하강 예상: ',
+          steadyNote: '향후 48시간 내 급격한 6시간 기압 하강은 예상되지 않습니다.',
+          quietDropMsg: '수면 보호 미리보기: QuietHead iOS는 심야(22:00–07:59) 하강을 감지하면 전날 20:30에 무음으로 미리 알려 수면을 지킵니다.',
+          quietCalmMsg: '향후 48시간 기압은 비교적 안정적입니다. QuietHead iOS는 ≥2.5 hPa/6h 급강하가 다가올 때만 조용히 알려줍니다.',
+          ctaTitle: 'iPhone에서 48시간 기압 급강하 무음 알림 받기',
+          ctaDesc: '매일 직접 확인할 필요 없이 자동 감시하고, 발작 시 초저휘도 2초 기록과 진료용 1페이지 A4 PDF까지 100% 기기 내에서 완료됩니다.',
+          ctaDemo: '설치 없이 웹 체험 →',
+          ctaAppStore: 'App Store에서 QuietHead 다운로드 →',
+          ctaSecondary: '무료 1페이지 진료용 PDF 양식',
+          faqTitle: '기압과 편두통 빠른 가이드',
+          faq1Q: '얼마나 떨어지면 날씨 두통이 오기 쉽나요?',
+          faq1A: '보통 6시간 안에 해면기압이 2.5 hPa 이상 떨어질 때 증상이 나타나기 쉽고, 저기압 전선의 5.0 hPa 이상 급락 시 위험이 크게 높아집니다.',
+          faq2Q: '위치 정보가 서버에 저장되나요?',
+          faq2A: '아니요. 기압 조회를 위해 약 1km 단위로 반올림한 좌표만 일시 전송하며 계정이나 위치 이력은 전혀 저장하지 않습니다.',
+          navHome: '← QuietHead 홈',
+          navCheck: '30초 진료 & MOH 자가점검',
+          navPdf: '무료 인쇄용 진료 PDF',
+          navDemo: '다크모드 웹 데모',
+          disclaimer: '날씨 데이터: Open-Meteo (pressure_msl). 개인 건강 참고용이며 의료기기나 진단 도구가 아닙니다.'
+        },
         'zh-TW': {
           brand: '靜緩 QuietHead',
           badge: '免費即時工具 ・ 48 小時海平面氣壓預報',
@@ -470,11 +556,15 @@
         var q = (params.get('lang') || '').toLowerCase();
         if (q === 'ja') return 'ja';
         if (q === 'de') return 'de';
+        if (q === 'fr') return 'fr';
+        if (q === 'ko') return 'ko';
         if (q === 'zh-tw' || q === 'zh-hant' || q === 'zh') return 'zh-TW';
         if (q === 'en') return 'en';
         var nav = (navigator.language || 'en').toLowerCase();
         if (nav.indexOf('ja') === 0) return 'ja';
         if (nav.indexOf('de') === 0) return 'de';
+        if (nav.indexOf('fr') === 0) return 'fr';
+        if (nav.indexOf('ko') === 0) return 'ko';
         if (nav.indexOf('zh') === 0) return 'zh-TW';
         return 'en';
       }
@@ -486,7 +576,7 @@
 
       function fmtNum(val, dec) {
         var s = val.toFixed(dec);
-        return activeLang === 'de' ? s.replace('.', ',') : s;
+        return (activeLang === 'de' || activeLang === 'fr') ? s.replace('.', ',') : s;
       }
 
       function renderPresets() {
@@ -690,7 +780,8 @@
         document.getElementById('homeLink').href = './' + qs;
         document.getElementById('navHome').href = './' + qs;
         document.getElementById('navHome').textContent = c.navHome;
-        document.getElementById('navCheck').href = './check.html' + qs;
+        var qsBase = (activeLang === 'fr' || activeLang === 'ko') ? '?lang=en' : qs;
+        document.getElementById('navCheck').href = './check.html' + qsBase;
         document.getElementById('navCheck').textContent = c.navCheck;
         document.getElementById('navPdf').href = './pdf-template.html' + qs;
         document.getElementById('navPdf').textContent = c.navPdf;

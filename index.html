@@ -139,7 +139,8 @@
     }
     .lang-bar {
       display: inline-flex;
-      gap: 6px;
+      flex-wrap: wrap;
+      gap: 4px;
       background: var(--surface);
       border: 1px solid var(--border);
       padding: 4px;
@@ -399,6 +400,8 @@
         <button class="lang-btn" data-lang="en" type="button">EN</button>
         <button class="lang-btn" data-lang="ja" type="button">日本語</button>
         <button class="lang-btn" data-lang="de" type="button">DE</button>
+        <button class="lang-btn" data-lang="fr" type="button">FR</button>
+        <button class="lang-btn" data-lang="ko" type="button">한국어</button>
         <button class="lang-btn" data-lang="zh-TW" type="button">繁中</button>
       </div>
     </header>
@@ -643,6 +646,108 @@
           nav: ['Live-Web-Demo', '48h Luftdruck-Check', 'Arzt-PDF Vorlage', 'Arzt- & MOH-Check', 'App-Vergleich', 'Datenschutz', 'Nutzungsbedingungen', 'Support & FAQ'],
           disclaimer: 'QuietHead ist ein persönliches Symptomtagebuch zur Unterstützung beim Arztgespräch und kein Medizinprodukt.'
         },
+        'fr': {
+          htmlLang: 'fr',
+          pageTitle: 'QuietHead — Journal de migraine mode sombre, 100 % local',
+          brandName: 'QuietHead',
+          brandSub: 'Journal de migraine anti-éblouissement',
+          heroBadge: '100 % local · Sans compte · Sans pub',
+          heroTitle: 'Saisissez votre migraine en 2 secondes, sans écran blanc éblouissant.',
+          heroLead: 'Interface anthracite chaude conçue pour la photophobie avec bouclier Ultra-sombre en 1 geste. Alertes 48 h avant une baisse de pression météo, suivi de l’effet des médicaments à 2 h et PDF A4 en 1 page pour le neurologue.',
+          storeCtaText: 'Télécharger sur l’App Store',
+          demoCtaText: 'Essayer la démo Web →',
+          demoCtaSecondary: 'Démo Web sans installation',
+          privacyCtaText: 'Promesse confidentialité 100 % locale',
+          ctaNote: 'Sans inscription · Zéro pub · Saisie illimitée, rappels du soir et export CSV/JSON gratuits à vie.',
+          shotsSectionTitle: 'Aperçu de l’application',
+          shots: [
+            ['Saisie sombre en 2 s', 'Thème anthracite chaud + bouclier Ultra-sombre'],
+            ['Alertes baisse de pression 48 h', 'Nuit silencieuse préservée (22 h–8 h)'],
+            ['PDF clinique A4 pour neurologue', 'MMD, alerte MOH ≥10 j, aura & tendances 6 mois']
+          ],
+          featuresSectionTitle: 'Pensé uniquement pour les crises et la consultation',
+          features: [
+            ['Bouclier Ultra-sombre persistant', 'Aucun fond blanc pur. En pleine photophobie, un geste assombrit encore l’écran et mémorise ce réglage même au redémarrage à 2 h du matin.'],
+            ['Alertes pression météo 48 h (nuit calme)', 'Surveille les baisses rapides de pression au niveau de la mer (pressure_msl) et décale les alertes nocturnes (22 h–8 h) à 20 h 30 la veille en silence.'],
+            ['PDF A4 1 page pour le neurologue', 'Compile automatiquement jours de migraine (MMD), jours de traitement aigu (MOH ≥10 j), zones, aura et tendances sur 6 mois.'],
+            ['Efficacité des traitements à 2 h', 'Évaluez chaque prise en 1 geste (« soulagé / partiel / sans effet ») pour voir quel traitement vous aide vraiment.'],
+            ['Zéro cloud · Export gratuit à vie', 'Toutes vos données restent strictement sur votre iPhone. Export CSV brut et sauvegarde JSON gratuits pour toujours.'],
+            ['Calendrier mensuel & Face ID', 'Visualisez les jours de crise et de traitement d’un coup d’œil, ajoutez un oubli et verrouillez par Face ID.']
+          ],
+          freeBadge: 'GRATUIT À VIE',
+          freeTitle: 'Journal de migraine essentiel',
+          freePrice: '0 € · Sans pub, sans compte',
+          freeItems: [
+            'Saisie illimitée en 2 s & mode Ultra-sombre',
+            'Carte interactive des zones & traitements personnalisés',
+            'Pression locale 24 h & calendrier avec ajout rétroactif',
+            'Rappel doux le soir (21 h)',
+            'Export CSV illimité & sauvegarde complète JSON'
+          ],
+          proBadge: 'QUIETHEAD PRO',
+          proTitle: 'PDF neurologue & alertes pression 48 h',
+          proPrice: '29,99 $/an (7 j gratuits) · 5,99 $/mois · ou 69,99 $ à vie',
+          proItems: [
+            'Export PDF clinique A4 1 page pour la consultation',
+            'Prévisions & alertes silencieuses de baisse de pression 48 h',
+            'Corrélation pression perso & classement des traitements',
+            'Tendances sur 6 mois, analyses 90 j et historique complet',
+            'Verrouillage Face ID / code d’accès'
+          ],
+          nav: ['Démo Web interactive', 'Pression météo 48 h', 'Modèle PDF neurologue', 'Auto-test consultation & MOH', 'Comparatif d’apps', 'Confidentialité', 'Conditions (EULA)', 'Support & FAQ'],
+          disclaimer: 'QuietHead est un journal personnel de symptômes destiné à faciliter le dialogue médical — ce n’est ni un dispositif médical ni un outil de diagnostic.'
+        },
+        'ko': {
+          htmlLang: 'ko',
+          pageTitle: 'QuietHead — 눈부심 없는 100% 로컬 다크 편두통 일기',
+          brandName: 'QuietHead',
+          brandSub: '빛번짐 차단 · 로컬 편두통 일기',
+          heroBadge: '100% 기기 내 저장 · 회원가입 없음 · 광고 없음',
+          heroTitle: '새벽 발작 때도 눈부신 흰 화면 없이, 2초 만에 편두통을 기록하세요.',
+          heroLead: '광과민에 편안한 따뜻한 차콜 다크 UI와 원탭 초저휘도(Ultra-Dim) 보호막. 48시간 기압 급강하를 야간 무음으로 미리 알리고, 진료용 1페이지 A4 PDF 리포트까지 자동 정리합니다.',
+          storeCtaText: 'App Store에서 다운로드',
+          demoCtaText: '설치 없이 웹 체험 →',
+          demoCtaSecondary: '웹 데모 체험',
+          privacyCtaText: '100% 기기 내 개인정보 보호',
+          ctaNote: '계정 없음 · 광고 제로 · 무제한 기록, 저녁 알림, CSV/JSON 백업 평생 무료.',
+          shotsSectionTitle: '앱 화면 미리보기',
+          shots: [
+            ['2초 다크 빠른 기록', '따뜻한 차콜 UI + 원탭 Ultra-Dim 보호막'],
+            ['48시간 기압 급강하 알림', '야간 수면 보호 (22:00–07:59 무음)'],
+            ['신경과 진료용 1페이지 A4 PDF', '월간 두통일, 약물과용 경고(MOH), 6개월 추이']
+          ],
+          featuresSectionTitle: '발작 순간과 진료실에 꼭 필요한 기능만 담았습니다',
+          features: [
+            ['Ultra-Dim 초저휘도 보호막', '눈부신 순백 화면을 배제하고, 심한 빛 과민 시 원탭으로 화면 밝기를 한 번 더 낮춰 앱을 다시 열어도 유지됩니다.'],
+            ['48시간 해면기압 급강하 예고', '기압 급락을 미리 감지하며 22:00–07:59 사이 피크가 예상되면 수면을 방해하지 않도록 전날 20:30에 무음으로 미리 알립니다.'],
+            ['신경과 1페이지 A4 PDF 리포트', '월간 편두통 일수(MMD), 급성 약물 복용일(MOH ≥10일 경고), 통증 부위, 전조증상 빈도, 6개월 추이를 자동 요약합니다.'],
+            ['복용 2시간 후 약효 원탭 비교', '홈 카드에서 바로 효과 여부를 체크해 본인에게 가장 잘 맞는 약물 효능 순위를 한눈에 확인합니다.'],
+            ['서버·계정 제로 · 평생 무료 백업', '모든 건강 기록은 오직 내 iPhone에만 저장되며 CSV 원본 내보내기와 JSON 백업은 영구 무료입니다.'],
+            ['월간 캘린더 & Face ID 잠금', '두통일과 복약일을 달력에서 바로 파악하고 지난 날짜 기록 보완 및 Face ID 보호를 지원합니다.']
+          ],
+          freeBadge: '평생 무료',
+          freeTitle: '편두통 일기 기본 기능',
+          freePrice: '₩0 · 광고 없음 · 가입 불필요',
+          freeItems: [
+            '무제한 2초 다크 기록 & Ultra-Dim 보호막',
+            '통증 부위 맵 & 개인 약물·유발 요인 등록',
+            '24시간 기압 정보 & 지난 날짜 보완 캘린더',
+            '부드러운 저녁 기록 알림 (21:00)',
+            '무제한 CSV 내보내기 & JSON 전체 백업'
+          ],
+          proBadge: 'QUIETHEAD PRO',
+          proTitle: '진료 PDF & 48시간 기압 경고',
+          proPrice: '연간 7일 무료 체험 · 월간 및 평생 소장 옵션 제공',
+          proItems: [
+            '신경과 진료용 1페이지 인쇄 가능 A4 PDF 리포트',
+            '48시간 기압 급강하 예보 & 야간 무음 로컬 알림',
+            '개인 기압 상관관계 & 약물 효과 순위 분석',
+            '6개월 추세 그래프, 90일 및 전체 기간 분석',
+            'Face ID / 암호 기기 내 잠금'
+          ],
+          nav: ['웹 체험 데모', '48시간 기압 확인', '무료 A4 진료 PDF', '진료 & MOH 자가점검', '앱 비교 가이드', '개인정보 처리방침', '이용약관 (EULA)', '지원 & FAQ'],
+          disclaimer: 'QuietHead는 진료 상담 참고용 개인 증상 기록 도구이며 의료기기나 진단 도구가 아닙니다.'
+        },
         'zh-TW': {
           htmlLang: 'zh-Hant',
           pageTitle: '靜緩 QuietHead — 專為畏光設計的純本機偏頭痛日記',
@@ -703,6 +808,8 @@
         var s = String(raw).toLowerCase().replace('_', '-');
         if (s.indexOf('ja') === 0) return 'ja';
         if (s.indexOf('de') === 0) return 'de';
+        if (s.indexOf('fr') === 0) return 'fr';
+        if (s.indexOf('ko') === 0) return 'ko';
         if (s.indexOf('zh') === 0) return 'zh-TW';
         if (s.indexOf('en') === 0) return 'en';
         return null;
@@ -763,10 +870,11 @@
           setText('demoCtaText', c.demoCtaText);
         }
 
+        var imgLang = (lang === 'fr' || lang === 'ko') ? 'en' : lang;
         for (var i = 0; i < 3; i++) {
           var img = document.getElementById('shot' + (i + 1));
           if (img) {
-            img.src = './previews/' + lang + '-0' + (i + 1) + '.jpg';
+            img.src = './previews/' + imgLang + '-0' + (i + 1) + '.jpg';
             img.alt = c.shots[i][0];
           }
           setText('shot' + (i + 1) + 'Title', c.shots[i][0]);
@@ -800,17 +908,18 @@
         fillList('proList', c.proItems);
 
         var q = '?lang=' + encodeURIComponent(lang);
+        var qBase = (lang === 'fr' || lang === 'ko') ? '?lang=en' : q;
         document.getElementById('demoCta').href = './app/' + q;
         document.getElementById('navDemo').href = './app/' + q;
         document.getElementById('navPressure').href = './pressure.html' + q;
         document.getElementById('navPdf').href = './pdf-template.html' + q;
-        document.getElementById('privacyCta').href = './privacy.html' + q;
-        document.getElementById('navCheck').href = './check.html' + q;
+        document.getElementById('privacyCta').href = './privacy.html' + qBase;
+        document.getElementById('navCheck').href = './check.html' + qBase;
         document.getElementById('navCompare').href =
-          (lang === 'ja' || lang === 'zh-TW' ? './zutool-alternative.html' : './migraine-buddy-alternative.html') + q;
-        document.getElementById('navPrivacy').href = './privacy.html' + q;
-        document.getElementById('navTerms').href = './terms.html' + q;
-        document.getElementById('navSupport').href = './support.html' + q;
+          (lang === 'ja' || lang === 'zh-TW' ? './zutool-alternative.html' : './migraine-buddy-alternative.html') + qBase;
+        document.getElementById('navPrivacy').href = './privacy.html' + qBase;
+        document.getElementById('navTerms').href = './terms.html' + qBase;
+        document.getElementById('navSupport').href = './support.html' + qBase;
         setText('navDemo', c.nav[0]);
         setText('navPressure', c.nav[1]);
         setText('navPdf', c.nav[2]);

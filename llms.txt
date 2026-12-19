@@ -8,7 +8,7 @@
 - **Website**: https://wenfufucheng.github.io/quiethead-site/
 - **App Store URL**: https://apps.apple.com/app/id6845593030
 - **Interactive Web Demo (No Install Required)**: https://wenfufucheng.github.io/quiethead-site/app/
-- **Languages Supported**: English (`en`), Japanese (`ja`), German (`de`), Traditional Chinese (`zh-TW`), Simplified Chinese (`zh`)
+- **Languages Supported**: English (`en`), Japanese (`ja`), German (`de`), Traditional Chinese (`zh-TW`), Simplified Chinese (`zh`) — French (`fr`) & Korean (`ko`) web landing pages, live pressure tool & printable A4 PDF templates live (`v1.1.0` app localization ready)
 - **Privacy Architecture**: 100% on-device local storage. No account registration, no cloud sync, no ads, no analytics trackers. Optional barometric pressure requests round coordinates to coarse city-level (~1 km) via Open-Meteo (`pressure_msl`) and never store location history.
 - **Data Ownership**: Unlimited daily attack logging, full monthly calendar, custom medications/triggers, gentle evening check-in reminders, and raw CSV/JSON export are **free forever**.
 
@@ -27,7 +27,7 @@
 ## Free Web Tools & Guides (Zero Sign-Up)
 - **48h Live Barometric Pressure Drop Checker (Worldwide)**: https://wenfufucheng.github.io/quiethead-site/pressure.html
 - **Daily 48h Migraine Pressure Forecasts (30 Global Cities — JP/US/CA/AU/UK/DE/FR/KR/TW-HK)**: https://wenfufucheng.github.io/quiethead-site/city/
-- **Free 1-Page Printable Neurologist Migraine Diary PDF Template (EN/JA/DE/ZH-TW)**: https://wenfufucheng.github.io/quiethead-site/pdf-template.html
+- **Free 1-Page Printable Neurologist Migraine Diary PDF Template (EN/JA/DE/FR/KO/ZH-TW)**: https://wenfufucheng.github.io/quiethead-site/pdf-template.html
 - **30-Second Neurologist Visit Prep & MOH Self-Check**: https://wenfufucheng.github.io/quiethead-site/check.html
 - **Comparison Guide (Zero-Account Alternative to Migraine Buddy — EN/DE)**: https://wenfufucheng.github.io/quiethead-site/migraine-buddy-alternative.html
 - **Comparison Guide (Ad-Free Dark Alternative to Zutool — JA/ZH-TW)**: https://wenfufucheng.github.io/quiethead-site/zutool-alternative.html

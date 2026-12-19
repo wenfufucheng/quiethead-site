@@ -80,7 +80,7 @@
     }
     .back-brand img { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); }
     .lang-bar {
-      display: inline-flex; gap: 4px; background: var(--surface);
+      display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--surface);
       border: 1px solid var(--border); padding: 4px; border-radius: 10px;
     }
     .lang-btn {
@@ -191,6 +191,8 @@
           <button class="lang-btn" data-lang="en">EN</button>
           <button class="lang-btn" data-lang="ja">日本語</button>
           <button class="lang-btn" data-lang="de">DE</button>
+          <button class="lang-btn" data-lang="fr">FR</button>
+          <button class="lang-btn" data-lang="ko">한국어</button>
           <button class="lang-btn" data-lang="zh-TW">繁中</button>
         </div>
       </div>
@@ -359,6 +361,64 @@
           navCheck: '30-Sek. Arzt- & MÜKS-Check',
           navDemo: 'Live-Web-Demo'
         },
+        'fr': {
+          brand: 'QuietHead',
+          badge: 'MODÈLE A4 GRATUIT À IMPRIMER · POUR NEUROLOGUE',
+          title: 'Journal de migraine gratuit 1 page (PDF A4) pour la consultation',
+          lead: 'Imprimez ou enregistrez en PDF A4 immédiatement — sans email. Regroupe les 4 indicateurs demandés en consultation : jours de migraine (MMD), traitement aigu (MOH ≥10 j), aura et soulagement à 2 h.',
+          printBtn: 'Imprimer / enregistrer en PDF A4',
+          topDemo: 'Générer ce PDF automatiquement (Démo Web) →',
+          topAppStore: 'Générer sur iPhone — Télécharger QuietHead →',
+          sheetTitle: 'Journal de migraine & céphalées — 1 page (A4)',
+          sheetSub: 'Synthèse mensuelle claire pour la consultation chez le neurologue',
+          sheetMeta: 'Mois / Période : _________________   |   Nom / Né(e) le : _________________',
+          sLbl1: 'Jours de migraine (MMD)', sHint1: '_____ j / mois',
+          sLbl2: 'Traitement aigu (MOH ≥10)', sHint2: '_____ j / mois',
+          sLbl3: 'Douleur moy. (1–10)', sHint3: '_____ / 10',
+          sLbl4: 'Épisodes avec aura', sHint4: '_____ crises',
+          checkStrip: '<strong>Symptômes &amp; déclencheurs :</strong> &nbsp; <span style="white-space:nowrap">☐ Photophobie</span> &nbsp; <span style="white-space:nowrap">☐ Phonophobie</span> &nbsp; <span style="white-space:nowrap">☐ Nausées</span> &nbsp; <span style="white-space:nowrap">☐ Aura visuelle</span> &nbsp; <span style="white-space:nowrap">☐ Pression météo</span> &nbsp; <span style="white-space:nowrap">☐ Sommeil</span> &nbsp; <span style="white-space:nowrap">☐ Stress</span> &nbsp; <span style="white-space:nowrap">☐ Cycle</span>',
+          cols: ['Date / Début', 'Durée', 'Douleur (1–10)', 'Zone / Aura', 'Déclencheur / Pression', 'Traitement & dose', 'Effet 2h (✓/△/✗)'],
+          notes: '<strong>Questions pour le neurologue / traitement de fond &amp; remarques :</strong>',
+          foot: 'Journal personnel de symptômes pour référence médicale — non dispositif médical ni outil de diagnostic.',
+          ctaTitle: 'Marre de recopier à la main pendant une crise ?',
+          ctaDesc: 'QuietHead saisit la douleur en 2 s en mode Ultra-sombre anti-éblouissement, suit la pression 48 h, compare vos traitements et génère ce PDF A4 en 1 geste — 100 % local, sans compte.',
+          ctaDemo: 'Essayer la démo Web →',
+          ctaAppStore: 'Télécharger QuietHead sur l’App Store →',
+          ctaPressure: 'Vérifier la pression météo 48 h',
+          navHome: '← Accueil QuietHead',
+          navPressure: 'Prévision baisse de pression 48 h',
+          navCheck: 'Auto-test consultation & MOH',
+          navDemo: 'Démo Web mode sombre'
+        },
+        'ko': {
+          brand: 'QuietHead',
+          badge: '무료 인쇄용 A4 양식 · 신경과 진료 준비',
+          title: '신경과 진료용 무료 1페이지 편두통 일기 PDF (A4)',
+          lead: '이메일 입력 없이 바로 인쇄하거나 A4 PDF로 저장하세요. 전문의가 먼저 확인하는 4가지 핵심 지표(월간 편두통일 MMD, 급성약물 복용일 MOH ≥10일, 전조증상, 2시간 약효)를 한 장에 담았습니다.',
+          printBtn: '1페이지 A4 PDF 인쇄 / 저장',
+          topDemo: '웹 데모에서 자동 생성해 보기 →',
+          topAppStore: 'iPhone에서 자동 생성 — QuietHead 다운로드 →',
+          sheetTitle: '편두통 · 두통 진료용 일기 (A4 · 1페이지)',
+          sheetSub: '신경과 및 두통 클리닉 상담용 월간 요약표',
+          sheetMeta: '기록 월: _______년 ____월   |   성명 / 생년월일: _________________',
+          sLbl1: '편두통 일수 (MMD)', sHint1: '_____ 일 / 월',
+          sLbl2: '급성약물 복용일 (MOH ≥10)', sHint2: '_____ 일 / 월',
+          sLbl3: '평균 최대 통증 (1–10)', sHint3: '_____ / 10',
+          sLbl4: '전조증상 횟수', sHint4: '_____ 회',
+          checkStrip: '<strong>주요 증상 및 유발 요인:</strong> &nbsp; ☐ 빛과민 &nbsp; ☐ 소리과민 &nbsp; ☐ 메스꺼움 &nbsp; ☐ 시각 전조 &nbsp; ☐ 기압 하강 &nbsp; ☐ 수면 변화 &nbsp; ☐ 스트레스 &nbsp; ☐ 생리 주기',
+          cols: ['날짜 / 시작', '지속시간', '통증(1–10)', '부위 / 전조', '유발요인 / 기압', '복용약 및 용량', '2시간 효과(✓/△/✗)'],
+          notes: '<strong>의사에게 물어볼 질문 / 예방약 및 생활 메모:</strong>',
+          foot: '진료 상담 참고용 개인 증상 기록지이며 의료기기나 진단 도구가 아닙니다.',
+          ctaTitle: '발작 중에 손으로 옮겨 적는 수고를 줄이세요',
+          ctaDesc: 'QuietHead는 초저휘도 다크 화면에서 2초 만에 기록하고, 48시간 기압 급강하 알림, 약효 비교, 6개월 추세가 담긴 1페이지 A4 PDF 자동 생성을 100% 기기 내에서 지원합니다.',
+          ctaDemo: '설치 없이 웹 체험 →',
+          ctaAppStore: 'App Store에서 QuietHead 다운로드 →',
+          ctaPressure: '실시간 48시간 기압 급강하 확인',
+          navHome: '← QuietHead 홈',
+          navPressure: '48시간 기압 급강하 예보',
+          navCheck: '30초 진료 & MOH 자가점검',
+          navDemo: '다크모드 웹 데모'
+        },
         'zh-TW': {
           brand: '靜緩 QuietHead',
           badge: '免費列印 A4 模板 ・ 神經內科就診專用',
@@ -395,11 +455,15 @@
         var q = (params.get('lang') || '').toLowerCase();
         if (q === 'ja') return 'ja';
         if (q === 'de') return 'de';
+        if (q === 'fr') return 'fr';
+        if (q === 'ko') return 'ko';
         if (q === 'zh-tw' || q === 'zh-hant' || q === 'zh') return 'zh-TW';
         if (q === 'en') return 'en';
         var nav = (navigator.language || 'en').toLowerCase();
         if (nav.indexOf('ja') === 0) return 'ja';
         if (nav.indexOf('de') === 0) return 'de';
+        if (nav.indexOf('fr') === 0) return 'fr';
+        if (nav.indexOf('ko') === 0) return 'ko';
         if (nav.indexOf('zh') === 0) return 'zh-TW';
         return 'en';
       }
@@ -442,6 +506,7 @@
         tbody.innerHTML = rowsHtml;
 
         var qs = '?lang=' + encodeURIComponent(activeLang);
+        var qsBase = (activeLang === 'fr' || activeLang === 'ko') ? '?lang=en' : qs;
         var topCta = document.getElementById('topAppCta');
         var primaryCta = document.getElementById('primaryCta');
         if (liveStoreUrl) {
@@ -469,7 +534,7 @@
         document.getElementById('navHome').textContent = c.navHome;
         document.getElementById('navPressure').href = './pressure.html' + qs;
         document.getElementById('navPressure').textContent = c.navPressure;
-        document.getElementById('navCheck').href = './check.html' + qs;
+        document.getElementById('navCheck').href = './check.html' + qsBase;
         document.getElementById('navCheck').textContent = c.navCheck;
         document.getElementById('navDemo').href = './app/' + qs;
         document.getElementById('navDemo').textContent = c.navDemo;
