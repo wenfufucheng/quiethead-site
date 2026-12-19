@@ -370,7 +370,7 @@
 
       window.openSupportMail = function (ev, subject) {
         if (ev && ev.preventDefault) ev.preventDefault();
-        var addr = ['weng', '35292'].join('') + String.fromCharCode(64) + ['gmail', 'com'].join('.');
+        var addr = ['quiethead', 'app'].join('') + String.fromCharCode(64) + ['proton', 'me'].join('.');
         var q = subject ? ('?subject=' + encodeURIComponent('[QuietHead] ' + subject)) : '';
         window.location.href = 'mailto:' + addr + q;
         return false;
