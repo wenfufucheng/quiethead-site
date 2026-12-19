@@ -30,6 +30,7 @@
 - **Free 1-Page Printable Neurologist Migraine Diary PDF Template (EN/JA/DE/FR/KO/ZH-TW)**: https://wenfufucheng.github.io/quiethead-site/pdf-template.html
 - **30-Second Neurologist Visit Prep & MOH Self-Check**: https://wenfufucheng.github.io/quiethead-site/check.html
 - **Comparison Guide (Zero-Account Alternative to Migraine Buddy — EN/DE)**: https://wenfufucheng.github.io/quiethead-site/migraine-buddy-alternative.html
+- **Comparison Guide (No-Earplugs Barometric Alternative to WeatherX — EN/DE/FR)**: https://wenfufucheng.github.io/quiethead-site/weatherx-alternative.html
 - **Comparison Guide (Ad-Free Dark Alternative to Zutool — JA/ZH-TW)**: https://wenfufucheng.github.io/quiethead-site/zutool-alternative.html
 - **Full FAQ (EN/JA/DE/ZH-TW)**: https://wenfufucheng.github.io/quiethead-site/faq.html
 

@@ -280,6 +280,7 @@
       <a id="navCities" href="./city/">30 Cities Daily Forecasts</a>
       <a id="navCheck" href="./check.html">30s Neurologist &amp; MOH Self-Check</a>
       <a id="navPdf" href="./pdf-template.html">Free 1-Page Printable Doctor PDF</a>
+      <a id="navCompareWx" href="./weatherx-alternative.html">WeatherX Alternative</a>
       <a id="navDemo" href="./app/">Live Dark-Mode Web Demo</a>
     </div>
 
@@ -785,6 +786,21 @@
         document.getElementById('navCheck').textContent = c.navCheck;
         document.getElementById('navPdf').href = './pdf-template.html' + qs;
         document.getElementById('navPdf').textContent = c.navPdf;
+        var cmpWxEl = document.getElementById('navCompareWx');
+        if (cmpWxEl) {
+          if (activeLang === 'ja' || activeLang === 'zh-TW') {
+            cmpWxEl.href = './zutool-alternative.html' + qs;
+            cmpWxEl.textContent = activeLang === 'ja' ? '頭痛ーる比較' : '頭痛ーる 比較';
+          } else {
+            var qsWx = (activeLang === 'de' || activeLang === 'fr') ? qs : '?lang=en';
+            cmpWxEl.href = './weatherx-alternative.html' + qsWx;
+            cmpWxEl.textContent = activeLang === 'de'
+              ? 'WeatherX-Alternative'
+              : activeLang === 'fr'
+                ? 'Alternative WeatherX'
+                : 'WeatherX Alternative';
+          }
+        }
         document.getElementById('navDemo').href = './app/' + qs;
         document.getElementById('navDemo').textContent = c.navDemo;
         document.getElementById('disclaimerEl').textContent = c.disclaimer;

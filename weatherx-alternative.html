@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeatherX Alternative (No Earplugs Required) — QuietHead Barometric Migraine Diary</title>
+  <meta
+    name="description"
+    content="Looking for a WeatherX alternative without earplugs? Compare QuietHead for iOS: sleep-safe 48h barometric pressure drop alerts, 2-second Ultra-Dim dark diary, 1-page neurologist A4 PDF, zero accounts &amp; free CSV export forever."
+  />
+  <link rel="canonical" href="https://wenfufucheng.github.io/quiethead-site/weatherx-alternative.html" />
+  <meta property="og:title" content="WeatherX Alternative Without Earplugs — QuietHead iOS" />
+  <meta
+    property="og:description"
+    content="Sleep-safe 48h sea-level barometric pressure drop alerts, 2-second photophobia-safe dark logging, medication relief rankings &amp; 1-page neurologist PDF — 100% on-device with zero accounts."
+  />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://wenfufucheng.github.io/quiethead-site/weatherx-alternative.html" />
+  <meta property="og:image" content="https://wenfufucheng.github.io/quiethead-site/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://wenfufucheng.github.io/quiethead-site/og-cover.png" />
+  <link rel="icon" href="./icon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "WeatherX Alternative (No Earplugs Required) — QuietHead Barometric Migraine Diary",
+        "url": "https://wenfufucheng.github.io/quiethead-site/weatherx-alternative.html",
+        "description": "Feature comparison for barometric migraine sufferers seeking a WeatherX alternative without earplugs — combining sleep-safe 48h pressure alerts, Ultra-Dim logging, and a 1-page neurologist PDF."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the best WeatherX alternative if I do not want to use earplugs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "QuietHead for iOS is a standalone barometric pressure migraine diary that requires no earplugs or hardware. It pairs 48-hour sea-level pressure drop alerts (sleep-safe: overnight drops between 22:00 and 07:59 automatically shift to a silent 20:30 evening heads-up) with 2-second Ultra-Dim attack logging and a 1-page neurologist A4 PDF."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does QuietHead track how barometric pressure drops correlate with my migraines?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. QuietHead automatically tags entries with local sea-level pressure (pressure_msl via Open-Meteo using coarse ~1 km coordinates without storing GPS history) and summarizes pressure-drop correlations alongside medication relief rankings on your 1-page neurologist PDF."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I check 48-hour barometric pressure drops for free before installing the app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. QuietHead provides a free no-install 48-hour Barometric Pressure Drop Checker for any city worldwide, plus 30 daily updated city forecast pages across the US, Canada, UK, Australia, Europe, and Japan."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0E1012;
+      --surface: #16191D;
+      --elevated: #1E2229;
+      --border: #2A2F37;
+      --text: #E2E0D9;
+      --muted: #939AA4;
+      --accent: #C99B6D;
+      --accent-soft: rgba(201, 155, 109, 0.14);
+      --accent-border: rgba(201, 155, 109, 0.42);
+      --mild: #7CA88A;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 840px; margin: 0 auto; padding: 26px 20px 72px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 26px;
+    }
+    .back-brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text); font-weight: 700; font-size: 16px;
+    }
+    .back-brand img { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); }
+    .lang-bar {
+      display: inline-flex; gap: 4px; background: var(--surface);
+      border: 1px solid var(--border); padding: 4px; border-radius: 10px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 7px; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent-soft); color: var(--accent); }
+    .badge {
+      display: inline-block; padding: 4px 11px; border-radius: 999px;
+      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      color: var(--accent); font-size: 11.5px; font-weight: 700;
+    }
+    h1 { font-size: clamp(25px, 4.6vw, 37px); margin: 12px 0 10px; line-height: 1.2; color: #EFECE5; }
+    .lead { margin: 0 0 24px; color: var(--muted); font-size: 15.5px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px; margin-bottom: 18px;
+    }
+    .card h2 { font-size: 18px; margin: 0 0 12px; color: #EFECE5; }
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; }
+    td:first-child { font-weight: 700; color: #EFECE5; width: 28%; }
+    .qh-col { color: var(--mild); font-weight: 600; }
+    .other-col { color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .wrap { padding: 20px 14px 56px; }
+      .card, .cta-card { padding: 16px; }
+      th, td { padding: 9px 8px; font-size: 12.5px; }
+      .lang-btn { padding: 5px 8px; font-size: 11.5px; }
+    }
+    .point-box {
+      background: var(--elevated); border: 1px solid var(--border);
+      border-radius: 14px; padding: 15px;
+    }
+    .point-box h3 { margin: 0 0 6px; font-size: 15px; color: var(--accent); }
+    .point-box p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .cta-card {
+      background: linear-gradient(135deg, rgba(201,155,109,0.15), rgba(22,25,29,0.96));
+      border: 1px solid var(--accent-border); border-radius: 18px; padding: 22px; margin-bottom: 18px;
+    }
+    .cta-card h2 { margin: 0 0 6px; font-size: 20px; color: #EFECE5; }
+    .cta-card p { margin: 0 0 15px; color: var(--muted); font-size: 14.5px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 12px 18px; border-radius: 11px; font-size: 14px; font-weight: 700;
+      text-decoration: none; cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #0E1012; }
+    .btn-secondary { background: var(--elevated); color: var(--text); border: 1px solid var(--border); }
+    .btn:hover { opacity: 0.92; }
+    .faq-item { margin-bottom: 12px; }
+    .faq-q { font-weight: 700; font-size: 14px; color: #EFECE5; }
+    .faq-a { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+    .tools-nav {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px;
+      padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px;
+    }
+    .tools-nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .tools-nav a:hover { text-decoration: underline; }
+    .note { font-size: 11.5px; color: var(--muted); margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back-brand" id="homeLink" href="./">
+        <img src="./icon.png" alt="QuietHead" />
+        <span>QuietHead</span>
+      </a>
+      <div class="lang-bar" role="group" aria-label="Language">
+        <button class="lang-btn" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="de">Deutsch</button>
+        <button class="lang-btn" data-lang="fr">Français</button>
+      </div>
+    </div>
+
+    <span class="badge" id="badgeEl">BAROMETRIC MIGRAINE COMPARISON</span>
+    <h1 id="titleEl">Looking for a WeatherX Alternative Without Earplugs?</h1>
+    <p class="lead" id="leadEl">Many barometric-headache sufferers love getting early pressure-drop warnings, but don't want to buy replacement earplugs, wake up to 3 AM pings, or juggle a separate diary for their neurologist. Here is how QuietHead compares.</p>
+
+    <div class="card">
+      <h2 id="tblTitle">Feature-by-Feature Comparison</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th id="thFeature">Dimension</th>
+              <th>QuietHead (iOS)</th>
+              <th id="thOther">Earplug-Centered Pressure Apps (e.g. WeatherX)</th>
+            </tr>
+          </thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 id="whyTitle">4 Reasons Barometric Migraine Patients Choose QuietHead</h2>
+      <div class="grid-2" id="pointsGrid"></div>
+    </div>
+
+    <div class="cta-card">
+      <h2 id="ctaTitle">Check Live 48h Pressure Drops Free — Zero Sign-Up</h2>
+      <p id="ctaDesc">Try our worldwide 48-hour barometric drop checker right now in your browser, or run QuietHead on iPhone for automatic sleep-safe alerts, 2-second Ultra-Dim logging, and 1-page clinical neurologist PDFs.</p>
+      <div class="actions">
+        <a class="btn btn-primary" id="primaryCta" href="./app/">Try Interactive Web Demo →</a>
+        <a class="btn btn-secondary" id="pressureCta" href="./pressure.html">Check Live 48h Pressure Drops</a>
+        <a class="btn btn-secondary" id="citiesCta" href="./city/">30 Cities Daily Forecasts</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 id="faqTitle">Frequently Asked Questions</h2>
+      <div id="faqList"></div>
+    </div>
+
+    <div class="tools-nav">
+      <a id="navHome" href="./">← QuietHead Home</a>
+      <a id="navPressure" href="./pressure.html">48h Pressure Checker</a>
+      <a id="navCities" href="./city/">30 Cities Forecasts</a>
+      <a id="navPdf" href="./pdf-template.html">Free Printable Doctor PDF</a>
+      <a id="navMb" href="./migraine-buddy-alternative.html">Migraine Buddy Alternative</a>
+      <a id="navJp" href="./zutool-alternative.html?lang=ja">日本語 (頭痛ーる比較)</a>
+    </div>
+
+    <p class="note" id="disclaimerEl">WeatherX is a trademark of its respective owner. Comparisons reflect general workflow differences based on publicly available app information. QuietHead is a personal symptom diary for medical consultation reference only and not a medical device.</p>
+  </div>
+
+  <script>
+    (function () {
+      var COPY = {
+        en: {
+          pageTitle: 'WeatherX Alternative (No Earplugs Required) — QuietHead Barometric Migraine Diary',
+          badge: 'BAROMETRIC MIGRAINE COMPARISON',
+          title: 'Looking for a WeatherX Alternative Without Earplugs?',
+          lead: 'Many barometric-headache sufferers want reliable 48-hour pressure-drop alerts, but prefer not to buy replacement earplugs, get woken up at 3 AM, or maintain a second diary for their neurologist. Here is how QuietHead compares.',
+          tblTitle: 'Feature-by-Feature Comparison',
+          thFeature: 'Dimension',
+          thOther: 'Earplug-Centered Pressure Apps (e.g. WeatherX)',
+          rows: [
+            ['Hardware / Earplugs', 'No earplugs or accessories needed — complete standalone iOS app', 'Built primarily around pairing alerts with pressure-filtering earplugs'],
+            ['48h Pressure Alerts & Sleep', 'Sea-level pressure_msl forecast (≥2.5 / ≥5.0 hPa in 6h) + sleep guard shifting 22:00–07:59 drops to a silent 20:30 evening heads-up', 'Real-time pressure shift notifications timed for earplug insertion'],
+            ['2 AM Photophobia Logging', 'Warm charcoal default + persistent 1-tap Ultra-Dim shield + 2-second blind-tap pain scale (1–10)', 'Focused on pressure alerts rather than a photophobia-first dark attack diary'],
+            ['Neurologist Export', '1-page printable clinical A4 PDF (MMD, MOH ≥10d watch, visual aura, 6-month trend & 2h rescue med ranking)', 'No dedicated 1-page clinical neurologist PDF with MOH & medication efficacy ranking'],
+            ['Privacy & Location', 'Zero account, 100% on-device storage, zero ads; coarse ~1 km city coordinates only, never stores GPS history', 'Standard app ecosystem and accessory storefront integration'],
+            ['Raw Data Ownership', 'Unlimited logging, monthly calendar & raw CSV/JSON export free forever', 'Limited full clinical headache diary & raw CSV/JSON export workflow'],
+            ['Pricing & Lifetime', '$29.99/yr (7-day free trial), $5.99/mo, or $69.99 one-time Lifetime unlock', 'Free forecast alerts alongside ongoing purchase of replacement earplugs']
+          ],
+          whyTitle: '4 Reasons Barometric Migraine Patients Choose QuietHead',
+          points: [
+            ['1. Sleep-Safe Before Storms Hit', 'Instead of buzzing at 3 AM when a cold front rolls through, QuietHead automatically shifts overnight alerts (22:00–07:59) to a calm 20:30 evening notice so you can hydrate and prepare without losing sleep.'],
+            ['2. One App for Weather + Neurologist Visits', 'Connects every logged attack with local sea-level pressure changes automatically, then summarizes MMD, acute med days (MOH), and 2-hour relief rates onto one clean A4 doctor PDF.'],
+            ['3. True 2 AM Photophobia Shield', 'Warm low-glare charcoal UI plus a persistent Ultra-Dim overlay that remembers its dimmer state even if you reopen the app in the middle of a dark room.'],
+            ['4. Zero Account & Free Forever Core', 'No sign-up wall, no cloud database, no ads, and permanently free raw CSV/JSON exports — plus a $69.99 one-time Lifetime option if you dislike subscriptions.']
+          ],
+          ctaTitle: 'Check Live 48h Pressure Drops Free — Zero Sign-Up',
+          ctaDesc: 'Test our worldwide 48-hour barometric drop checker right now in your browser (including 30 daily updated cities across the US, Canada, UK, Australia, Europe & Japan), or open the interactive iOS dark-mode demo.',
+          ctaDemo: 'Try Interactive Web Demo →',
+          ctaAppStore: 'Download QuietHead on the App Store →',
+          ctaPressure: 'Live 48h Pressure Checker',
+          ctaCities: '30 Cities Daily Forecasts',
+          faqTitle: 'Frequently Asked Questions',
+          faqs: [
+            ['When is WeatherX still the better choice?', 'If you already use WeatherX pressure-filtering earplugs and specifically want real-time prompts telling you when to insert them before a shift, WeatherX is purpose-built for that hardware. QuietHead is designed for barometric migraine sufferers who do not use earplugs — or want alerts, 2-second dark logging, medication tracking, and a 1-page neurologist PDF in one private offline app.'],
+            ['Does QuietHead work for Chinook winds, winter fronts, and storms?', 'Yes. QuietHead uses hourly Open-Meteo sea-level pressure (pressure_msl) worldwide — covering Calgary Chinooks, North American cold fronts, UK/European Atlantic lows, and Japanese typhoons — with automatic 6-hour drop detection.'],
+            ['Can I use QuietHead without paying for a subscription?', 'Yes. Unlimited attack logging, Ultra-Dim mode, current barometric pressure, monthly calendar, evening reminders, and raw CSV/JSON export stay free forever. Optional Pro unlocks 48h forecast alerts, 1-page neurologist PDFs, medication relief analytics, and Face ID lock (with a 7-day free trial or one-time Lifetime unlock).']
+          ],
+          navHome: '← QuietHead Home',
+          navPressure: '48h Pressure Checker',
+          navCities: '30 Cities Forecasts',
+          navPdf: 'Printable Doctor PDF',
+          navMb: 'Migraine Buddy Alternative',
+          disclaimer: 'WeatherX is a trademark of its respective owner. Comparisons reflect general workflow differences from publicly available store information. QuietHead is a personal symptom diary for medical consultation reference only, not a medical device.'
+        },
+        de: {
+          pageTitle: 'WeatherX-Alternative ohne Ohrstöpsel — QuietHead Luftdruck- & Migränetagebuch',
+          badge: 'LUFTDRUCK-MIGRÄNE VERGLEICH',
+          title: 'Eine WeatherX-Alternative ohne Ohrstöpsel & ohne Konto?',
+          lead: 'Viele Wetter- und Föhn-Migräne-Betroffene wünschen sich zuverlässige 48h-Luftdruckwarnungen — aber ohne laufend Ohrstöpsel nachzukaufen, ohne Weck-Alarme um 3 Uhr nachts und mit einem echten Arztbericht für den Neurologen. Der direkte Vergleich:',
+          tblTitle: 'Direkter Vergleich auf einen Blick',
+          thFeature: 'Kriterium',
+          thOther: 'Ohrstöpsel-fokussierte Apps (z. B. WeatherX)',
+          rows: [
+            ['Hardware / Ohrstöpsel', 'Keine Ohrstöpsel nötig — eigenständige iOS-App für Warnung & Tagebuch', 'Primär auf die Kombination mit druckregulierenden Ohrstöpseln ausgelegt'],
+            ['48h-Luftdruck & Nachtruhe', 'Meeresspiegel-Prognose (≥2,5 / ≥5,0 hPa in 6h) + automatische Nachtruhe (22:00–07:59 still auf 20:30 vorgezogen)', 'Echtzeit-Druckmeldungen zum Einsetzen von Ohrstöpseln'],
+            ['Erfassung bei Lichtscheu', 'Warmes Dunkeldesign + dauerhafter Ultra-Dim-Filter + 2-Sekunden-Schmerzskala (1–10)', 'Fokus auf Druckwarnungen statt lichtschonendem Komplett-Tagebuch'],
+            ['Arztbericht (Neurologie)', '1-Seiten-A4-PDF mit MMD, MÜKS-Warnung (≥10 Tage), Aura, 6-Monats-Trend & 2h-Wirkungs-Ranking', 'Kein spezialisiertes 1-Seiten-Neurologen-PDF mit MÜKS- & Wirkungsauswertung'],
+            ['Datenschutz & Standort', 'Kein Konto, 100 % lokal auf dem iPhone, keine Werbung; nur grobe ~1-km-Koordinaten ohne Verlauf', 'Standard-App-Ökosystem mit Zubehör-Shop-Anbindung'],
+            ['Datenhoheit (CSV/JSON)', 'Unbegrenzte Einträge, Kalender & Rohdaten-Export (CSV/JSON) dauerhaft gratis', 'Eingeschränkter klinischer Tagebuch- & CSV-Export-Workflow'],
+            ['Preise & Einmalkauf', '29,99 $/Jahr (7 Tage gratis), 5,99 $/Monat oder einmaliger Lifetime-Kauf', 'Kostenlose Warnungen gekoppelt an regelmäßigen Nachkauf von Ohrstöpseln']
+          ],
+          whyTitle: '4 Gründe, warum Wetter-Migräne-Patienten QuietHead wählen',
+          points: [
+            ['1. Schlafschonende 48h-Vorwarnung', 'Statt nachts um 3 Uhr durch eine Druckmeldung geweckt zu werden, verschiebt QuietHead Nacht-Warnungen (22:00–07:59) automatisch still auf 20:30 am Vorabend.'],
+            ['2. Wetter & Neurologen-PDF in einer App', 'Verknüpft jeden Anfall lokal mit dem Meeresspiegel-Luftdruck und fasst MMD, Akutmedikamententage (MÜKS) und 2h-Wirkung auf einer A4-Seite zusammen.'],
+            ['3. Echter 2-Uhr-nachts-Lichtschutz', 'Warmes Anthrazit ohne grelles Weiß plus dauerhafter Ultra-Dim-Schutzfilter, der auch nach dem Neustart aktiv bleibt.'],
+            ['4. DSGVO-freundlich & ohne Abo-Zwang', 'Kein Konto, keine Cloud, keine Werbung, kostenloser CSV/JSON-Export dauerhaft — und auf Wunsch einmaliger Lifetime-Kauf.']
+          ],
+          ctaTitle: 'Live 48h-Luftdruckabfall kostenlos prüfen — ohne Anmeldung',
+          ctaDesc: 'Teste unseren kostenlosen 48h-Luftdruck-Checker direkt im Browser (inkl. 30 täglich aktualisierter Städte wie Berlin, München, Hamburg & Frankfurt) oder starte die Web-Demo.',
+          ctaDemo: 'Kostenlose Web-Demo starten →',
+          ctaAppStore: 'QuietHead im App Store laden →',
+          ctaPressure: 'Live 48h-Luftdruck prüfen',
+          ctaCities: '30 Städte Tagesprognose',
+          faqTitle: 'Häufige Fragen',
+          faqs: [
+            ['Wann passt WeatherX trotzdem besser?', 'Wenn du bereits WeatherX-Ohrstöpsel trägst und gezielt Erinnerungen zum Einsetzen vor einem Luftdruckwechsel möchtest. QuietHead ist ideal für alle, die ohne Ohrstöpsel auskommen und 48h-Warnungen, 2-Sekunden-Dunkeltagebuch und 1-Seiten-Arzt-PDF in einer privaten App suchen.'],
+            ['Funktioniert die Luftdruck-Prognose auch bei Föhn und Sturmtiefs?', 'Ja — QuietHead nutzt weltweit stündliche Open-Meteo-Meeresspiegeldaten (pressure_msl) und erkennt rasche 6-Stunden-Druckabfälle zuverlässig in Deutschland, Österreich, der Schweiz und weltweit.'],
+            ['Was bleibt in QuietHead dauerhaft kostenlos?', 'Unbegrenzte Einträge, Ultra-Dim-Modus, aktueller Luftdruck, Monatskalender, sanfte Abenderinnerung und CSV/JSON-Backup bleiben dauerhaft gratis.']
+          ],
+          navHome: '← QuietHead Startseite',
+          navPressure: '48h-Luftdruck-Checker',
+          navCities: '30 Städte Prognose',
+          navPdf: 'Arzt-PDF Druckvorlage',
+          navMb: 'Migraine-Buddy-Alternative',
+          disclaimer: 'WeatherX ist eine Marke des jeweiligen Inhabers. QuietHead ist ein persönliches Symptomtagebuch zur Arztvorbereitung und kein Medizinprodukt.'
+        },
+        fr: {
+          pageTitle: 'Alternative à WeatherX sans bouchons d\'oreilles — QuietHead Journal Migraine & Pression',
+          badge: 'COMPARATIF MIGRAINE BAROMÉTRIQUE',
+          title: 'Une alternative à WeatherX sans bouchons d\'oreilles ni compte ?',
+          lead: 'De nombreux migraineux sensibles à la pression atmosphérique veulent des alertes fiables à 48h, sans racheter de bouchons d\'oreilles, sans être réveillés à 3h du matin et avec un vrai bilan PDF pour leur neurologue. Voici la comparaison directe :',
+          tblTitle: 'Comparatif détaillé',
+          thFeature: 'Critère',
+          thOther: 'Apps centrées sur les bouchons (ex. WeatherX)',
+          rows: [
+            ['Matériel / Bouchons', 'Aucun bouchon requis — application iOS complète et autonome', 'Conçue d\'abord pour accompagner des bouchons filtrants dédiés'],
+            ['Alertes 48h & Sommeil', 'Pression au niveau de la mer (≥2,5 / ≥5,0 hPa en 6h) + mode nuit (22h00–07h59 décalé silencieusement à 20h30)', 'Notifications en temps réel pour insérer les bouchons d\'oreilles'],
+            ['Journal anti-photophobie', 'Thème charbon doux + filtre Ultra-Dim persistant + saisie aveugle en 2 secondes (1–10)', 'Centrée sur l\'alerte barométrique plutôt que sur un journal sombre complet'],
+            ['PDF pour le neurologue', 'PDF clinique A4 d\'une page (MMD, alerte surconsommation ≥10j, aura, tendance 6 mois & efficacité à 2h)', 'Pas de PDF médical A4 d\'une page dédié au suivi des traitements'],
+            ['Vie privée & Position', 'Sans compte, 100 % sur l\'iPhone, zéro pub ; coordonnées météo arrondies (~1 km), aucun historique GPS', 'Écosystème classique avec boutique d\'accessoires intégrée'],
+            ['Propriété des données', 'Saisie illimitée, calendrier mensuel et export CSV/JSON brut gratuits à vie', 'Fonctions de journal clinique complet et d\'export CSV limitées'],
+            ['Tarifs & Achat à vie', '29,99 $/an (7 jours d\'essai gratuit), 5,99 $/mois ou achat unique à vie', 'Alertes gratuites associées à l\'achat récurrent de bouchons de rechange']
+          ],
+          whyTitle: '4 raisons de choisir QuietHead contre les migraines météo',
+          points: [
+            ['1. Alertes 48h respectueuses du sommeil', 'Plutôt que de vibrer à 3h du matin lors d\'une dépression hivernale, QuietHead décale automatiquement les alertes nocturnes (22h00–07h59) à un rappel silencieux la veille à 20h30.'],
+            ['2. Pression + bilan neurologue réunis', 'Associe automatiquement chaque crise aux variations de pression atmosphérique et génère un PDF A4 clair d\'une page pour votre consultation.'],
+            ['3. Véritable bouclier Ultra-Dim à 2h du matin', 'Palette sombre sans blanc agressif et filtre Ultra-Dim mémorisé même si vous rouvrez l\'app dans le noir complet.'],
+            ['4. 100 % hors ligne & sans abonnement forcé', 'Aucun compte, aucune publicité, export CSV/JSON gratuit pour toujours — avec option d\'achat unique à vie.']
+          ],
+          ctaTitle: 'Vérifiez la pression 48h gratuitement — sans inscription',
+          ctaDesc: 'Testez notre outil barométrique mondial à 48h dans votre navigateur (dont Paris, Lyon et 28 autres grandes villes mises à jour chaque jour), ou essayez la démo interactive.',
+          ctaDemo: 'Essayer la démo web interactive →',
+          ctaAppStore: 'Télécharger QuietHead sur l\'App Store →',
+          ctaPressure: 'Vérifier la pression 48h en direct',
+          ctaCities: 'Prévisions 30 villes',
+          faqTitle: 'Questions fréquentes',
+          faqs: [
+            ['Quand WeatherX reste-t-il préférable ?', 'Si vous portez déjà des bouchons filtrants WeatherX et souhaitez un rappel précis du moment où les insérer. QuietHead est conçu pour celles et ceux qui n\'utilisent pas de bouchons et recherchent alertes 48h silencieuses, journal sombre en 2 secondes et PDF neurologue dans une app 100 % locale.'],
+            ['Les prévisions barométriques couvrent-elles la France, la Suisse et le Canada ?', 'Oui. QuietHead utilise les données horaires Open-Meteo (pressure_msl) dans le monde entier, avec des pages quotidiennes dédiées pour Paris, Lyon, Toronto, Calgary et Vancouver, ainsi qu\'une recherche en direct pour toute autre ville (Montréal, Bruxelles, Genève, etc.).'],
+            ['Que reste-t-il gratuit à vie dans QuietHead ?', 'La saisie illimitée des crises, le mode Ultra-Dim, la pression actuelle, le calendrier mensuel, le rappel du soir et la sauvegarde CSV/JSON restent gratuits pour toujours.']
+          ],
+          navHome: '← Accueil QuietHead',
+          navPressure: 'Outil Pression 48h',
+          navCities: 'Prévisions 30 villes',
+          navPdf: 'PDF Médecin gratuit',
+          navMb: 'Alternative Migraine Buddy',
+          disclaimer: 'WeatherX est une marque appartenant à son propriétaire respectif. QuietHead est un journal personnel d\'aide à la consultation médicale et non un dispositif médical.'
+        }
+      };
+
+      function detectLang() {
+        var q = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+        if (q === 'de' || q === 'fr' || q === 'en') return q;
+        var nav = (navigator.language || 'en').toLowerCase();
+        if (nav.indexOf('de') === 0) return 'de';
+        if (nav.indexOf('fr') === 0) return 'fr';
+        return 'en';
+      }
+
+      var activeLang = detectLang();
+      var liveStoreUrl = null;
+
+      function render() {
+        var c = COPY[activeLang] || COPY.en;
+        document.documentElement.lang = activeLang;
+        document.title = c.pageTitle;
+        document.getElementById('badgeEl').textContent = c.badge;
+        document.getElementById('titleEl').textContent = c.title;
+        document.getElementById('leadEl').textContent = c.lead;
+        document.getElementById('tblTitle').textContent = c.tblTitle;
+        document.getElementById('thFeature').textContent = c.thFeature;
+        document.getElementById('thOther').textContent = c.thOther;
+
+        document.getElementById('cmpBody').innerHTML = c.rows.map(function (r) {
+          return '<tr><td>' + r[0] + '</td><td class="qh-col">' + r[1] + '</td><td class="other-col">' + r[2] + '</td></tr>';
+        }).join('');
+
+        document.getElementById('whyTitle').textContent = c.whyTitle;
+        document.getElementById('pointsGrid').innerHTML = c.points.map(function (p) {
+          return '<div class="point-box"><h3>' + p[0] + '</h3><p>' + p[1] + '</p></div>';
+        }).join('');
+
+        document.getElementById('ctaTitle').textContent = c.ctaTitle;
+        document.getElementById('ctaDesc').textContent = c.ctaDesc;
+        var qs = '?lang=' + encodeURIComponent(activeLang);
+        var qsMb = activeLang === 'de' ? '?lang=de' : '?lang=en';
+        var pCta = document.getElementById('primaryCta');
+        if (liveStoreUrl) {
+          pCta.href = liveStoreUrl;
+          pCta.textContent = c.ctaAppStore;
+          pCta.target = '_blank';
+          pCta.rel = 'noopener noreferrer';
+        } else {
+          pCta.href = './app/' + qs;
+          pCta.textContent = c.ctaDemo;
+          pCta.removeAttribute('target');
+        }
+        document.getElementById('pressureCta').href = './pressure.html' + qs;
+        document.getElementById('pressureCta').textContent = c.ctaPressure;
+        document.getElementById('citiesCta').href = './city/';
+        document.getElementById('citiesCta').textContent = c.ctaCities;
+
+        document.getElementById('faqTitle').textContent = c.faqTitle;
+        document.getElementById('faqList').innerHTML = c.faqs.map(function (f) {
+          return '<div class="faq-item"><div class="faq-q">' + f[0] + '</div><div class="faq-a">' + f[1] + '</div></div>';
+        }).join('');
+
+        document.getElementById('homeLink').href = './' + qs;
+        document.getElementById('navHome').href = './' + qs;
+        document.getElementById('navHome').textContent = c.navHome;
+        document.getElementById('navPressure').href = './pressure.html' + qs;
+        document.getElementById('navPressure').textContent = c.navPressure;
+        document.getElementById('navCities').href = './city/';
+        document.getElementById('navCities').textContent = c.navCities;
+        document.getElementById('navPdf').href = './pdf-template.html' + qs;
+        document.getElementById('navPdf').textContent = c.navPdf;
+        document.getElementById('navMb').href = './migraine-buddy-alternative.html' + qsMb;
+        document.getElementById('navMb').textContent = c.navMb;
+        document.getElementById('disclaimerEl').textContent = c.disclaimer;
+
+        document.querySelectorAll('.lang-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-lang') === activeLang);
+        });
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          activeLang = b.getAttribute('data-lang') || 'en';
+          render();
+        });
+      });
+
+      render();
+      fetch('./version.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (d && typeof d.iosStoreUrl === 'string' && d.iosStoreUrl.indexOf('https://apps.apple.com/') === 0) {
+            liveStoreUrl = d.iosStoreUrl;
+            render();
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>

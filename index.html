@@ -480,6 +480,7 @@
       <a id="navPdf" href="./pdf-template.html">Printable Doctor PDF</a>
       <a id="navCheck" href="./check.html">Free Visit Prep &amp; MOH Check</a>
       <a id="navCompare" href="./migraine-buddy-alternative.html">Compare Apps</a>
+      <a id="navCompareWx" href="./weatherx-alternative.html">WeatherX Alternative</a>
       <a id="navPrivacy" href="./privacy.html">Privacy Policy</a>
       <a id="navTerms" href="./terms.html">Terms of Use (EULA)</a>
       <a id="navSupport" href="./support.html">Support &amp; FAQ</a>
@@ -917,6 +918,18 @@
         document.getElementById('navCheck').href = './check.html' + qBase;
         document.getElementById('navCompare').href =
           (lang === 'ja' || lang === 'zh-TW' ? './zutool-alternative.html' : './migraine-buddy-alternative.html') + qBase;
+        var wxNav = document.getElementById('navCompareWx');
+        if (wxNav) {
+          var qWx = (lang === 'de' || lang === 'fr') ? q : '?lang=en';
+          wxNav.href = './weatherx-alternative.html' + qWx;
+          wxNav.textContent =
+            lang === 'de' ? 'WeatherX-Alternative'
+            : lang === 'fr' ? 'Alternative WeatherX'
+            : lang === 'ja' ? 'WeatherX比較 (EN)'
+            : lang === 'zh-TW' ? 'WeatherX 比較 (EN)'
+            : lang === 'ko' ? 'WeatherX 비교 (EN)'
+            : 'WeatherX Alternative';
+        }
         document.getElementById('navPrivacy').href = './privacy.html' + qBase;
         document.getElementById('navTerms').href = './terms.html' + qBase;
         document.getElementById('navSupport').href = './support.html' + qBase;

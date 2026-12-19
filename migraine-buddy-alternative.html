@@ -214,6 +214,7 @@
       <a id="navPressure" href="./pressure.html">48h Barometric Pressure Checker</a>
       <a id="navPdf" href="./pdf-template.html">Free Printable Doctor PDF</a>
       <a id="navCheck" href="./check.html">30s Neurologist &amp; MOH Self-Check</a>
+      <a id="navWx" href="./weatherx-alternative.html">WeatherX Alternative</a>
       <a id="navJp" href="./zutool-alternative.html?lang=ja">日本語の比較ページを見る</a>
     </div>
 
@@ -262,6 +263,7 @@
           navPressure: '48h Pressure Forecast',
           navPdf: 'Printable Doctor PDF',
           navCheck: '30s Visit & MOH Self-Check',
+          navWx: 'WeatherX Alternative (No Earplugs)',
           disclaimer: 'Migraine Buddy is a registered trademark of its respective owner. Comparisons reflect general workflow differences from public store listings. QuietHead is a personal symptom diary for medical consultation reference only, not a medical device.'
         },
         de: {
@@ -303,6 +305,7 @@
           navPressure: '48h-Luftdruck-Prognose',
           navPdf: 'Arzt-PDF Druckvorlage',
           navCheck: '30-Sek. Arzt- & MÜKS-Check',
+          navWx: 'WeatherX-Alternative (ohne Ohrstöpsel)',
           disclaimer: 'Markennamen wie Migraine Buddy gehören ihren jeweiligen Inhabern. QuietHead ist ein persönliches Symptomtagebuch und kein Medizinprodukt.'
         }
       };
@@ -369,6 +372,8 @@
         document.getElementById('navPdf').textContent = c.navPdf;
         document.getElementById('navCheck').href = './check.html' + qs;
         document.getElementById('navCheck').textContent = c.navCheck;
+        document.getElementById('navWx').href = './weatherx-alternative.html' + qs;
+        document.getElementById('navWx').textContent = c.navWx;
         document.getElementById('disclaimerEl').textContent = c.disclaimer;
 
         document.querySelectorAll('.lang-btn').forEach(function (b) {
