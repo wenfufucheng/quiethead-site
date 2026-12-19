@@ -557,11 +557,25 @@
 
       render();
 
+      function withCampaign(rawUrl, ct) {
+        try {
+          var u = new URL(rawUrl);
+          if (u.searchParams.has('pt') || u.searchParams.has('ct')) {
+            u.searchParams.set('ct', ct);
+            if (!u.searchParams.has('mt')) u.searchParams.set('mt', '8');
+            return u.toString();
+          }
+          return rawUrl;
+        } catch (e) {
+          return rawUrl;
+        }
+      }
+
       fetch('./version.json', { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) {
           if (data && typeof data.iosStoreUrl === 'string' && data.iosStoreUrl.indexOf('https://apps.apple.com/') === 0) {
-            liveStoreUrl = data.iosStoreUrl;
+            liveStoreUrl = withCampaign(data.iosStoreUrl, 'web_pdf');
             render();
           }
         })
