@@ -4,8 +4,8 @@ on:
   push:
     branches: ["main"]
   schedule:
-    # Runs daily at 21:15 UTC (06:15 Tokyo / 05:15 Taipei / 16:15 New York)
-    - cron: "15 21 * * *"
+    # Runs daily at 21:37 UTC (off-peak minute to avoid :00/:15/:30 cron spikes; 06:37 Tokyo / 05:37 Taipei)
+    - cron: "37 21 * * *"
   workflow_dispatch:
 
 permissions:
