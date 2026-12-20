@@ -324,20 +324,60 @@ function buildSvgChart(points, peakIdx) {
 }
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const USER_AGENT = 'QuietHead-SEO/1.0 (+https://wenfufucheng.github.io/quiethead-site/)';
 
-async function fetchJsonWithRetry(url, timeoutMs = 12000, maxAttempts = 2) {
+function formatLocalIso(utcIso, tz) {
+  try {
+    const d = new Date(utcIso);
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: tz,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    }).formatToParts(d);
+    const m = {};
+    for (const p of parts) m[p.type] = p.value;
+    return `${m.year}-${m.month}-${m.day}T${m.hour}:${m.minute}`;
+  } catch {
+    return String(utcIso || '').slice(0, 16);
+  }
+}
+
+async function fetchJsonWithRetry(url, { timeoutMs = 15000, maxAttempts = 4, backoff429Ms = [15000, 35000, 65000] } = {}) {
   let lastErr;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      const res = await fetch(url, { signal: controller.signal });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const res = await fetch(url, {
+        signal: controller.signal,
+        headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },
+      });
+      if (!res.ok) {
+        const bodyText = await res.text().catch(() => '');
+        const reasonMatch = bodyText.match(/"reason"\s*:\s*"([^"]+)"/);
+        const detail = reasonMatch ? ` (${reasonMatch[1]})` : '';
+        const err = new Error(`HTTP ${res.status}${detail}`);
+        err.status = res.status;
+        err.retryAfterSec = Number(res.headers.get('retry-after')) || 0;
+        throw err;
+      }
       return await res.json();
     } catch (err) {
       lastErr = err;
       if (attempt < maxAttempts) {
-        await sleep(1500 * attempt);
+        let delayMs = 2000 * attempt;
+        if (err.status === 429) {
+          const base = err.retryAfterSec > 0
+            ? Math.min(95000, Math.max(15000, err.retryAfterSec * 1000))
+            : (backoff429Ms[attempt - 1] ?? 65000);
+          delayMs = base + Math.floor(Math.random() * 3000);
+          console.warn(`Rate-limited (${err.message}), retrying attempt ${attempt + 1}/${maxAttempts} after ${Math.round(delayMs / 1000)}s...`);
+        }
+        await sleep(delayMs);
       }
     } finally {
       clearTimeout(timer);
@@ -346,77 +386,149 @@ async function fetchJsonWithRetry(url, timeoutMs = 12000, maxAttempts = 2) {
   throw lastErr;
 }
 
-async function fetchCityForecast(city, updatedIso) {
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&hourly=pressure_msl&past_days=1&forecast_days=3&timezone=${encodeURIComponent(city.tz)}`;
-  try {
-    const json = await fetchJsonWithRetry(url, 12000, 2);
-    const times = json?.hourly?.time || [];
-    const vals = json?.hourly?.pressure_msl || [];
-    const offsetMs = (Number(json?.utc_offset_seconds) || 0) * 1000;
-    const nowMs = Date.now() - 3600_000;
-    let startIdx = 0;
-    for (let i = 0; i < times.length; i++) {
-      const itemUtcMs = Date.parse(`${times[i]}Z`) - offsetMs;
-      if (Number.isFinite(itemUtcMs) && itemUtcMs >= nowMs) {
-        startIdx = i;
-        break;
-      }
+function makeEmptyForecast(city, updatedIso) {
+  const L = L10N[city.lang];
+  return {
+    ok: false,
+    provider: 'none',
+    updatedIso,
+    startLocal: '',
+    current: 1013,
+    nowStr: fmt(1013, city.lang),
+    minInt: 1010,
+    maxInt: 1016,
+    maxDrop6: 0,
+    dropStr: fmt(0, city.lang),
+    peakIdx: -1,
+    peakTime: '',
+    riskTier: 'low',
+    riskLabel: L.riskLow,
+    points: [],
+  };
+}
+
+function buildForecastObject(city, updatedIso, points, maxDrop6, peakIdx, peakTime, provider) {
+  if (!points || points.length < 12) return makeEmptyForecast(city, updatedIso);
+  const hpas = points.map((p) => p.hpa);
+  const L = L10N[city.lang];
+  const riskTier = maxDrop6 >= 5.0 ? 'high' : maxDrop6 >= 2.5 ? 'watch' : 'low';
+  const riskLabel = riskTier === 'high' ? L.riskHigh : riskTier === 'watch' ? L.riskWatch : L.riskLow;
+  return {
+    ok: true,
+    provider,
+    updatedIso,
+    startLocal: points[0]?.time || '',
+    current: points[0]?.hpa ?? 1013,
+    nowStr: fmt(points[0]?.hpa ?? 1013, city.lang),
+    minInt: Math.round(Math.min(...hpas)),
+    maxInt: Math.round(Math.max(...hpas)),
+    maxDrop6,
+    dropStr: fmt(maxDrop6, city.lang),
+    peakIdx,
+    peakTime,
+    riskTier,
+    riskLabel,
+    points,
+  };
+}
+
+function parseOpenMeteoForecast(city, json, updatedIso) {
+  const times = json?.hourly?.time || [];
+  const vals = json?.hourly?.pressure_msl || [];
+  if (times.length < 12 || vals.length < 12) {
+    throw new Error(`Incomplete Open-Meteo payload for ${city.slug}`);
+  }
+  const offsetMs = (Number(json?.utc_offset_seconds) || 0) * 1000;
+  const nowMs = Date.now() - 3600_000;
+  let startIdx = 0;
+  for (let i = 0; i < times.length; i++) {
+    const itemUtcMs = Date.parse(`${times[i]}Z`) - offsetMs;
+    if (Number.isFinite(itemUtcMs) && itemUtcMs >= nowMs) {
+      startIdx = i;
+      break;
     }
+  }
+  const points = [];
+  let maxDrop6 = 0;
+  let peakIdx = -1;
+  let peakTime = '';
+  for (let k = 0; k < 48 && startIdx + k < vals.length; k++) {
+    const idx = startIdx + k;
+    const hpa = Number(vals[idx]);
+    if (!Number.isFinite(hpa)) continue;
+    const prev6 = idx >= 6 && Number.isFinite(Number(vals[idx - 6])) ? Number(vals[idx - 6]) : hpa;
+    const drop6 = Math.max(0, prev6 - hpa);
+    if (drop6 > maxDrop6) {
+      maxDrop6 = drop6;
+      peakIdx = points.length;
+      peakTime = String(times[idx] || '').replace('T', ' ').slice(5, 16);
+    }
+    points.push({ time: times[idx], hpa, drop6 });
+  }
+  return buildForecastObject(city, updatedIso, points, maxDrop6, peakIdx, peakTime, 'open-meteo');
+}
+
+async function fetchOpenMeteoBatch(batch, updatedIso) {
+  const lats = batch.map((c) => c.lat).join(',');
+  const lons = batch.map((c) => c.lon).join(',');
+  const tzs = batch.map((c) => encodeURIComponent(c.tz)).join(',');
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&hourly=pressure_msl&past_days=1&forecast_days=3&timezone=${tzs}`;
+  const raw = await fetchJsonWithRetry(url, { timeoutMs: 15000, maxAttempts: 4 });
+  const arr = Array.isArray(raw) ? raw : [raw];
+  if (arr.length !== batch.length) {
+    throw new Error(`Open-Meteo batch length mismatch (${arr.length} vs ${batch.length})`);
+  }
+  return batch.map((city, i) => parseOpenMeteoForecast(city, arr[i], updatedIso));
+}
+
+async function fetchMetNorwayForecast(city, updatedIso) {
+  const url = `https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${city.lat}&lon=${city.lon}`;
+  try {
+    const json = await fetchJsonWithRetry(url, { timeoutMs: 15000, maxAttempts: 3, backoff429Ms: [5000, 12000] });
+    const series = (json?.properties?.timeseries || [])
+      .map((item) => ({
+        utcIso: item?.time,
+        utcMs: Date.parse(item?.time),
+        hpa: Number(item?.data?.instant?.details?.air_pressure_at_sea_level),
+      }))
+      .filter((x) => Number.isFinite(x.utcMs) && Number.isFinite(x.hpa));
+    if (series.length < 12) throw new Error('Insufficient MET Norway pressure points');
+
+    const startMs = series[0].utcMs;
+    const endMs = startMs + 48 * 3600_000;
+    const window48 = series.filter((x) => x.utcMs <= endMs).slice(0, 48);
     const points = [];
     let maxDrop6 = 0;
     let peakIdx = -1;
     let peakTime = '';
-    for (let k = 0; k < 48 && startIdx + k < vals.length; k++) {
-      const idx = startIdx + k;
-      const hpa = Number(vals[idx]);
-      const prev6 = idx >= 6 ? Number(vals[idx - 6]) : hpa;
-      const drop6 = Math.max(0, prev6 - hpa);
+
+    for (let k = 0; k < window48.length; k++) {
+      const cur = window48[k];
+      // Find closest observation ~6h earlier (within 5–7h window)
+      const targetPrevMs = cur.utcMs - 6 * 3600_000;
+      let prevHpa = cur.hpa;
+      let bestDiff = Infinity;
+      for (let j = k - 1; j >= 0; j--) {
+        const diff = Math.abs(window48[j].utcMs - targetPrevMs);
+        if (diff <= 3600_000 && diff < bestDiff) {
+          bestDiff = diff;
+          prevHpa = window48[j].hpa;
+        }
+        if (window48[j].utcMs < targetPrevMs - 3600_000) break;
+      }
+      const drop6 = Math.max(0, prevHpa - cur.hpa);
+      const localIso = formatLocalIso(cur.utcIso, city.tz);
       if (drop6 > maxDrop6) {
         maxDrop6 = drop6;
-        peakIdx = k;
-        peakTime = String(times[idx] || '').replace('T', ' ').slice(5, 16);
+        peakIdx = points.length;
+        peakTime = localIso.replace('T', ' ').slice(5, 16);
       }
-      points.push({ time: times[idx], hpa, drop6 });
+      points.push({ time: localIso, hpa: cur.hpa, drop6 });
     }
-    const hpas = points.map((p) => p.hpa);
-    const L = L10N[city.lang];
-    const riskTier = maxDrop6 >= 5.0 ? 'high' : maxDrop6 >= 2.5 ? 'watch' : 'low';
-    const riskLabel = riskTier === 'high' ? L.riskHigh : riskTier === 'watch' ? L.riskWatch : L.riskLow;
-    return {
-      ok: true,
-      updatedIso,
-      startLocal: points[0]?.time || '',
-      current: points[0]?.hpa ?? 1013,
-      nowStr: fmt(points[0]?.hpa ?? 1013, city.lang),
-      minInt: Math.round(Math.min(...hpas)),
-      maxInt: Math.round(Math.max(...hpas)),
-      maxDrop6,
-      dropStr: fmt(maxDrop6, city.lang),
-      peakIdx,
-      peakTime,
-      riskTier,
-      riskLabel,
-      points,
-    };
+    return buildForecastObject(city, updatedIso, points, maxDrop6, peakIdx, peakTime, 'met-no');
   } catch (err) {
-    console.warn(`Fallback for ${city.slug}: ${err.message}`);
-    const L = L10N[city.lang];
-    return {
-      ok: false,
-      updatedIso,
-      startLocal: '',
-      current: 1013,
-      nowStr: fmt(1013, city.lang),
-      minInt: 1010,
-      maxInt: 1016,
-      maxDrop6: 0,
-      dropStr: fmt(0, city.lang),
-      peakIdx: -1,
-      peakTime: '',
-      riskTier: 'low',
-      riskLabel: L.riskLow,
-      points: [],
-    };
+    console.warn(`MET Norway fallback failed for ${city.slug}: ${err.message}`);
+    return makeEmptyForecast(city, updatedIso);
   }
 }
 
@@ -690,26 +802,49 @@ async function main() {
   const todayDate = now.toISOString().slice(0, 10);
   const updatedIso = now.toISOString().slice(0, 16).replace('T', ' ');
 
+  const forceMetNo = process.argv.includes('--force-met-no');
   const results = [];
-  const BATCH_SIZE = 3;
+  const BATCH_SIZE = 10; // 3 multi-city Open-Meteo requests total (90% fewer HTTP calls)
+  let openMeteoHardBlocked = forceMetNo;
+
   for (let i = 0; i < CITIES.length; i += BATCH_SIZE) {
     const batch = CITIES.slice(i, i + BATCH_SIZE);
-    const batchRes = await Promise.all(
-      batch.map(async (city) => ({
-        city,
-        forecast: await fetchCityForecast(city, updatedIso),
-      }))
-    );
-    results.push(...batchRes);
-    if (i + BATCH_SIZE < CITIES.length) {
-      await sleep(350);
+    let batchForecasts = null;
+
+    if (!openMeteoHardBlocked) {
+      try {
+        batchForecasts = await fetchOpenMeteoBatch(batch, updatedIso);
+      } catch (err) {
+        console.warn(`Open-Meteo batch ${i / BATCH_SIZE + 1} failed (${err.message}); switching to MET Norway fallback...`);
+        if (err.status === 429) {
+          // Shared runner IP hit Open-Meteo cap — switch remaining batches straight to MET Norway cleanly
+          openMeteoHardBlocked = true;
+        }
+      }
+    }
+
+    if (batchForecasts) {
+      for (let j = 0; j < batch.length; j++) {
+        results.push({ city: batch[j], forecast: batchForecasts[j] });
+      }
+      if (i + BATCH_SIZE < CITIES.length) {
+        await sleep(2500);
+      }
+    } else {
+      for (const city of batch) {
+        const forecast = await fetchMetNorwayForecast(city, updatedIso);
+        results.push({ city, forecast });
+        await sleep(300);
+      }
     }
   }
 
   const okCount = results.filter((r) => r.forecast.ok).length;
+  const omCount = results.filter((r) => r.forecast.provider === 'open-meteo').length;
+  const metCount = results.filter((r) => r.forecast.provider === 'met-no').length;
   if (okCount < 20) {
     throw new Error(
-      `Aborting deploy: only ${okCount}/${CITIES.length} Open-Meteo city forecasts succeeded (minimum 20 required to protect live pages).`
+      `Aborting deploy: only ${okCount}/${CITIES.length} live city forecasts succeeded (${omCount} Open-Meteo, ${metCount} MET Norway; minimum 20 required to protect live pages).`
     );
   }
 
@@ -724,7 +859,7 @@ async function main() {
     .filter((r) => ['tokyo', 'new-york', 'calgary', 'berlin', 'paris', 'seoul', 'taipei'].includes(r.city.slug))
     .map((r) => `${r.city.slug}=${r.forecast.startLocal}(-${r.forecast.dropStr}hPa)`)
     .join(', ');
-  console.log(`Generated ${CITIES.length + 1} daily city pressure pages (${okCount}/${CITIES.length} live Open-Meteo) + ${totalSitemapUrls}-URL sitemap.xml (${todayDate}) | ${sampleLog}`);
+  console.log(`Generated ${CITIES.length + 1} daily city pressure pages (${okCount}/${CITIES.length} live: ${omCount} Open-Meteo, ${metCount} MET Norway) + ${totalSitemapUrls}-URL sitemap.xml (${todayDate}) | ${sampleLog}`);
 }
 
 main().catch((err) => {
