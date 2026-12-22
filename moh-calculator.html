@@ -437,7 +437,7 @@
             ['under3', 'Under 3 months (recent spike)'],
             ['over3', '3 months or longer'],
           ],
-          kpiLabels: ['Total Acute Days', 'Strictest Class Ratio', 'Safe Headroom'],
+          kpiLabels: ['Total Acute Days', 'Strictest Class Ratio', function (lim) { return 'Buffer to ' + lim + 'd Rule'; }],
           statusLow: 'Within Typical ICHD-3 Guardrails',
           statusWatch: 'Approaching ICHD-3 MOH Watch Zone',
           statusHighRecent: 'Exceeds Monthly Limit (< 3 Months · Early Warning)',
@@ -446,7 +446,7 @@
           descWatch: 'You are within 1–3 days of a clinical overuse threshold. Neurologists typically review preventive options before acute pill days cross 10 days/month.',
           descHighRecent: 'Your current monthly count exceeds at least one ICHD-3 threshold. Because it has lasted under 3 months, discussing preventive care with your doctor now can help avoid entrenched rebound headaches.',
           descHighOver3: 'Your reported pattern meets ICHD-3 Section 8.2 frequency and ≥3-month duration thresholds for Medication-Overuse Headache (MOH). Bring a 30–90 day log to a neurologist or headache specialist to discuss a safe preventive plan.',
-          bulletHeadroom: function (n) { return 'Estimated buffer before the strictest 10-day rule: ' + n + ' day(s)/month.'; },
+          bulletHeadroom: function (n, lim) { return 'Estimated buffer before the ' + lim + '-day rule: ' + n + ' day(s)/month.'; },
           bulletTriptanHigh: function (d) { return 'Triptans (' + d + ' d/mo) reached the ICHD-3 ≥10 days/month cutoff (Section 8.2.2).'; },
           bulletComboHigh: function (d) { return 'Combination / caffeine / opioid analgesics (' + d + ' d/mo) reached the ≥10 days/month cutoff (Section 8.2.5).'; },
           bulletSimpleHigh: function (d) { return 'Simple NSAIDs / acetaminophen (' + d + ' d/mo) reached the ≥15 days/month cutoff (Section 8.2.3).'; },
@@ -506,7 +506,7 @@
             ['under3', '3ヶ月未満（最近の増加）'],
             ['over3', '3ヶ月以上続いている'],
           ],
-          kpiLabels: ['今月の服薬日数', '最も厳しい基準比', '月10日までの余裕'],
+          kpiLabels: ['今月の服薬日数', '最も厳しい基準比', function (lim) { return '月' + lim + '日までの余裕'; }],
           statusLow: 'ICHD-3 の一般的な目安内です',
           statusWatch: '飲み過ぎ警戒ゾーンに接近中',
           statusHighRecent: '月間目安を超過（3ヶ月未満・早期警戒）',
@@ -515,7 +515,7 @@
           descWatch: '月10日（または単剤15日）のラインまであと数日です。頭痛外来では月10日を超える前に予防薬の検討を提案されることが多くなります。',
           descHighRecent: '今月の服薬日数が ICHD-3 の目安を超えています。まだ3ヶ月未満の段階なので、今のうちに頭痛外来で予防療法や頓服の見直しを相談すると慢性化を防ぎやすくなります。',
           descHighOver3: '入力されたパターンは、国際頭痛分類（ICHD-3 8.2）の「薬剤の使用過多による頭痛（MOH）」の日数および3ヶ月以上の期間基準に該当します。1〜3ヶ月分の記録を持って頭痛外来・神経内科へご相談ください。',
-          bulletHeadroom: function (n) { return '月10日ラインまでの目安余白：あと ' + n + ' 日/月。'; },
+          bulletHeadroom: function (n, lim) { return '月' + lim + '日ラインまでの目安余白：あと ' + n + ' 日/月。'; },
           bulletTriptanHigh: function (d) { return 'トリプタン系（月 ' + d + ' 日）が ICHD-3 の月10日以上基準に達しています。'; },
           bulletComboHigh: function (d) { return '複合鎮痛薬・カフェイン配合薬（月 ' + d + ' 日）が月10日以上基準に達しています。'; },
           bulletSimpleHigh: function (d) { return '単剤鎮痛薬（月 ' + d + ' 日）が月15日以上基準に達しています。'; },
@@ -575,7 +575,7 @@
             ['under3', 'Unter 3 Monate (aktuelle Phase)'],
             ['over3', '3 Monate oder länger'],
           ],
-          kpiLabels: ['Einnahmetage/Monat', 'Höchste Auslastung', 'Puffer bis 10-Tage-Regel'],
+          kpiLabels: ['Einnahmetage/Monat', 'Höchste Auslastung', function (lim) { return 'Puffer bis ' + lim + '-Tage-Regel'; }],
           statusLow: 'Unterhalb der typischen ICHD-3-Grenzen',
           statusWatch: 'Nahe an der MÜK-Warngrenze',
           statusHighRecent: 'Monatsgrenze überschritten (< 3 Monate · Frühwarnung)',
@@ -584,7 +584,7 @@
           descWatch: 'Du bist nur noch wenige Tage von einer MÜK-Grenze entfernt. Neurologinnen und Neurologen prüfen in diesem Bereich oft eine gezielte Prophylaxe.',
           descHighRecent: 'Mindestens eine ICHD-3-Monatsgrenze ist überschritten. Da dies unter 3 Monate besteht, ist jetzt der beste Zeitpunkt, mit deiner Ärztin/deinem Arzt über Prophylaxe zu sprechen.',
           descHighOver3: 'Deine Angaben erreichen sowohl die Einnahmetage als auch die Dauer (≥3 Monate) nach ICHD-3 Abschnitt 8.2 für MÜK. Bitte nimm eine 1-Seiten-Übersicht mit in die Neurologie oder Schmerztherapie.',
-          bulletHeadroom: function (n) { return 'Verbleibender Puffer bis zur strengen 10-Tage-Regel: ' + n + ' Tag(e)/Monat.'; },
+          bulletHeadroom: function (n, lim) { return 'Verbleibender Puffer bis zur ' + lim + '-Tage-Regel: ' + n + ' Tag(e)/Monat.'; },
           bulletTriptanHigh: function (d) { return 'Triptane (' + d + ' Tage/Monat) erreichen die ICHD-3-Grenze von ≥10 Tagen (8.2.2).'; },
           bulletComboHigh: function (d) { return 'Kombinations-/Koffein-Präparate (' + d + ' Tage/Monat) erreichen ≥10 Tage (8.2.5).'; },
           bulletSimpleHigh: function (d) { return 'Einzel-NSAR/Paracetamol (' + d + ' Tage/Monat) erreichen ≥15 Tage (8.2.3).'; },
@@ -644,7 +644,7 @@
             ['under3', '未滿 3 個月（近期偏高）'],
             ['over3', '已持續 3 個月以上'],
           ],
-          kpiLabels: ['本月服藥總天數', '最嚴格類別佔比', '距月 10 天餘裕'],
+          kpiLabels: ['本月服藥總天數', '最嚴格類別佔比', function (lim) { return '距月 ' + lim + ' 天餘裕'; }],
           statusLow: '目前位於 ICHD-3 一般安全區間內',
           statusWatch: '接近 MOH 過度用藥警戒區',
           statusHighRecent: '超過單月門檻（未滿 3 個月・早期警示）',
@@ -653,7 +653,7 @@
           descWatch: '距離月 10 天（或單方 15 天）門檻只差 1–3 天。神經內科醫師通常會在跨越前就協助評估預防性用藥。',
           descHighRecent: '本月天數已超過至少一項 ICHD-3 門檻，但尚未滿 3 個月——現在就帶紀錄回診討論預防策略，最能避免演變成反彈性慢性頭痛。',
           descHighOver3: '你的輸入符合 ICHD-3 第 8.2 節「藥物過度使用性頭痛（MOH）」的天數與 ≥3 個月期間參考門檻。建議帶著 1–3 個月清晰紀錄與神經內科醫師討論安全調整方案。',
-          bulletHeadroom: function (n) { return '距離最嚴格月 10 天標準尚有餘裕：' + n + ' 天/月。'; },
+          bulletHeadroom: function (n, lim) { return '距離月 ' + lim + ' 天標準尚有餘裕：' + n + ' 天/月。'; },
           bulletTriptanHigh: function (d) { return '翠普登類（' + d + ' 天/月）已達 ICHD-3 ≥10 天/月門檻（8.2.2）。'; },
           bulletComboHigh: function (d) { return '複方/含咖啡因止痛藥（' + d + ' 天/月）已達 ≥10 天/月門檻（8.2.5）。'; },
           bulletSimpleHigh: function (d) { return '單方止痛藥（' + d + ' 天/月）已達 ≥15 天/月門檻（8.2.3）。'; },
@@ -734,7 +734,7 @@
         if (comboHigh) bullets.push(c.bulletComboHigh(state.combo));
         if (simpleHigh) bullets.push(c.bulletSimpleHigh(state.simple));
         if (multiHigh) bullets.push(c.bulletMultiHigh(state.total));
-        if (!anyHigh) bullets.push(c.bulletHeadroom(headroom));
+        if (!anyHigh) bullets.push(c.bulletHeadroom(headroom, strictLimit));
         bullets.push(c.bulletPreventive);
         bullets.push(c.bulletTrack);
 
@@ -780,23 +780,24 @@
           medWrap.appendChild(card);
         });
 
+        function updateMed(k, nextVal) {
+          var prevSum = Math.min(31, state.triptan + state.combo + state.simple);
+          state[k] = Math.max(0, Math.min(31, nextVal));
+          if (state.total === prevSum || state.total < state[k]) {
+            state.total = Math.min(31, Math.max(state.triptan, state.combo, state.simple, Math.round((state.triptan + state.combo + state.simple) * 0.85)));
+          }
+          render();
+        }
         medWrap.querySelectorAll('input[type="range"]').forEach(function (inp) {
           inp.addEventListener('input', function () {
-            var k = inp.getAttribute('data-key');
-            var prevSum = Math.min(31, state.triptan + state.combo + state.simple);
-            state[k] = Number(inp.value) || 0;
-            if (state.total === prevSum || state.total < state[k]) {
-              state.total = Math.min(31, Math.max(state.triptan, state.combo, state.simple, Math.round((state.triptan + state.combo + state.simple) * 0.85)));
-            }
-            render();
+            updateMed(inp.getAttribute('data-key'), Number(inp.value) || 0);
           });
         });
         medWrap.querySelectorAll('.step-btn').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var k = btn.getAttribute('data-key');
             var delta = btn.getAttribute('data-act') === 'plus' ? 1 : -1;
-            state[k] = Math.max(0, Math.min(31, state[k] + delta));
-            render();
+            updateMed(k, state[k] + delta);
           });
         });
 
@@ -860,7 +861,7 @@
         var kpis = [
           [c.kpiLabels[0], state.total + ' ' + c.dayUnit],
           [c.kpiLabels[1], Math.round(r.maxRatio * 100) + '%'],
-          [c.kpiLabels[2], r.headroom + ' ' + c.dayUnit],
+          [c.kpiLabels[2](r.strictLimit), r.headroom + ' ' + c.dayUnit],
         ];
         kpis.forEach(function (pair) {
           var d = document.createElement('div');
