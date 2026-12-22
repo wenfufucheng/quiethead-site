@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free MOH Calculator: Monthly Triptan &amp; Painkiller Days Limit (ICHD-3) — QuietHead</title>
+  <meta
+    name="description"
+    content="Free private Medication-Overuse Headache (MOH / rebound headache) calculator based on ICHD-3 thresholds: check monthly triptan (≥10d), combination analgesic (≥10d), and NSAID/paracetamol (≥15d) days in 15 seconds. Zero sign-up."
+  />
+  <link rel="canonical" href="https://wenfufucheng.github.io/quiethead-site/moh-calculator.html" />
+  <meta property="og:title" content="Free MOH Calculator: Triptan &amp; Painkiller Monthly Limit (ICHD-3) — QuietHead" />
+  <meta
+    property="og:description"
+    content="Check your monthly acute migraine medication days against ICHD-3 Section 8.2 thresholds (triptans ≥10d, combination meds ≥10d, simple NSAIDs ≥15d). 100% private in-browser dark UI."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wenfufucheng.github.io/quiethead-site/moh-calculator.html" />
+  <meta property="og:image" content="https://wenfufucheng.github.io/quiethead-site/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://wenfufucheng.github.io/quiethead-site/og-cover.png" />
+  <link rel="icon" href="./icon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "QuietHead MOH (Medication-Overuse Headache) Monthly Calculator",
+        "url": "https://wenfufucheng.github.io/quiethead-site/moh-calculator.html",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free 100% client-side ICHD-3 medication-overuse headache (MOH) day calculator for triptans, combination analgesics, and simple NSAIDs/acetaminophen."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How many days per month can you take triptans before MOH risk?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under ICHD-3 Section 8.2.2, regular intake of triptans on 10 or more days per month for more than 3 months meets the clinical threshold for Triptan-overuse headache. Many headache specialists recommend keeping triptan days to 8 or fewer per month when possible."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many days per month for simple NSAIDs (ibuprofen, loxoprofen, naproxen) or paracetamol?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under ICHD-3 Section 8.2.3, simple single-ingredient analgesics such as ibuprofen, loxoprofen, naproxen, aspirin, or paracetamol/acetaminophen have a threshold of 15 or more days per month for over 3 months. However, if combined with caffeine or mixed with triptans in the same month, the stricter 10-day combined threshold applies."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I alternate between triptans and NSAIDs during the same month?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under ICHD-3 Section 8.2.6 (Multiple drug-class overuse), taking any combination of acute migraine medications across 10 or more total days per month for over 3 months can trigger medication-overuse headache even if no single drug class exceeds its individual limit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do CGRP gepants (like rimegepant or ubrogepant) count toward MOH?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Current clinical studies indicate that acute CGRP receptor antagonists (gepants) do not appear to carry the same classic medication-overuse headache risk as triptans, opioids, or combination analgesics, though you should always review total monthly attack frequency with your neurologist."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0E1012;
+      --surface: #16191D;
+      --elevated: #1E2229;
+      --border: #2A2F37;
+      --text: #E2E0D9;
+      --muted: #939AA4;
+      --accent: #C99B6D;
+      --accent-soft: rgba(201, 155, 109, 0.14);
+      --accent-border: rgba(201, 155, 109, 0.42);
+      --mild: #7CA88A;
+      --mild-bg: rgba(124, 168, 138, 0.14);
+      --warn: #D9A05B;
+      --warn-bg: rgba(217, 160, 91, 0.14);
+      --severe: #C46C66;
+      --severe-bg: rgba(196, 108, 102, 0.15);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 26px 20px 72px; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+    .back-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .back-brand img { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); }
+    .lang-bar {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent-soft); color: var(--accent); }
+    .badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    h1 { font-size: clamp(24px, 4.4vw, 34px); margin: 12px 0 8px; line-height: 1.24; color: #EFECE5; }
+    .lead { margin: 0 0 22px; color: var(--muted); font-size: 15px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .med-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .med-title { font-size: 15.5px; font-weight: 700; color: #EFECE5; margin: 0; }
+    .med-examples { font-size: 12.5px; color: var(--muted); margin: 3px 0 0; }
+    .limit-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .ctrl-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      color: #EFECE5;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .step-btn:hover { border-color: var(--accent-border); color: var(--accent); }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      height: 6px;
+      cursor: pointer;
+    }
+    .day-val {
+      min-width: 74px;
+      text-align: right;
+      font-size: 15px;
+      font-weight: 800;
+      color: #EFECE5;
+      font-variant-numeric: tabular-nums;
+    }
+    .bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--elevated);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+    .opt-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .opt-btn {
+      flex: 1 1 180px;
+      padding: 10px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .opt-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .result-card {
+      background: linear-gradient(180deg, #1A1E24 0%, #15181C 100%);
+      border: 1px solid var(--accent-border);
+      border-radius: 18px;
+      padding: 22px;
+      margin: 20px 0 18px;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .status-ok { background: var(--mild-bg); color: var(--mild); border: 1px solid rgba(124, 168, 138, 0.35); }
+    .status-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid rgba(217, 160, 91, 0.4); }
+    .status-high { background: var(--severe-bg); color: var(--severe); border: 1px solid rgba(196, 108, 102, 0.45); }
+    .result-title { margin: 0 0 8px; font-size: 20px; color: #EFECE5; }
+    .result-desc { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .kpi-lbl { font-size: 11.5px; color: var(--muted); }
+    .kpi-num { font-size: 20px; font-weight: 800; color: #EFECE5; margin-top: 2px; }
+    .bullets { margin: 0 0 16px; padding-left: 18px; color: var(--text); font-size: 14px; }
+    .bullets li { margin-bottom: 6px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 16px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 13.5px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--accent); color: #0E1012; }
+    .btn-secondary { background: var(--elevated); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--accent-border); color: var(--accent); }
+    .faq-sec { margin-top: 28px; }
+    .faq-sec h2 { font-size: 19px; color: #EFECE5; margin: 0 0 12px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 17px;
+      margin-bottom: 10px;
+    }
+    .faq-q { font-size: 14.5px; font-weight: 700; color: #EFECE5; margin: 0 0 6px; }
+    .faq-a { font-size: 13.5px; color: var(--muted); margin: 0; }
+    .disclaimer {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .footer-nav {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+    }
+    .footer-nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a id="brandLink" class="back-brand" href="./">
+        <img src="./icon.png" alt="QuietHead" />
+        <span id="brandName">QuietHead</span>
+      </a>
+      <div class="lang-bar" role="group" aria-label="Language">
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="de">DE</button>
+        <button class="lang-btn" data-lang="zh-TW">繁中</button>
+      </div>
+    </div>
+
+    <span id="badgeEl" class="badge"></span>
+    <h1 id="titleEl"></h1>
+    <p id="leadEl" class="lead"></p>
+
+    <div id="medCardsWrap"></div>
+
+    <div class="card">
+      <div class="med-head">
+        <div>
+          <p id="totalTitleEl" class="med-title"></p>
+          <p id="totalDescEl" class="med-examples"></p>
+        </div>
+        <span id="totalLimitEl" class="limit-tag"></span>
+      </div>
+      <div class="ctrl-row">
+        <button type="button" class="step-btn" id="totalMinus">−</button>
+        <input type="range" id="totalSlider" min="0" max="31" value="0" />
+        <button type="button" class="step-btn" id="totalPlus">+</button>
+        <span class="day-val" id="totalValEl">0 d</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="totalBar"></div></div>
+    </div>
+
+    <div class="card">
+      <p id="durTitleEl" class="med-title"></p>
+      <p id="durDescEl" class="med-examples"></p>
+      <div class="opt-row" id="durOptsWrap"></div>
+    </div>
+
+    <div class="result-card" aria-live="polite">
+      <span id="statusPillEl" class="status-pill status-ok"></span>
+      <h2 id="resultTitleEl" class="result-title"></h2>
+      <p id="resultDescEl" class="result-desc"></p>
+      <div class="kpi-grid" id="kpiGridEl"></div>
+      <ul class="bullets" id="bulletsEl"></ul>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" id="copyBtn"></button>
+        <a id="pdfCtaEl" class="btn btn-secondary" href="./pdf-template.html"></a>
+        <a id="appCtaEl" class="btn btn-primary" href="./app/"></a>
+      </div>
+    </div>
+
+    <section class="faq-sec">
+      <h2 id="faqHeadingEl"></h2>
+      <div id="faqListEl"></div>
+    </section>
+
+    <div id="disclaimerEl" class="disclaimer"></div>
+
+    <nav class="footer-nav">
+      <a id="navHome" href="./"></a>
+      <a id="navPressure" href="./pressure.html"></a>
+      <a id="navPdf" href="./pdf-template.html"></a>
+      <a id="navCheck" href="./check.html"></a>
+      <a id="navCities" href="./city/"></a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var COPY = {
+        en: {
+          docTitle: 'Free MOH Calculator: Monthly Triptan & Painkiller Days Limit (ICHD-3) — QuietHead',
+          badge: '100% PRIVATE · ICHD-3 SECTION 8.2 REFERENCE · ZERO SIGN-UP',
+          title: 'Medication-Overuse Headache (MOH) Monthly Calculator',
+          lead: 'Enter how many days per month you take each acute headache medication class. Everything stays in your browser — zero data leaves your device.',
+          dayUnit: 'd/mo',
+          meds: [
+            {
+              key: 'triptan',
+              title: '1. Triptans',
+              examples: 'e.g., Sumatriptan (Imitrex), Rizatriptan, Eletriptan, Zolmitriptan, Naratriptan',
+              limit: 10,
+              limitTag: 'ICHD-3 Limit: ≥10 d/mo',
+            },
+            {
+              key: 'combo',
+              title: '2. Combination / Caffeine / Opioid / Ergot Painkillers',
+              examples: 'e.g., Excedrin Migraine, Fioricet, caffeine-containing analgesics, codeine/tramadol',
+              limit: 10,
+              limitTag: 'ICHD-3 Limit: ≥10 d/mo',
+            },
+            {
+              key: 'simple',
+              title: '3. Simple Single-Ingredient NSAIDs or Acetaminophen',
+              examples: 'e.g., Ibuprofen (Advil), Naproxen (Aleve), Aspirin, Acetaminophen / Paracetamol alone',
+              limit: 15,
+              limitTag: 'ICHD-3 Limit: ≥15 d/mo',
+            },
+          ],
+          totalTitle: '4. Total Distinct Acute-Medication Days This Month',
+          totalDesc: 'If you took two classes on the same day, count that as 1 day. Mixing 2+ classes across ≥10 total days/month triggers ICHD-3 8.2.6 multi-class risk.',
+          totalLimitTag: 'Multi-Class Limit: ≥10 d/mo',
+          durTitle: '5. How long has this monthly frequency lasted?',
+          durDesc: 'ICHD-3 clinical criteria for MOH require regular overuse for more than 3 months (under 3 months is an early prevention window).',
+          durOpts: [
+            ['under3', 'Under 3 months (recent spike)'],
+            ['over3', '3 months or longer'],
+          ],
+          kpiLabels: ['Total Acute Days', 'Strictest Class Ratio', 'Safe Headroom'],
+          statusLow: 'Within Typical ICHD-3 Guardrails',
+          statusWatch: 'Approaching ICHD-3 MOH Watch Zone',
+          statusHighRecent: 'Exceeds Monthly Limit (< 3 Months · Early Warning)',
+          statusHighOver3: 'Meets ICHD-3 MOH Risk Threshold (≥ 3 Months)',
+          descLow: 'Your entered monthly acute medication days are currently below standard ICHD-3 overuse cutoffs. Tracking exact dates still helps spot creeping frequency early.',
+          descWatch: 'You are within 1–3 days of a clinical overuse threshold. Neurologists typically review preventive options before acute pill days cross 10 days/month.',
+          descHighRecent: 'Your current monthly count exceeds at least one ICHD-3 threshold. Because it has lasted under 3 months, discussing preventive care with your doctor now can help avoid entrenched rebound headaches.',
+          descHighOver3: 'Your reported pattern meets ICHD-3 Section 8.2 frequency and ≥3-month duration thresholds for Medication-Overuse Headache (MOH). Bring a 30–90 day log to a neurologist or headache specialist to discuss a safe preventive plan.',
+          bulletHeadroom: function (n) { return 'Estimated buffer before the strictest 10-day rule: ' + n + ' day(s)/month.'; },
+          bulletTriptanHigh: function (d) { return 'Triptans (' + d + ' d/mo) reached the ICHD-3 ≥10 days/month cutoff (Section 8.2.2).'; },
+          bulletComboHigh: function (d) { return 'Combination / caffeine / opioid analgesics (' + d + ' d/mo) reached the ≥10 days/month cutoff (Section 8.2.5).'; },
+          bulletSimpleHigh: function (d) { return 'Simple NSAIDs / acetaminophen (' + d + ' d/mo) reached the ≥15 days/month cutoff (Section 8.2.3).'; },
+          bulletMultiHigh: function (d) { return 'Combined acute-medication days across multiple classes (' + d + ' d/mo) reached the ≥10 days/month multi-class cutoff (Section 8.2.6).'; },
+          bulletPreventive: 'Ask your neurologist whether preventive therapy (or acute options with lower MOH risk such as CGRP gepants) fits your migraine profile.',
+          bulletTrack: 'Bring an exact 1-page monthly log (migraine days + acute med days + 2h relief) — QuietHead tracks this automatically 100% offline.',
+          copyBtn: 'Copy Doctor Summary',
+          copiedBtn: 'Copied ✓',
+          pdfCta: 'Free 1-Page Printable Doctor PDF',
+          appDemo: 'Try QuietHead Free Web Demo →',
+          appStore: 'Track Automatically on iPhone →',
+          faqHeading: 'Quick Clinical Reference (ICHD-3 MOH FAQ)',
+          faqs: [
+            ['How many days per month can I take triptans?', 'ICHD-3 Section 8.2.2 sets the triptan-overuse cutoff at ≥10 days/month for >3 months. Many specialists aim for ≤8 days/month to preserve margin.'],
+            ['Why are simple NSAIDs 15 days while combination meds are 10 days?', 'Single-ingredient ibuprofen, naproxen, or acetaminophen carry a ≥15 days/month threshold (8.2.3), whereas caffeine-containing or multi-ingredient analgesics carry a stricter ≥10 days/month threshold (8.2.5).'],
+            ['What if I switch between ibuprofen and triptans in the same month?', 'Under ICHD-3 8.2.6, using multiple acute classes across ≥10 total days/month combined still meets the overuse threshold even if each individual drug stays under its separate limit.'],
+            ['Do CGRP gepants (Nurtec / Ubrelvy) cause MOH?', 'Current clinical evidence indicates acute CGRP gepants generally do not trigger classic MOH like triptans or combination painkillers, though overall monthly migraine days should still be reviewed with your doctor.'],
+          ],
+          disclaimer: 'Educational reference only (based on ICHD-3 Section 8.2 public criteria). Not a medical diagnosis or treatment plan. Never abruptly stop prescribed medications without consulting your physician or neurologist.',
+          nav: ['← QuietHead Home', '48h Pressure Checker', 'Free Doctor PDF', '30s Visit Prep', '30-City Forecasts'],
+        },
+        ja: {
+          docTitle: '薬物乱用頭痛（MOH）月間服薬日数チェッカー（ICHD-3準拠・無料）— QuietHead',
+          badge: '完全ブラウザ完結 ・ ICHD-3 国際基準参考 ・ 登録不要',
+          title: '薬物乱用頭痛（MOH）月間服薬日数計算ツール',
+          lead: '頓服薬の種類ごとに「今月何日飲んだか」を入れるだけで、国際頭痛分類（ICHD-3）の飲み過ぎ目安（月10日 / 月15日）を15秒で確認できます。入力内容は一切外部送信されません。',
+          dayUnit: '日/月',
+          meds: [
+            {
+              key: 'triptan',
+              title: '1. トリプタン系（処方薬）',
+              examples: '例：スマトリプタン（イミグラン）、ゾルミトリプタン、エレトリプタン（レルパックス）、リザトリプタン（マクサルト）、ナラトリプタン',
+              limit: 10,
+              limitTag: 'ICHD-3 目安：月10日以上',
+            },
+            {
+              key: 'combo',
+              title: '2. 複合鎮痛薬・カフェイン配合市販薬・エルゴタミン等',
+              examples: '例：イブクイックDX、バファリンプレミアム、ノーシン、セデス・ハイ、カフェイン配合の市販鎮痛薬',
+              limit: 10,
+              limitTag: 'ICHD-3 目安：月10日以上',
+            },
+            {
+              key: 'simple',
+              title: '3. 単剤鎮痛薬（NSAIDs・アセトアミノフェン単剤）',
+              examples: '例：ロキソニンS（単剤）、カロナール、タイレノール、イブプロフェン単剤、アスピリン単剤',
+              limit: 15,
+              limitTag: 'ICHD-3 目安：月15日以上',
+            },
+          ],
+          totalTitle: '4. 今月の「頓服薬を飲んだ合計日数」（重複日を除く）',
+          totalDesc: '同じ日に2種類飲んだ場合は「1日」と数えます。複数クラスを併用して合計 月10日以上 になると、ICHD-3 8.2.6 の多剤併用基準に該当します。',
+          totalLimitTag: '併用時の目安：合計 月10日以上',
+          durTitle: '5. この服薬ペースはどのくらい続いていますか？',
+          durDesc: 'ICHD-3 の診断基準では「3ヶ月以上」続くことが条件です（3ヶ月未満なら早めの予防対策タイミングです）。',
+          durOpts: [
+            ['under3', '3ヶ月未満（最近の増加）'],
+            ['over3', '3ヶ月以上続いている'],
+          ],
+          kpiLabels: ['今月の服薬日数', '最も厳しい基準比', '月10日までの余裕'],
+          statusLow: 'ICHD-3 の一般的な目安内です',
+          statusWatch: '飲み過ぎ警戒ゾーンに接近中',
+          statusHighRecent: '月間目安を超過（3ヶ月未満・早期警戒）',
+          statusHighOver3: 'ICHD-3 薬物乱用頭痛（MOH）基準に該当の目安（3ヶ月以上）',
+          descLow: '現在の服薬日数は ICHD-3 の過量服薬基準未満です。低気圧シーズンに気づかず増えやすいため、日付の記録を続けておくと安心です。',
+          descWatch: '月10日（または単剤15日）のラインまであと数日です。頭痛外来では月10日を超える前に予防薬の検討を提案されることが多くなります。',
+          descHighRecent: '今月の服薬日数が ICHD-3 の目安を超えています。まだ3ヶ月未満の段階なので、今のうちに頭痛外来で予防療法や頓服の見直しを相談すると慢性化を防ぎやすくなります。',
+          descHighOver3: '入力されたパターンは、国際頭痛分類（ICHD-3 8.2）の「薬剤の使用過多による頭痛（MOH）」の日数および3ヶ月以上の期間基準に該当します。1〜3ヶ月分の記録を持って頭痛外来・神経内科へご相談ください。',
+          bulletHeadroom: function (n) { return '月10日ラインまでの目安余白：あと ' + n + ' 日/月。'; },
+          bulletTriptanHigh: function (d) { return 'トリプタン系（月 ' + d + ' 日）が ICHD-3 の月10日以上基準に達しています。'; },
+          bulletComboHigh: function (d) { return '複合鎮痛薬・カフェイン配合薬（月 ' + d + ' 日）が月10日以上基準に達しています。'; },
+          bulletSimpleHigh: function (d) { return '単剤鎮痛薬（月 ' + d + ' 日）が月15日以上基準に達しています。'; },
+          bulletMultiHigh: function (d) { return '複数クラス併用での合計服薬日数（月 ' + d + ' 日）が月10日以上基準に達しています。'; },
+          bulletPreventive: '診察では「月間頭痛日数（MMD）」と「頓服の種類別日数」を一緒に伝えると、予防薬（CGRP関連薬や内服予防薬など）の相談が非常にスムーズです。',
+          bulletTrack: 'QuietHead なら発作時に極暗2秒記録するだけで、月10日MOH警戒アラートと通院用A4 1枚PDFを完全オフラインで自動作成できます。',
+          copyBtn: '診察用メモをコピー',
+          copiedBtn: 'コピーしました ✓',
+          pdfCta: '無料A4 1枚・通院記録PDF',
+          appDemo: 'インストール不要でWeb体験 →',
+          appStore: 'iPhone で自動記録を始める →',
+          faqHeading: '頭痛外来でよく聞かれる質問（ICHD-3 FAQ）',
+          faqs: [
+            ['ロキソニンやカロナールは月何日まで大丈夫ですか？', '単剤の鎮痛薬（ロキソニン単剤・カロナール等）の ICHD-3 基準は「月15日以上」ですが、カフェイン入りの市販複合薬やトリプタンと併用する場合は「合計 月10日以上」とより厳しくなります。'],
+            ['イブクイックDXやバファリンプレミアムが月10日基準なのはなぜ？', '無水カフェインやアリルイソプロピルアセチル尿素など複数成分が配合された「複合鎮痛薬」に分類され、単剤より薬物乱用頭痛（MOH）を起こしやすいため ICHD-3 では月10日以上が目安とされています。'],
+            ['トリプタンと市販薬を交互に飲んで合計10日以上になった場合は？', 'それぞれ単体では基準未満でも、複数クラスを合わせて「合計 月10日以上」を3ヶ月以上続けると多剤併用による MOH 基準（ICHD-3 8.2.6）に該当します。'],
+            ['自己判断で今すぐ薬を完全にやめた方がいいですか？', 'いいえ。自己判断での急な断薬は強い離脱頭痛を招くことがあるため、必ず頭痛外来・神経内科の医師と相談しながら安全な計画を立ててください。'],
+          ],
+          disclaimer: '※本ツールは国際頭痛分類（ICHD-3 第8.2節）の公開基準に基づくセルフチェック参考用であり、医療機器・医学的診断ではありません。服薬の中止・変更は必ず医師にご相談ください。',
+          nav: ['← QuietHead トップ', '48時間低気圧チェッカー', '無料・医師提出用PDF', '30秒通院チェック', '主要30都市の気圧予報'],
+        },
+        de: {
+          docTitle: 'MÜK-Rechner (ICHD-3): Triptan- & Schmerzmittel-Tage pro Monat — QuietHead',
+          badge: '100 % LOKAL · ICHD-3 ABSCHNITT 8.2 · OHNE KONTO',
+          title: 'MÜK-Rechner: Schmerzmittel- & Triptan-Tage pro Monat',
+          lead: 'Prüfe in 15 Sekunden deine monatlichen Akutmedikamenten-Tage anhand der internationalen ICHD-3-Grenzen für Medikamentenübergebrauchskopfschmerz (MÜK). Alle Eingaben bleiben im Browser.',
+          dayUnit: 'T/Mon',
+          meds: [
+            {
+              key: 'triptan',
+              title: '1. Triptane',
+              examples: 'z. B. Sumatriptan, Rizatriptan, Naratriptan, Zolmitriptan, Eletriptan',
+              limit: 10,
+              limitTag: 'ICHD-3 Grenze: ≥10 T/Mon',
+            },
+            {
+              key: 'combo',
+              title: '2. Kombinationspräparate / Koffein / Opioide',
+              examples: 'z. B. Thomapyrin, Kombi-Schmerzmittel mit Koffein, Opioide, Mutterkornalkaloide',
+              limit: 10,
+              limitTag: 'ICHD-3 Grenze: ≥10 T/Mon',
+            },
+            {
+              key: 'simple',
+              title: '3. Einzel-Schmerzmittel (NSAR / Paracetamol)',
+              examples: 'z. B. Ibuprofen, Naproxen, ASS, Paracetamol als Monopräparat',
+              limit: 15,
+              limitTag: 'ICHD-3 Grenze: ≥15 T/Mon',
+            },
+          ],
+          totalTitle: '4. Gesamtzahl der Einnahmetage im Monat (ohne Doppelzählung)',
+          totalDesc: 'Zwei Wirkstoffe am selben Tag zählen als 1 Tag. Bei Kombination mehrerer Klassen gilt bereits ab ≥10 Tagen/Monat die MÜK-Grenze (ICHD-3 8.2.6).',
+          totalLimitTag: 'Kombi-Grenze: ≥10 T/Mon',
+          durTitle: '5. Wie lange besteht diese Häufigkeit bereits?',
+          durDesc: 'Für die klinische ICHD-3-Definition sind >3 Monate erforderlich (darunter liegt das ideale Frühwarn-Fenster).',
+          durOpts: [
+            ['under3', 'Unter 3 Monate (aktuelle Phase)'],
+            ['over3', '3 Monate oder länger'],
+          ],
+          kpiLabels: ['Einnahmetage/Monat', 'Höchste Auslastung', 'Puffer bis 10-Tage-Regel'],
+          statusLow: 'Unterhalb der typischen ICHD-3-Grenzen',
+          statusWatch: 'Nahe an der MÜK-Warngrenze',
+          statusHighRecent: 'Monatsgrenze überschritten (< 3 Monate · Frühwarnung)',
+          statusHighOver3: 'ICHD-3 MÜK-Risikoschwelle erreicht (≥ 3 Monate)',
+          descLow: 'Deine eingegebenen Einnahmetage liegen unter den gängigen ICHD-3-Schwellen. Ein sauberes Tagebuch hilft, schleichende Anstiege rechtzeitig zu bemerken.',
+          descWatch: 'Du bist nur noch wenige Tage von einer MÜK-Grenze entfernt. Neurologinnen und Neurologen prüfen in diesem Bereich oft eine gezielte Prophylaxe.',
+          descHighRecent: 'Mindestens eine ICHD-3-Monatsgrenze ist überschritten. Da dies unter 3 Monate besteht, ist jetzt der beste Zeitpunkt, mit deiner Ärztin/deinem Arzt über Prophylaxe zu sprechen.',
+          descHighOver3: 'Deine Angaben erreichen sowohl die Einnahmetage als auch die Dauer (≥3 Monate) nach ICHD-3 Abschnitt 8.2 für MÜK. Bitte nimm eine 1-Seiten-Übersicht mit in die Neurologie oder Schmerztherapie.',
+          bulletHeadroom: function (n) { return 'Verbleibender Puffer bis zur strengen 10-Tage-Regel: ' + n + ' Tag(e)/Monat.'; },
+          bulletTriptanHigh: function (d) { return 'Triptane (' + d + ' Tage/Monat) erreichen die ICHD-3-Grenze von ≥10 Tagen (8.2.2).'; },
+          bulletComboHigh: function (d) { return 'Kombinations-/Koffein-Präparate (' + d + ' Tage/Monat) erreichen ≥10 Tage (8.2.5).'; },
+          bulletSimpleHigh: function (d) { return 'Einzel-NSAR/Paracetamol (' + d + ' Tage/Monat) erreichen ≥15 Tage (8.2.3).'; },
+          bulletMultiHigh: function (d) { return 'Gesamte Akut-Einnahmetage über mehrere Klassen (' + d + ' Tage/Monat) erreichen ≥10 Tage (8.2.6).'; },
+          bulletPreventive: 'Sprich in der Praxis gezielt über Migräne-Prophylaxe sowie die 10-20-Regel (max. 10 Schmerzmitteltage, mind. 20 schmerzmittelfreie Tage).',
+          bulletTrack: 'QuietHead zählt deine monatlichen Akuttage automatisch 100 % lokal auf dem iPhone und erstellt ein 1-Seiten-A4-PDF für den Neurologen.',
+          copyBtn: 'Arzt-Zusammenfassung kopieren',
+          copiedBtn: 'Kopiert ✓',
+          pdfCta: 'Kostenloses A4-Arzt-PDF',
+          appDemo: 'Web-Demo ohne Installation testen →',
+          appStore: 'Automatisch auf iPhone tracken →',
+          faqHeading: 'Häufige Fragen zur 10-20-Regel & MÜK (ICHD-3)',
+          faqs: [
+            ['Wie oft darf man Triptane pro Monat einnehmen?', 'Nach ICHD-3 (8.2.2) liegt die Übergebrauchsgrenze für Triptane bei ≥10 Tagen pro Monat über mehr als 3 Monate.'],
+            ['Warum gilt für Ibuprofen 15 Tage, für Thomapyrin aber 10 Tage?', 'Monopräparate wie Ibuprofen oder Paracetamol haben eine Grenze von ≥15 Tagen/Monat (8.2.3); Kombinationspräparate mit Koffein gelten bereits ab ≥10 Tagen/Monat als Risiko (8.2.5).'],
+            ['Was gilt beim Wechsel zwischen Triptanen und Ibuprofen?', 'Werden mehrere Klassen im selben Monat kombiniert, greift laut ICHD-3 (8.2.6) die strengere Gesamtgrenze von ≥10 Einnahmetagen pro Monat.'],
+            ['Sollte ich meine Medikamente sofort absetzen?', 'Nein – bitte ändere oder beende verordnete Therapien niemals abrupt ohne ärztliche Rücksprache.'],
+          ],
+          disclaimer: 'Nur zu Informationszwecken (basierend auf ICHD-3 Abschnitt 8.2), kein Medizinprodukt und keine ärztliche Diagnose. Bitte Medikamente nicht eigenmächtig absetzen.',
+          nav: ['← QuietHead Startseite', '48h-Luftdruck-Check', 'Gratis A4-Arzt-PDF', '30-Sek.-Arzt-Check', '30-Städte-Prognosen'],
+        },
+        'zh-TW': {
+          docTitle: '止痛藥過量（MOH）每月用藥天數計算機（ICHD-3 標準・免費）— 靜緩 QuietHead',
+          badge: '100% 純瀏覽器計算 ・ 參考 ICHD-3 國際標準 ・ 免註冊',
+          title: '藥物過度使用性頭痛（MOH）每月服藥天數計算機',
+          lead: '輸入本月各類急性止痛藥的實際服藥天數，15 秒對照國際頭痛分類（ICHD-3）月 10 天 / 月 15 天警戒門檻。資料完全留在瀏覽器內，絕不上傳。',
+          dayUnit: '天/月',
+          meds: [
+            {
+              key: 'triptan',
+              title: '1. 翠普登類（Triptans 偏頭痛特效藥）',
+              examples: '例：Sumatriptan（英明格 Imigran）、Rizatriptan、Eletriptan（羅莎痛 Relpax）等',
+              limit: 10,
+              limitTag: 'ICHD-3 門檻：≥10 天/月',
+            },
+            {
+              key: 'combo',
+              title: '2. 複方止痛藥・含咖啡因止痛藥・鴉片類/麥角胺',
+              examples: '例：EVE Quick DX、含咖啡因加強錠、複方感冒止痛藥、麥角胺類（Cafergot）',
+              limit: 10,
+              limitTag: 'ICHD-3 門檻：≥10 天/月',
+            },
+            {
+              key: 'simple',
+              title: '3. 單方止痛藥（NSAIDs 消炎止痛 / 乙醯胺酚單方）',
+              examples: '例：單方布洛芬（Ibuprofen）、拿百疼（Naproxen）、普拿疼單方、阿斯匹靈單方',
+              limit: 15,
+              limitTag: 'ICHD-3 門檻：≥15 天/月',
+            },
+          ],
+          totalTitle: '4. 本月「有吃急性止痛藥的總天數」（同日混吃只算 1 天）',
+          totalDesc: '同一天吃兩種藥只算 1 天。若混合服用 2 類以上且合計 ≥10 天/月，即觸發 ICHD-3 8.2.6 多類合併門檻。',
+          totalLimitTag: '合併用藥門檻：≥10 天/月',
+          durTitle: '5. 這樣的每月服藥頻率大約持續多久了？',
+          durDesc: 'ICHD-3 臨床標準須持續超過 3 個月（未滿 3 個月則是最佳提前預防介入期）。',
+          durOpts: [
+            ['under3', '未滿 3 個月（近期偏高）'],
+            ['over3', '已持續 3 個月以上'],
+          ],
+          kpiLabels: ['本月服藥總天數', '最嚴格類別佔比', '距月 10 天餘裕'],
+          statusLow: '目前位於 ICHD-3 一般安全區間內',
+          statusWatch: '接近 MOH 過度用藥警戒區',
+          statusHighRecent: '超過單月門檻（未滿 3 個月・早期警示）',
+          statusHighOver3: '達 ICHD-3 MOH 風險門檻（持續 ≥3 個月）',
+          descLow: '你輸入的每月止痛藥天數目前低於 ICHD-3 過度使用門檻；持續記錄實際發作與吃藥日，有助避免變天季不知不覺越吃越多。',
+          descWatch: '距離月 10 天（或單方 15 天）門檻只差 1–3 天。神經內科醫師通常會在跨越前就協助評估預防性用藥。',
+          descHighRecent: '本月天數已超過至少一項 ICHD-3 門檻，但尚未滿 3 個月——現在就帶紀錄回診討論預防策略，最能避免演變成反彈性慢性頭痛。',
+          descHighOver3: '你的輸入符合 ICHD-3 第 8.2 節「藥物過度使用性頭痛（MOH）」的天數與 ≥3 個月期間參考門檻。建議帶著 1–3 個月清晰紀錄與神經內科醫師討論安全調整方案。',
+          bulletHeadroom: function (n) { return '距離最嚴格月 10 天標準尚有餘裕：' + n + ' 天/月。'; },
+          bulletTriptanHigh: function (d) { return '翠普登類（' + d + ' 天/月）已達 ICHD-3 ≥10 天/月門檻（8.2.2）。'; },
+          bulletComboHigh: function (d) { return '複方/含咖啡因止痛藥（' + d + ' 天/月）已達 ≥10 天/月門檻（8.2.5）。'; },
+          bulletSimpleHigh: function (d) { return '單方止痛藥（' + d + ' 天/月）已達 ≥15 天/月門檻（8.2.3）。'; },
+          bulletMultiHigh: function (d) { return '跨類別合併服藥總天數（' + d + ' 天/月）已達 ≥10 天/月門檻（8.2.6）。'; },
+          bulletPreventive: '看診時建議一併提供「每月偏頭痛天數（MMD）」與「各藥物 2 小時緩解率」，醫師能更快幫你評估預防療法。',
+          bulletTrack: '「靜緩 QuietHead」在 iPhone 上 100% 本機自動統計月服藥天數與 ≥10 天 MOH 警戒，並一鍵匯出神經科單頁 A4 PDF。',
+          copyBtn: '複製就診摘要',
+          copiedBtn: '已複製 ✓',
+          pdfCta: '免費列印單頁醫師 PDF',
+          appDemo: '免安裝體驗 Web 版 →',
+          appStore: '下載 iPhone 版自動統計 →',
+          faqHeading: '神經科看診常見問答（ICHD-3 MOH）',
+          faqs: [
+            ['為什麼單方止痛藥是 15 天，複方/含咖啡因卻是 10 天？', '依 ICHD-3 臨床標準，單一成分布洛芬或乙醯胺酚的門檻為 ≥15 天/月（8.2.3），但含咖啡因或複方加強錠較容易引發反彈頭痛，門檻收緊為 ≥10 天/月（8.2.5）。'],
+            ['單方消炎藥跟偏頭痛特效藥（翠普登）混著吃怎麼算？', '依 ICHD-3 8.2.6，只要當月混合使用兩類以上急性藥物且總天數 ≥10 天/月並持續 3 個月以上，即便單一藥沒超標，依然達到 MOH 風險門檻。'],
+            ['新型 CGRP 口服急性藥（Gepants）也會造成 MOH 嗎？', '目前臨床研究顯示新一代 CGRP 受體拮抗劑較不容易引起傳統藥物過度使用性頭痛，但每月整體發作頻率仍應與神經內科醫師定期檢視。'],
+            ['發現超標可以直接自行完全停藥嗎？', '請勿自行突然停用處方藥物，以免誘發劇烈反彈頭痛；務必帶著紀錄與醫師討論安全的減藥或預防用藥銜接計畫。'],
+          ],
+          disclaimer: '※本工具僅依國際頭痛分類（ICHD-3 第 8.2 節）公開標準提供衛教參考，非醫療器材亦不構成診斷。切勿未經醫師指示自行停藥。',
+          nav: ['← 靜緩 QuietHead 首頁', '48h 氣壓驟降查詢', '免費醫師單頁 PDF', '30 秒看診準備自測', '全球 30 城氣壓預報'],
+        },
+      };
+
+      var state = { triptan: 3, combo: 2, simple: 3, total: 6, dur: 'under3' };
+      var liveStoreUrl = '';
+
+      function detectLang() {
+        var qs = new URLSearchParams(window.location.search).get('lang');
+        if (qs && COPY[qs]) return qs;
+        var nav = (navigator.language || 'en').toLowerCase();
+        if (nav.indexOf('ja') === 0) return 'ja';
+        if (nav.indexOf('de') === 0) return 'de';
+        if (nav.indexOf('zh') === 0) return 'zh-TW';
+        return 'en';
+      }
+
+      var activeLang = detectLang();
+
+      function clampTotal() {
+        var minT = Math.max(state.triptan, state.combo, state.simple);
+        var maxT = Math.min(31, state.triptan + state.combo + state.simple);
+        if (state.total < minT) state.total = minT;
+        if (state.total > maxT) state.total = maxT;
+        return { minT: minT, maxT: maxT };
+      }
+
+      function barColor(ratio) {
+        if (ratio >= 1) return '#C46C66';
+        if (ratio >= 0.7) return '#D9A05B';
+        return '#7CA88A';
+      }
+
+      function evalRisk(c) {
+        var bounds = clampTotal();
+        var usedClasses = (state.triptan > 0 ? 1 : 0) + (state.combo > 0 ? 1 : 0) + (state.simple > 0 ? 1 : 0);
+        var triptanHigh = state.triptan >= 10;
+        var comboHigh = state.combo >= 10;
+        var simpleHigh = state.simple >= 15;
+        var multiHigh = usedClasses >= 2 && state.total >= 10;
+        var anyHigh = triptanHigh || comboHigh || simpleHigh || multiHigh;
+
+        var ratios = [
+          state.triptan / 10,
+          state.combo / 10,
+          state.simple / 15,
+          usedClasses >= 2 ? state.total / 10 : state.total / 15,
+        ];
+        var maxRatio = Math.max.apply(null, ratios);
+        var strictLimit = (state.triptan > 0 || state.combo > 0 || usedClasses >= 2) ? 10 : 15;
+        var headroom = Math.max(0, strictLimit - state.total);
+
+        var level = 'ok';
+        if (anyHigh) level = state.dur === 'over3' ? 'high3' : 'high1';
+        else if (maxRatio >= 0.7) level = 'warn';
+
+        var bullets = [];
+        if (triptanHigh) bullets.push(c.bulletTriptanHigh(state.triptan));
+        if (comboHigh) bullets.push(c.bulletComboHigh(state.combo));
+        if (simpleHigh) bullets.push(c.bulletSimpleHigh(state.simple));
+        if (multiHigh) bullets.push(c.bulletMultiHigh(state.total));
+        if (!anyHigh) bullets.push(c.bulletHeadroom(headroom));
+        bullets.push(c.bulletPreventive);
+        bullets.push(c.bulletTrack);
+
+        return {
+          bounds: bounds,
+          usedClasses: usedClasses,
+          strictLimit: strictLimit,
+          maxRatio: maxRatio,
+          headroom: headroom,
+          level: level,
+          bullets: bullets,
+        };
+      }
+
+      function render() {
+        var c = COPY[activeLang] || COPY.en;
+        var q = '?lang=' + encodeURIComponent(activeLang);
+        document.documentElement.lang = activeLang;
+        document.title = c.docTitle;
+
+        document.getElementById('brandLink').href = './' + q;
+        document.getElementById('badgeEl').textContent = c.badge;
+        document.getElementById('titleEl').textContent = c.title;
+        document.getElementById('leadEl').textContent = c.lead;
+
+        var medWrap = document.getElementById('medCardsWrap');
+        medWrap.innerHTML = '';
+        c.meds.forEach(function (m) {
+          var val = state[m.key];
+          var ratio = val / m.limit;
+          var card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML =
+            '<div class="med-head"><div><p class="med-title">' + m.title + '</p><p class="med-examples">' + m.examples + '</p></div>' +
+            '<span class="limit-tag">' + m.limitTag + '</span></div>' +
+            '<div class="ctrl-row">' +
+            '<button type="button" class="step-btn" data-act="minus" data-key="' + m.key + '">−</button>' +
+            '<input type="range" min="0" max="31" value="' + val + '" data-key="' + m.key + '" />' +
+            '<button type="button" class="step-btn" data-act="plus" data-key="' + m.key + '">+</button>' +
+            '<span class="day-val">' + val + ' ' + c.dayUnit + '</span>' +
+            '</div>' +
+            '<div class="bar-track"><div class="bar-fill" style="width:' + Math.min(100, Math.round(ratio * 100)) + '%;background:' + barColor(ratio) + '"></div></div>';
+          medWrap.appendChild(card);
+        });
+
+        medWrap.querySelectorAll('input[type="range"]').forEach(function (inp) {
+          inp.addEventListener('input', function () {
+            var k = inp.getAttribute('data-key');
+            var prevSum = Math.min(31, state.triptan + state.combo + state.simple);
+            state[k] = Number(inp.value) || 0;
+            if (state.total === prevSum || state.total < state[k]) {
+              state.total = Math.min(31, Math.max(state.triptan, state.combo, state.simple, Math.round((state.triptan + state.combo + state.simple) * 0.85)));
+            }
+            render();
+          });
+        });
+        medWrap.querySelectorAll('.step-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var k = btn.getAttribute('data-key');
+            var delta = btn.getAttribute('data-act') === 'plus' ? 1 : -1;
+            state[k] = Math.max(0, Math.min(31, state[k] + delta));
+            render();
+          });
+        });
+
+        var r = evalRisk(c);
+        document.getElementById('totalTitleEl').textContent = c.totalTitle;
+        document.getElementById('totalDescEl').textContent = c.totalDesc;
+        document.getElementById('totalLimitEl').textContent = c.totalLimitTag;
+        var tSlider = document.getElementById('totalSlider');
+        tSlider.min = String(r.bounds.minT);
+        tSlider.max = String(Math.max(r.bounds.minT, r.bounds.maxT));
+        tSlider.value = String(state.total);
+        document.getElementById('totalValEl').textContent = state.total + ' ' + c.dayUnit;
+        var tRatio = state.total / r.strictLimit;
+        var tBar = document.getElementById('totalBar');
+        tBar.style.width = Math.min(100, Math.round(tRatio * 100)) + '%';
+        tBar.style.background = barColor(tRatio);
+
+        document.getElementById('durTitleEl').textContent = c.durTitle;
+        document.getElementById('durDescEl').textContent = c.durDesc;
+        var durWrap = document.getElementById('durOptsWrap');
+        durWrap.innerHTML = '';
+        c.durOpts.forEach(function (pair) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'opt-btn' + (state.dur === pair[0] ? ' selected' : '');
+          b.textContent = pair[1];
+          b.addEventListener('click', function () {
+            state.dur = pair[0];
+            render();
+          });
+          durWrap.appendChild(b);
+        });
+
+        var pill = document.getElementById('statusPillEl');
+        var rTitle = document.getElementById('resultTitleEl');
+        var rDesc = document.getElementById('resultDescEl');
+        if (r.level === 'high3') {
+          pill.className = 'status-pill status-high';
+          pill.textContent = 'ICHD-3 ≥3M';
+          rTitle.textContent = c.statusHighOver3;
+          rDesc.textContent = c.descHighOver3;
+        } else if (r.level === 'high1') {
+          pill.className = 'status-pill status-high';
+          pill.textContent = 'ICHD-3 WATCH';
+          rTitle.textContent = c.statusHighRecent;
+          rDesc.textContent = c.descHighRecent;
+        } else if (r.level === 'warn') {
+          pill.className = 'status-pill status-warn';
+          pill.textContent = 'WATCH';
+          rTitle.textContent = c.statusWatch;
+          rDesc.textContent = c.descWatch;
+        } else {
+          pill.className = 'status-pill status-ok';
+          pill.textContent = 'OK';
+          rTitle.textContent = c.statusLow;
+          rDesc.textContent = c.descLow;
+        }
+
+        var kpiGrid = document.getElementById('kpiGridEl');
+        kpiGrid.innerHTML = '';
+        var kpis = [
+          [c.kpiLabels[0], state.total + ' ' + c.dayUnit],
+          [c.kpiLabels[1], Math.round(r.maxRatio * 100) + '%'],
+          [c.kpiLabels[2], r.headroom + ' ' + c.dayUnit],
+        ];
+        kpis.forEach(function (pair) {
+          var d = document.createElement('div');
+          d.className = 'kpi';
+          d.innerHTML = '<div class="kpi-lbl">' + pair[0] + '</div><div class="kpi-num">' + pair[1] + '</div>';
+          kpiGrid.appendChild(d);
+        });
+
+        var ul = document.getElementById('bulletsEl');
+        ul.innerHTML = '';
+        r.bullets.forEach(function (text) {
+          var li = document.createElement('li');
+          li.textContent = text;
+          ul.appendChild(li);
+        });
+
+        document.getElementById('copyBtn').textContent = c.copyBtn;
+        var pdfEl = document.getElementById('pdfCtaEl');
+        pdfEl.textContent = c.pdfCta;
+        pdfEl.href = './pdf-template.html' + q;
+
+        var appEl = document.getElementById('appCtaEl');
+        appEl.textContent = liveStoreUrl ? c.appStore : c.appDemo;
+        appEl.href = liveStoreUrl || ('./app/' + q);
+        if (liveStoreUrl) { appEl.target = '_blank'; appEl.rel = 'noopener'; }
+
+        document.getElementById('faqHeadingEl').textContent = c.faqHeading;
+        var faqWrap = document.getElementById('faqListEl');
+        faqWrap.innerHTML = '';
+        c.faqs.forEach(function (pair) {
+          var item = document.createElement('div');
+          item.className = 'faq-item';
+          item.innerHTML = '<p class="faq-q">' + pair[0] + '</p><p class="faq-a">' + pair[1] + '</p>';
+          faqWrap.appendChild(item);
+        });
+
+        document.getElementById('disclaimerEl').textContent = c.disclaimer;
+        document.getElementById('navHome').textContent = c.nav[0];
+        document.getElementById('navHome').href = './' + q;
+        document.getElementById('navPressure').textContent = c.nav[1];
+        document.getElementById('navPressure').href = './pressure.html' + q;
+        document.getElementById('navPdf').textContent = c.nav[2];
+        document.getElementById('navPdf').href = './pdf-template.html' + q;
+        document.getElementById('navCheck').textContent = c.nav[3];
+        document.getElementById('navCheck').href = './check.html' + q;
+        document.getElementById('navCities').textContent = c.nav[4];
+
+        document.querySelectorAll('.lang-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-lang') === activeLang);
+        });
+      }
+
+      document.getElementById('totalSlider').addEventListener('input', function (e) {
+        state.total = Number(e.target.value) || 0;
+        render();
+      });
+      document.getElementById('totalMinus').addEventListener('click', function () {
+        state.total = Math.max(0, state.total - 1);
+        render();
+      });
+      document.getElementById('totalPlus').addEventListener('click', function () {
+        state.total = Math.min(31, state.total + 1);
+        render();
+      });
+
+      document.querySelectorAll('.lang-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          activeLang = b.getAttribute('data-lang') || 'en';
+          render();
+        });
+      });
+
+      document.getElementById('copyBtn').addEventListener('click', function () {
+        var c = COPY[activeLang] || COPY.en;
+        var r = evalRisk(c);
+        var statusTxt =
+          r.level === 'high3' ? c.statusHighOver3
+          : r.level === 'high1' ? c.statusHighRecent
+          : r.level === 'warn' ? c.statusWatch
+          : c.statusLow;
+        var lines = [
+          c.title,
+          'Status: ' + statusTxt,
+          '- ' + c.meds[0].title + ': ' + state.triptan + ' ' + c.dayUnit,
+          '- ' + c.meds[1].title + ': ' + state.combo + ' ' + c.dayUnit,
+          '- ' + c.meds[2].title + ': ' + state.simple + ' ' + c.dayUnit,
+          '- ' + c.totalTitle + ': ' + state.total + ' ' + c.dayUnit,
+          '',
+          'QuietHead: https://wenfufucheng.github.io/quiethead-site/moh-calculator.html',
+        ];
+        var btn = document.getElementById('copyBtn');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lines.join('\n')).then(function () {
+            btn.textContent = c.copiedBtn;
+            setTimeout(function () { btn.textContent = c.copyBtn; }, 1800);
+          }).catch(function () {});
+        }
+      });
+
+      render();
+
+      function withCampaign(rawUrl, ct) {
+        try {
+          var u = new URL(rawUrl);
+          if (u.searchParams.has('pt') || u.searchParams.has('ct')) {
+            u.searchParams.set('ct', ct);
+            if (!u.searchParams.has('mt')) u.searchParams.set('mt', '8');
+            return u.toString();
+          }
+          return rawUrl;
+        } catch (e) {
+          return rawUrl;
+        }
+      }
+
+      fetch('./version.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && typeof data.iosStoreUrl === 'string' && data.iosStoreUrl.indexOf('https://apps.apple.com/') === 0) {
+            liveStoreUrl = withCampaign(data.iosStoreUrl, 'web_moh');
+            render();
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>

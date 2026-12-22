@@ -479,6 +479,7 @@
       <a id="navPressure" href="./pressure.html">48h Pressure Drop Checker</a>
       <a id="navPdf" href="./pdf-template.html">Printable Doctor PDF</a>
       <a id="navCheck" href="./check.html">Free Visit Prep &amp; MOH Check</a>
+      <a id="navMoh" href="./moh-calculator.html">MOH Meds Calculator</a>
       <a id="navCompare" href="./migraine-buddy-alternative.html">Compare Apps</a>
       <a id="navCompareWx" href="./weatherx-alternative.html">WeatherX Alternative</a>
       <a id="navPrivacy" href="./privacy.html">Privacy Policy</a>
@@ -916,6 +917,17 @@
         document.getElementById('navPdf').href = './pdf-template.html' + q;
         document.getElementById('privacyCta').href = './privacy.html' + qBase;
         document.getElementById('navCheck').href = './check.html' + qBase;
+        var mohNav = document.getElementById('navMoh');
+        if (mohNav) {
+          mohNav.href = './moh-calculator.html' + qBase;
+          mohNav.textContent =
+            lang === 'ja' ? 'MOH服薬日数計算'
+            : lang === 'de' ? 'MÜK-Rechner'
+            : lang === 'zh-TW' ? 'MOH 止痛藥計算機'
+            : lang === 'fr' ? 'Calculateur MOH (EN)'
+            : lang === 'ko' ? 'MOH 복약 계산기 (EN)'
+            : 'MOH Meds Calculator';
+        }
         document.getElementById('navCompare').href =
           (lang === 'ja' || lang === 'zh-TW' ? './zutool-alternative.html' : './migraine-buddy-alternative.html') + qBase;
         var wxNav = document.getElementById('navCompareWx');

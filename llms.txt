@@ -29,6 +29,7 @@
 - **Daily 48h Migraine Pressure Forecasts (30 Global Cities — JP/US/CA/AU/UK/DE/FR/KR/TW-HK)**: https://wenfufucheng.github.io/quiethead-site/city/
 - **Free 1-Page Printable Neurologist Migraine Diary PDF Template (EN/JA/DE/FR/KO/ZH-TW)**: https://wenfufucheng.github.io/quiethead-site/pdf-template.html
 - **30-Second Neurologist Visit Prep & MOH Self-Check**: https://wenfufucheng.github.io/quiethead-site/check.html
+- **ICHD-3 Medication-Overuse Headache (MOH) Monthly Drug-Class Calculator (EN/JA/DE/ZH-TW)**: https://wenfufucheng.github.io/quiethead-site/moh-calculator.html
 - **Comparison Guide (Zero-Account Alternative to Migraine Buddy — EN/DE)**: https://wenfufucheng.github.io/quiethead-site/migraine-buddy-alternative.html
 - **Comparison Guide (No-Earplugs Barometric Alternative to WeatherX — EN/DE/FR)**: https://wenfufucheng.github.io/quiethead-site/weatherx-alternative.html
 - **Comparison Guide (Ad-Free Dark Alternative to Zutool — JA/ZH-TW)**: https://wenfufucheng.github.io/quiethead-site/zutool-alternative.html
