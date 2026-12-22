@@ -761,6 +761,7 @@ function renderCityHub(results, updatedIso) {
       <a href="../pressure.html">Search Any City Live</a>
       <a href="../pdf-template.html">Free Printable Doctor PDF</a>
       <a href="../check.html">30s MOH Self-Check</a>
+      <a href="../moh-calculator.html">ICHD-3 MOH Calculator</a>
     </div>
   </div>
 </body>
@@ -774,6 +775,7 @@ function updateSitemap(todayDate) {
     ['/pressure.html', '0.95'],
     ['/pdf-template.html', '0.95'],
     ['/check.html', '0.9'],
+    ['/moh-calculator.html', '0.9'],
     ['/city/', '0.9'],
     ['/migraine-buddy-alternative.html', '0.85'],
     ['/weatherx-alternative.html', '0.85'],
