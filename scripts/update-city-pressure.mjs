@@ -55,8 +55,9 @@ const L10N = {
     brand: 'QuietHead',
     badge: 'DAILY AUTO-UPDATED · 48H SEA-LEVEL PRESSURE',
     title: (c) => `${c.name} Barometric Pressure & Migraine Forecast (48h)`,
+    seoTitle: (c, f) => `${c.name} Barometric Pressure Today (-${f.dropStr} hPa · 48h)`,
     metaDesc: (c, f) =>
-      `Today's ${c.name} sea-level barometric pressure is ${f.nowStr} hPa with a max 6-hour drop of -${f.dropStr} hPa over the next 48 hours (${f.riskLabel}). Free photophobia-safe dark forecast by QuietHead.`,
+      `Today's ${c.name} pressure: ${f.nowStr} hPa, max 6h drop -${f.dropStr} hPa in 48h (${f.riskLabel}). Free dark-mode migraine forecast by QuietHead.`,
     sub: (c, iso) => `${c.name}, ${c.country} · Updated ${iso} UTC · Open-Meteo sea-level pressure (pressure_msl)`,
     kpiNow: 'Current Pressure',
     kpiDrop: 'Sharpest 6h Drop (48h)',
@@ -91,6 +92,7 @@ const L10N = {
     brand: 'QuietHead',
     badge: '毎日自動更新 ・ 48時間海面気圧＆低気圧頭痛予報',
     title: (c) => `${c.name}の低気圧・48時間気圧急降下予報（片頭痛・気象病）`,
+    seoTitle: (c, f) => `【今日】${c.name}の低気圧・頭痛予報（最大 -${f.dropStr} hPa）48h｜QuietHead`,
     metaDesc: (c, f) =>
       `本日の${c.name}の海面気圧は ${f.nowStr} hPa、今後48時間の最大6時間低下は -${f.dropStr} hPa（${f.riskLabel}）。光過敏にやさしい暗色グラフで無料確認｜QuietHead`,
     sub: (c, iso) => `${c.name}（${c.country}）｜更新 ${iso} UTC｜Open-Meteo 海面更正気圧（pressure_msl）`,
@@ -127,8 +129,9 @@ const L10N = {
     brand: 'QuietHead',
     badge: 'TÄGLICH AKTUALISIERT · 48H LUFTDRUCK-PROGNOSE',
     title: (c) => `${c.name} Luftdruck & Migräne-Vorhersage (48h)`,
+    seoTitle: (c, f) => `${c.name} Luftdruck Heute (-${f.dropStr} hPa) & Migräne-Vorhersage`,
     metaDesc: (c, f) =>
-      `Aktueller Luftdruck in ${c.name}: ${f.nowStr} hPa, stärkster 6h-Abfall in 48 Stunden: -${f.dropStr} hPa (${f.riskLabel}). Augenschonende Migräne-Prognose von QuietHead.`,
+      `Luftdruck ${c.name} heute: ${f.nowStr} hPa, max. 6h-Abfall -${f.dropStr} hPa in 48h (${f.riskLabel}). Dunkle Migräne-Prognose von QuietHead.`,
     sub: (c, iso) => `${c.name}, ${c.country} · Aktualisiert ${iso} UTC · Open-Meteo (pressure_msl)`,
     kpiNow: 'Aktueller Luftdruck',
     kpiDrop: 'Stärkster 6h-Abfall (48h)',
@@ -163,6 +166,7 @@ const L10N = {
     brand: '靜緩 QuietHead',
     badge: '每日自動更新 ・ 48 小時海平面氣壓與偏頭痛預報',
     title: (c) => `${c.name}今日氣壓驟降與偏頭痛風險預報（48 小時）`,
+    seoTitle: (c, f) => `【今日】${c.name}氣壓驟降與偏頭痛預報（-${f.dropStr} hPa）48h｜靜緩`,
     metaDesc: (c, f) =>
       `今日${c.name}海平面氣壓 ${f.nowStr} hPa，未來 48 小時最大 6 小時降幅 -${f.dropStr} hPa（${f.riskLabel}）。防畏光暗色曲線免費查｜靜緩 QuietHead`,
     sub: (c, iso) => `${c.name}（${c.country}）｜更新時間 ${iso} UTC｜Open-Meteo 海平面氣壓（pressure_msl）`,
@@ -199,8 +203,9 @@ const L10N = {
     brand: 'QuietHead',
     badge: 'MISE À JOUR QUOTIDIENNE · PRESSION ATMOSPHÉRIQUE 48H',
     title: (c) => `Pression atmosphérique & migraine à ${c.name} (48h)`,
+    seoTitle: (c, f) => `Pression ${c.name} aujourd'hui (-${f.dropStr} hPa) & Migraine 48h`,
     metaDesc: (c, f) =>
-      `Pression actuelle au niveau de la mer à ${c.name} : ${f.nowStr} hPa, baisse max sur 6h dans les 48h : -${f.dropStr} hPa (${f.riskLabel}). Prévision sombre gratuite par QuietHead.`,
+      `Pression ${c.name} aujourd'hui : ${f.nowStr} hPa, baisse max 6h : -${f.dropStr} hPa sur 48h (${f.riskLabel}). Prévision migraine sombre par QuietHead.`,
     sub: (c, iso) => `${c.name}, ${c.country} · Mis à jour ${iso} UTC · Open-Meteo (pressure_msl)`,
     kpiNow: 'Pression actuelle',
     kpiDrop: 'Plus forte baisse 6h (48h)',
@@ -235,6 +240,7 @@ const L10N = {
     brand: 'QuietHead',
     badge: '매일 자동 업데이트 · 48시간 해면기압 & 편두통 예보',
     title: (c) => `${c.name} 기압 급락 & 편두통 예보 (48시간)`,
+    seoTitle: (c, f) => `오늘 ${c.name} 기압 급락·편두통 예보 (-${f.dropStr} hPa · 48시간) | QuietHead`,
     metaDesc: (c, f) =>
       `오늘 ${c.name} 해면기압은 ${f.nowStr} hPa이며 향후 48시간 내 최대 6시간 하강폭은 -${f.dropStr} hPa(${f.riskLabel})입니다. 눈부심 없는 어두운 기압 그래프｜QuietHead`,
     sub: (c, iso) => `${c.name} (${c.country}) · 업데이트 ${iso} UTC · Open-Meteo (pressure_msl)`,
@@ -535,6 +541,7 @@ async function fetchMetNorwayForecast(city, updatedIso) {
 function renderCityPage(city, forecast, allResults) {
   const L = L10N[city.lang];
   const title = L.title(city);
+  const seoTitle = L.seoTitle ? L.seoTitle(city, forecast) : `${title} — ${L.brand}`;
   const metaDesc = L.metaDesc(city, forecast);
   const canonical = `${BASE_URL}/city/${city.slug}.html`;
   const pillClass = forecast.riskTier === 'high' ? 'risk-high' : forecast.riskTier === 'watch' ? 'risk-watch' : 'risk-low';
@@ -584,10 +591,10 @@ function renderCityPage(city, forecast, allResults) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${escapeHtml(title)} — ${escapeHtml(L.brand)}</title>
+  <title>${escapeHtml(seoTitle)}</title>
   <meta name="description" content="${escapeHtml(metaDesc)}" />
   <link rel="canonical" href="${canonical}" />
-  <meta property="og:title" content="${escapeHtml(title)}" />
+  <meta property="og:title" content="${escapeHtml(seoTitle)}" />
   <meta property="og:description" content="${escapeHtml(metaDesc)}" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="${canonical}" />
